@@ -16,3 +16,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:360px){.answer-periods.is-comparison{grid-template-columns:1fr}}
 
 .rice-choices{background:#fff6eb;padding:18px;border:1px solid #ecd8c6;border-radius:14px}.rice-choices button{margin:4px 8px 4px 0}.rice-choices button[aria-pressed=true]{background:#934123;color:white}
+
+/* Inline meal review must fill the chat instead of shrink-wrapping its contents. */
+.chat-panel #food-suggestions{width:100%;max-width:none;margin:0;border:0;border-top:1px solid #eaded4;border-radius:0;padding:20px 24px;box-sizing:border-box}
+.chat-panel #food-suggestions .food{min-width:0;padding:16px 0}
+.chat-panel #food-suggestions .food:first-child{border-top:0;padding-top:0}
+.chat-panel #food-suggestions fieldset{width:100%;max-width:none;min-width:0}
+.chat-panel #food-suggestions .rice-choices{display:flex;flex-wrap:wrap;gap:8px}
+.chat-panel #food-suggestions .rice-choices h3,.chat-panel #food-suggestions .rice-choices p{flex-basis:100%}
+@media(max-width:650px){.chat-panel #food-suggestions{padding:14px}}

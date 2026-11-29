@@ -26,3 +26,8 @@ test('retains compatible USDA descriptions and spelling variants',()=>{
 test('never falls back to the first unsuitable result',()=>{
  assert.deepEqual(suitableMatches('rye toast',[{description:'Bread, whole wheat, toasted'}]),[]);
 });
+test('egg plural and preparation match USDA singular records',()=>{
+ assert.equal(suitableFood('eggs','Egg, whole, cooked, scrambled'),true);
+ assert.equal(suitableFood('egg whole cooked hard-boiled','Egg, whole, cooked, hard-boiled'),true);
+ assert.equal(suitableFood('egg whole cooked poached','Egg, whole, cooked, fried'),false);
+});

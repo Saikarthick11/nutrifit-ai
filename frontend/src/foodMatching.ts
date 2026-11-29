@@ -1,6 +1,6 @@
 /** Conservative candidate screening: a search hit is not evidence of food identity. */
 export function suitableFood(query:string, description:string):boolean {
- const normalize=(value:string)=>value.toLowerCase().replace(/whole[- ]wheat/g,'whole wheat').replace(/skinless/g,'meat only').replace(/toast(?:ed)?\b/g,'bread toasted').replace(/roast(?:ed)?\b/g,'roasted').replace(/\bchips\b/g,'chip').replace(/\bbananas\b/g,'banana').replace(/[^a-z0-9]+/g,' ').trim();
+ const normalize=(value:string)=>value.toLowerCase().replace(/\beggs\b/g,'egg').replace(/hard[- ]boiled/g,'boiled').replace(/whole[- ]wheat/g,'whole wheat').replace(/skinless/g,'meat only').replace(/toast(?:ed)?\b/g,'bread toasted').replace(/roast(?:ed)?\b/g,'roasted').replace(/\bchips\b/g,'chip').replace(/\bbananas\b/g,'banana').replace(/[^a-z0-9]+/g,' ').trim();
  const q=normalize(query), d=normalize(description);
  const tokens=d.split(' ');
  const required=q.split(' ').filter(t=>!['a','an','the','of','and','plain','some'].includes(t));
