@@ -10,6 +10,8 @@ records = Table('records',metadata,Column('id',String,primary_key=True),Column('
 preferences = Table('preferences',metadata,Column('id',String,primary_key=True),Column('value',JSON,nullable=False))
 favorites = Table('favorites',metadata,Column('id',String,primary_key=True),Column('name',String,nullable=False,unique=True),Column('payload',JSON,nullable=False))
 
+usda_cache = Table('usda_cache',metadata,Column('id',String,primary_key=True),Column('value',JSON,nullable=False),Column('fetched_at',String,nullable=False))
+
 class Conflict(Exception): pass
 
 class Store:
@@ -20,6 +22,17 @@ class Store:
         if url.endswith(':memory:'): options['poolclass']=StaticPool
         self.engine = create_engine(url,**options)
         metadata.create_all(self.engine)
+    def cache_get(self,key):
+        with self.engine.connect() as c:
+            row=c.execute(select(usda_cache).where(usda_cache.c.id==key)).first()
+            return dict(row._mapping) if row else None
+    def cache_put(self,key,value,fetched_at):
+        from sqlalchemy.dialects.postgresql import insert as pg_insert
+        from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+        insert=pg_insert if self.engine.dialect.name=='postgresql' else sqlite_insert
+        with self.engine.begin() as c:
+            stmt=insert(usda_cache).values(id=key,value=value,fetched_at=fetched_at)
+            c.execute(stmt.on_conflict_do_update(index_elements=['id'],set_={'value':value,'fetched_at':fetched_at}))
     def create(self,state):
         with self.engine.begin() as c: c.execute(conversations.insert().values(id=state['id'],version=0,state=state))
         return state
@@ -55,13 +68,17 @@ class Store:
         items = [{'id':r.id,'date':r.date.isoformat(),**r.payload} for r in rows]
         totals = {k:0.0 for k in ['kcal','protein_g','carbs_g','fat_g']}
         unknown = {k:0 for k in totals}
+        known = {k:0 for k in totals}
         for r in items:
-            for food in r.get('nutrition',{}).values():
+            for i,_ in enumerate(r['extraction'].get('foods',[])):
+                food=r.get('nutrition',{}).get(str(i),{'nutrients':{}})
                 for k in totals:
                     value=food['nutrients'].get(k)
                     if value is None: unknown[k]+=1
-                    else: totals[k]+=value
-        return {'start':start.isoformat(),'end':end.isoformat(),'records':items,'known_totals':{k:round(v,3) for k,v in totals.items()},'foods_missing_nutrients':unknown}
+                    else:
+                        totals[k]+=value
+                        known[k]+=1
+        return {'start':start.isoformat(),'end':end.isoformat(),'records':items,'known_totals':{k:round(v,3) for k,v in totals.items()},'foods_missing_nutrients':unknown,'foods_with_nutrients':known}
 
     def goals(self):
         with self.engine.connect() as c:
@@ -83,6 +100,7 @@ class Store:
         with self.engine.begin() as c:
             payload=c.execute(select(records.c.payload).where(records.c.id==record_id)).scalar_one_or_none()
             if not payload or payload['extraction']['intent']!='meal_log': raise ValueError('Choose a confirmed meal to save as a shortcut.')
+            if len(payload.get('nutrition',{})) != len(payload['extraction']['foods']): raise ValueError('Finish pending nutrition before saving a meal shortcut.')
             try: c.execute(favorites.insert().values(id=id,name=name,payload=payload))
             except IntegrityError: raise Conflict('That shortcut name already exists. Choose another name or remove the old shortcut.') from None
         return {'id':id,'name':name,'payload':payload}

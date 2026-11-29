@@ -1,7 +1,7 @@
 export type Food = {name:string;quantity:number|null;unit:string|null};
 export type NutrientKey = 'kcal'|'protein_g'|'carbs_g'|'fat_g';
 export type Nutrients = Record<NutrientKey,number|null>;
-export type Nutrition = {source?:'nutrition_label';fdc_id?:number;description:string;grams:number|null;portion_source:string;source_url?:string;nutrients:Nutrients};
+export type Nutrition = {cache?:{cached:boolean;stale:boolean;fetched_at:string};source?:'nutrition_label';fdc_id?:number;description:string;grams:number|null;portion_source:string;source_url?:string;nutrients:Nutrients};
 export type Draft = {intent:string;date:string|null;end_date:string|null;foods:Food[];workouts:{name:string;duration_minutes:number|null}[]};
 export type Entry = {id:string;date:string;extraction:Draft;nutrition:Record<string,Nutrition>};
 export type History = {start:string;end:string;known_totals:Record<NutrientKey,number>;foods_missing_nutrients:Record<NutrientKey,number>;records:Entry[]};
@@ -25,14 +25,14 @@ export function summarize(entries:Entry[]) {
  const missing={...totals},known={...totals};
  let meals=0,workouts=0,minutes=0,foods=0;
  for(const entry of entries){
-  if(entry.extraction.intent==='meal_log'){
+  if(['meal_log','mixed_log'].includes(entry.extraction.intent)){
    meals++;
    for(let i=0;i<entry.extraction.foods.length;i++){
     foods++;
     for(const k of nutrientKeys){const value=entry.nutrition[String(i)]?.nutrients[k];if(typeof value==='number'&&Number.isFinite(value)){totals[k]+=value;known[k]++;}else missing[k]++;}
    }
   }
-  if(entry.extraction.intent==='workout_log'){
+  if(['workout_log','mixed_log'].includes(entry.extraction.intent)){
    workouts+=entry.extraction.workouts.length;
    minutes+=entry.extraction.workouts.reduce((sum,w)=>sum+(w.duration_minutes??0),0);
   }

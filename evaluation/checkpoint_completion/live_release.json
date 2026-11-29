@@ -1,0 +1,244 @@
+[
+  {
+    "check": "mixed",
+    "passed": true,
+    "extraction": {
+      "intent": "mixed_log",
+      "foods": [
+        {
+          "name": "eggs",
+          "quantity": 2.0,
+          "unit": "count"
+        }
+      ],
+      "workouts": [
+        {
+          "name": "walking",
+          "duration_minutes": 30.0
+        }
+      ],
+      "date": "2026-11-28",
+      "end_date": null
+    }
+  },
+  {
+    "check": "mixed_followup",
+    "passed": true,
+    "extraction": {
+      "intent": "mixed_log",
+      "foods": [
+        {
+          "name": "eggs",
+          "quantity": 2.0,
+          "unit": "count"
+        }
+      ],
+      "workouts": [
+        {
+          "name": "walking",
+          "duration_minutes": 25.0
+        }
+      ],
+      "date": "2026-11-28",
+      "end_date": null
+    }
+  },
+  {
+    "check": "muffin",
+    "passed": true,
+    "extraction": {
+      "intent": "meal_log",
+      "foods": [
+        {
+          "name": "orange juice",
+          "quantity": 180.0,
+          "unit": "milliliters"
+        },
+        {
+          "name": "muffin",
+          "quantity": 1.0,
+          "unit": "count"
+        }
+      ],
+      "workouts": [],
+      "date": "2026-11-28",
+      "end_date": null
+    }
+  },
+  {
+    "check": "week",
+    "passed": true,
+    "extraction": {
+      "intent": "history",
+      "foods": [],
+      "workouts": [],
+      "date": "2026-11-23",
+      "end_date": "2026-11-28"
+    }
+  },
+  {
+    "check": "unknown_food",
+    "passed": true,
+    "extraction": {
+      "intent": "meal_log",
+      "foods": [],
+      "workouts": [],
+      "date": "2026-11-28",
+      "end_date": null
+    }
+  },
+  {
+    "check": "workout",
+    "passed": true,
+    "extraction": {
+      "intent": "workout_log",
+      "foods": [],
+      "workouts": [
+        {
+          "name": "jogging",
+          "duration_minutes": 75.0
+        }
+      ],
+      "date": "2026-11-27",
+      "end_date": null
+    }
+  },
+  {
+    "check": "USDA rice white cooked no added fat",
+    "matches": [
+      {
+        "fdc_id": 2708408,
+        "description": "Rice, white, cooked, no added fat",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 2708428,
+        "description": "Rice, white and wild, cooked, fat added",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 2708426,
+        "description": "Rice, white and wild, cooked, no added fat",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 2708407,
+        "description": "Rice, white, cooked, fat added, NS as to fat type",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 2708414,
+        "description": "Rice, brown, cooked, no added fat",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 2708421,
+        "description": "Yellow rice, cooked, fat added",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 2708420,
+        "description": "Yellow rice, cooked, no added fat",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 2707171,
+        "description": "Egg, white, cooked, fat added",
+        "data_type": "Survey (FNDDS)"
+      }
+    ],
+    "passed": true
+  },
+  {
+    "check": "USDA egg whole cooked hard boiled",
+    "matches": [
+      {
+        "fdc_id": 173424,
+        "description": "Egg, whole, cooked, hard-boiled",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 2707154,
+        "description": "Egg, whole, boiled or poached",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 173423,
+        "description": "Egg, whole, cooked, fried",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 172185,
+        "description": "Egg, whole, cooked, omelet",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 172186,
+        "description": "Egg, whole, cooked, poached",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 172187,
+        "description": "Egg, whole, cooked, scrambled",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 2707153,
+        "description": "Egg, whole, cooked, NS as to cooking method",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 2707161,
+        "description": "Egg, whole, fried with cooking spray",
+        "data_type": "Survey (FNDDS)"
+      }
+    ],
+    "passed": true
+  },
+  {
+    "check": "USDA bread whole wheat toasted",
+    "matches": [
+      {
+        "fdc_id": 2707710,
+        "description": "Bread, whole wheat, toasted",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 2707717,
+        "description": "Bread, whole wheat, with raisins, toasted",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 2707729,
+        "description": "Bread, French or Vienna, whole wheat, toasted",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 2707603,
+        "description": "Bread, white with whole wheat swirl, toasted",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 172689,
+        "description": "Bread, whole-wheat, commercially prepared, toasted",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 172687,
+        "description": "Bread, wheat, toasted",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 2707721,
+        "description": "Bread, wheat or cracked wheat, toasted",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 172691,
+        "description": "Bread, whole-wheat, prepared from recipe, toasted",
+        "data_type": "SR Legacy"
+      }
+    ],
+    "passed": true
+  }
+]

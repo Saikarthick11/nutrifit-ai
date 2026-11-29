@@ -1,0 +1,50 @@
+[
+  {
+    "corpus": "FoodBase",
+    "mode": "baseline",
+    "n": 20,
+    "errors": 0,
+    "precision": 0.7647058823529411,
+    "recall": 0.0593607305936073,
+    "f1": 0.11016949152542373,
+    "tp": 13,
+    "fp": 4,
+    "fn": 206
+  },
+  {
+    "corpus": "FoodBase",
+    "mode": "llm",
+    "n": 20,
+    "errors": 0,
+    "precision": 0.9339622641509434,
+    "recall": 0.9041095890410958,
+    "f1": 0.9187935034802783,
+    "tp": 198,
+    "fp": 14,
+    "fn": 21
+  },
+  {
+    "corpus": "Exercise Logs",
+    "mode": "baseline",
+    "n": 20,
+    "errors": 0,
+    "precision": 1.0,
+    "recall": 0.3,
+    "f1": 0.4615384615384615,
+    "tp": 6,
+    "fp": 0,
+    "fn": 14
+  },
+  {
+    "corpus": "Exercise Logs",
+    "mode": "llm",
+    "n": 20,
+    "errors": 0,
+    "precision": 0.72,
+    "recall": 0.9,
+    "f1": 0.7999999999999999,
+    "tp": 18,
+    "fp": 7,
+    "fn": 2
+  }
+]

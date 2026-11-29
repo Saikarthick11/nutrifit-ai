@@ -1,0 +1,26 @@
+{
+  "version": "1.1-frozen",
+  "frozen_utc": "2026-11-28T19:28:52.636596+00:00",
+  "review": "AI-assisted, user-authorized; no independent human sign-off",
+  "claim": "Synthetic case-held-out evaluation; familiar task families overlap development",
+  "test_executed": true,
+  "test_frozen": true,
+  "test_count": 70,
+  "changes": [
+    "missing_meal_20 input disambiguated; expected slots and answers unchanged",
+    "test review status records AI review and user authorization"
+  ],
+  "files": {
+    "development.json": "38dae147c02763a887880409da16f18166d037afb85319a15a4fe37e271dabff",
+    "test_frozen.json": "97dc5db6ce952bd80241716e3259d4fdc85ec0e8f1a1e4ce0ca43c7477b91fa7"
+  },
+  "implementation_sha256": {
+    "backend/extraction.py": "9ee288e651698e32654821f1fe1160b7824a82036a0927ee5dbae3a474e5b193",
+    "backend/models.py": "ea9438af1620f0186b2b0527707b42a908be87bbef9bfbb7cced3de769b5650e",
+    "evaluation/run.py": "1f534d5b3768f06b14885981d57a26dd86ad0fb9bed441d82c884d99925a875c"
+  },
+  "completed_utc": "2026-11-28T19:47:11.463299+00:00",
+  "result_file": "evaluation/results/test_frozen_20261128.json",
+  "result_sha256": "6b59bcd99242ad54418dc9e03d6c4dbfe456c5e4f51afa5cf31e1110f6d52a04",
+  "integrity_verified_after_run": true
+}

@@ -1,0 +1,327 @@
+{
+  "definitions": {
+    "entities": "Exact case-sensitive typed entity-name multiset; duplicate occurrences counted. This is NOT character-span NER F1.",
+    "links": "Correct (food name, explicit numeric quantity, unit) tuples divided by expected tuples with known quantity. Missing predictions and wrong names count as incorrect.",
+    "intent": "Unweighted macro F1 over meal_log, workout_log, history, unknown; undefined per-class F1 is zero.",
+    "target": "Final targets in all settings; initial evidence scores separately provided for no-follow-up rows.",
+    "valid_output": "Successful schema-validated extraction; includes provider failures as invalid, so not isolated JSON-format compliance."
+  },
+  "summary": [
+    {
+      "mode": "baseline",
+      "clarification": false,
+      "target": "expected",
+      "n": 70,
+      "entity_name_micro": {
+        "precision": 0.2,
+        "recall": 0.01639344262295082,
+        "f1": 0.030303030303030307,
+        "tp": 1,
+        "fp": 4,
+        "fn": 60
+      },
+      "intent_macro_f1": 0.24516369047619044,
+      "intent_per_class": {
+        "meal_log": {
+          "precision": 1.0,
+          "recall": 0.05,
+          "f1": 0.09523809523809523,
+          "tp": 2,
+          "fp": 0,
+          "fn": 38
+        },
+        "workout_log": {
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "f1": 0.125,
+          "tp": 1,
+          "fp": 0,
+          "fn": 14
+        },
+        "history": {
+          "precision": 0.8571428571428571,
+          "recall": 0.5454545454545454,
+          "f1": 0.6666666666666665,
+          "tp": 6,
+          "fp": 1,
+          "fn": 5
+        },
+        "unknown": {
+          "precision": 0.05,
+          "recall": 0.75,
+          "f1": 0.09375000000000001,
+          "tp": 3,
+          "fp": 57,
+          "fn": 1
+        }
+      },
+      "quantity_name_unit_link_accuracy": 0.0,
+      "quantity_links_correct": 0,
+      "quantity_links_expected": 45,
+      "valid_output_rate": 1.0
+    },
+    {
+      "mode": "baseline",
+      "clarification": true,
+      "target": "expected",
+      "n": 70,
+      "entity_name_micro": {
+        "precision": 0.2,
+        "recall": 0.01639344262295082,
+        "f1": 0.030303030303030307,
+        "tp": 1,
+        "fp": 4,
+        "fn": 60
+      },
+      "intent_macro_f1": 0.24516369047619044,
+      "intent_per_class": {
+        "meal_log": {
+          "precision": 1.0,
+          "recall": 0.05,
+          "f1": 0.09523809523809523,
+          "tp": 2,
+          "fp": 0,
+          "fn": 38
+        },
+        "workout_log": {
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "f1": 0.125,
+          "tp": 1,
+          "fp": 0,
+          "fn": 14
+        },
+        "history": {
+          "precision": 0.8571428571428571,
+          "recall": 0.5454545454545454,
+          "f1": 0.6666666666666665,
+          "tp": 6,
+          "fp": 1,
+          "fn": 5
+        },
+        "unknown": {
+          "precision": 0.05,
+          "recall": 0.75,
+          "f1": 0.09375000000000001,
+          "tp": 3,
+          "fp": 57,
+          "fn": 1
+        }
+      },
+      "quantity_name_unit_link_accuracy": 0.0,
+      "quantity_links_correct": 0,
+      "quantity_links_expected": 45,
+      "valid_output_rate": 1.0
+    },
+    {
+      "mode": "llm",
+      "clarification": false,
+      "target": "expected",
+      "n": 70,
+      "entity_name_micro": {
+        "precision": 0.9032258064516129,
+        "recall": 0.9180327868852459,
+        "f1": 0.9105691056910569,
+        "tp": 56,
+        "fp": 6,
+        "fn": 5
+      },
+      "intent_macro_f1": 0.9690576652601969,
+      "intent_per_class": {
+        "meal_log": {
+          "precision": 1.0,
+          "recall": 0.975,
+          "f1": 0.9873417721518987,
+          "tp": 39,
+          "fp": 0,
+          "fn": 1
+        },
+        "workout_log": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0
+        },
+        "history": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        },
+        "unknown": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889,
+          "tp": 4,
+          "fp": 1,
+          "fn": 0
+        }
+      },
+      "quantity_name_unit_link_accuracy": 0.6666666666666666,
+      "quantity_links_correct": 30,
+      "quantity_links_expected": 45,
+      "valid_output_rate": 1.0
+    },
+    {
+      "mode": "llm",
+      "clarification": true,
+      "target": "expected",
+      "n": 70,
+      "entity_name_micro": {
+        "precision": 0.8852459016393442,
+        "recall": 0.8852459016393442,
+        "f1": 0.8852459016393442,
+        "tp": 54,
+        "fp": 7,
+        "fn": 7
+      },
+      "intent_macro_f1": 0.9827201783723523,
+      "intent_per_class": {
+        "meal_log": {
+          "precision": 1.0,
+          "recall": 0.95,
+          "f1": 0.9743589743589743,
+          "tp": 38,
+          "fp": 0,
+          "fn": 2
+        },
+        "workout_log": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0
+        },
+        "history": {
+          "precision": 0.9166666666666666,
+          "recall": 1.0,
+          "f1": 0.9565217391304348,
+          "tp": 11,
+          "fp": 1,
+          "fn": 0
+        },
+        "unknown": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "quantity_name_unit_link_accuracy": 0.9111111111111111,
+      "quantity_links_correct": 41,
+      "quantity_links_expected": 45,
+      "valid_output_rate": 0.9857142857142858
+    }
+  ],
+  "initial_evidence_no_followup": [
+    {
+      "mode": "baseline",
+      "n": 70,
+      "entity_name_micro": {
+        "precision": 0.2,
+        "recall": 0.01639344262295082,
+        "f1": 0.030303030303030307,
+        "tp": 1,
+        "fp": 4,
+        "fn": 60
+      },
+      "intent_macro_f1": 0.24516369047619044,
+      "intent_per_class": {
+        "meal_log": {
+          "precision": 1.0,
+          "recall": 0.05,
+          "f1": 0.09523809523809523,
+          "tp": 2,
+          "fp": 0,
+          "fn": 38
+        },
+        "workout_log": {
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "f1": 0.125,
+          "tp": 1,
+          "fp": 0,
+          "fn": 14
+        },
+        "history": {
+          "precision": 0.8571428571428571,
+          "recall": 0.5454545454545454,
+          "f1": 0.6666666666666665,
+          "tp": 6,
+          "fp": 1,
+          "fn": 5
+        },
+        "unknown": {
+          "precision": 0.05,
+          "recall": 0.75,
+          "f1": 0.09375000000000001,
+          "tp": 3,
+          "fp": 57,
+          "fn": 1
+        }
+      },
+      "quantity_name_unit_link_accuracy": 0.0,
+      "quantity_links_correct": 0,
+      "quantity_links_expected": 35,
+      "valid_output_rate": 1.0
+    },
+    {
+      "mode": "llm",
+      "n": 70,
+      "entity_name_micro": {
+        "precision": 0.9032258064516129,
+        "recall": 0.9180327868852459,
+        "f1": 0.9105691056910569,
+        "tp": 56,
+        "fp": 6,
+        "fn": 5
+      },
+      "intent_macro_f1": 0.9690576652601969,
+      "intent_per_class": {
+        "meal_log": {
+          "precision": 1.0,
+          "recall": 0.975,
+          "f1": 0.9873417721518987,
+          "tp": 39,
+          "fp": 0,
+          "fn": 1
+        },
+        "workout_log": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0
+        },
+        "history": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        },
+        "unknown": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889,
+          "tp": 4,
+          "fp": 1,
+          "fn": 0
+        }
+      },
+      "quantity_name_unit_link_accuracy": 0.9428571428571428,
+      "quantity_links_correct": 33,
+      "quantity_links_expected": 35,
+      "valid_output_rate": 1.0
+    }
+  ]
+}

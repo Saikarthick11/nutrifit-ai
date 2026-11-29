@@ -15,7 +15,7 @@ class Workout(StrictModel):
     duration_minutes: float | None = Field(default=None, gt=0, le=1440)
 
 class Extraction(StrictModel):
-    intent: Literal['meal_log', 'workout_log', 'history', 'unknown']
+    intent: Literal['meal_log', 'workout_log', 'mixed_log', 'history', 'unknown']
     foods: list[Food] = Field(default_factory=list, max_length=20)
     workouts: list[Workout] = Field(default_factory=list, max_length=20)
     date: Date | None = None
@@ -40,3 +40,4 @@ class Selection(StrictModel):
 
 class Confirm(StrictModel):
     version: int = Field(ge=0)
+    allow_pending: bool = False

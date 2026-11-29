@@ -13,6 +13,8 @@ from storage import Store, Conflict
 import nutrition
 import label_ocr
 import personal
+import answers
+from conversation_help import conversational_reply
 import re
 from copy import deepcopy
 
@@ -93,7 +95,7 @@ def create_app(store=None):
             raise HTTPException(404,'Saved entry not found.')
         reply=('Editing a saved label entry. Choose Review label values to change the amount, date or nutrition.' if source.get('label_review') else 'Editing a saved entry. Tell me what to change, then review and save changes.')+' Your original entry stays unchanged until confirmation.'
         return app.state.store.create({'id':str(uuid4()),'version':0,'mode':body.mode,
-            'status':'ready','messages':[{'role':'assistant','content':reply}],
+            'status':('nutrition' if len(source['nutrition'])<len(source['extraction']['foods']) else 'ready'),'messages':[{'role':'assistant','content':reply}],
             'extraction':source['extraction'],'nutrition':source['nutrition'],'missing_fields':[],
             'reply':reply,'edit_source':id,'edit_source_version':source['version'],**({'label_review':source['label_review']} if source.get('label_review') else {})})
     @app.get('/conversations/{id}')
@@ -113,10 +115,12 @@ def create_app(store=None):
         def reply_only(reply):
             s['reply']=reply;s['messages']=messages+[{'role':'assistant','content':reply}]
             return save(s,body.version)
+        friendly=conversational_reply(body.text,previous,status=s['status']) if s['mode']=='llm' else None
+        if friendly: return reply_only(friendly)
         normalized=body.text.lower()
         weekly_request=bool(re.search(r'\b(compare|summary|summarize)\b',normalized) and re.search(r'\bweek(?:ly)?\b',normalized))
         if weekly_request:
-            if s.get('edit_source') or (previous and previous.intent in ['meal_log','workout_log']):
+            if s.get('edit_source') or (previous and previous.intent in ['meal_log','workout_log','mixed_log']):
                 return reply_only('Please finish or cancel this entry, then start a new chat for your weekly summary.')
             report=personal.weekly_summary(app.state.store,today(),calendar='this week' in normalized or 'last week' in normalized)
             s.update(status='history',weekly_summary=report,extraction=None,nutrition={},missing_fields=[])
@@ -125,7 +129,7 @@ def create_app(store=None):
         correction=external(personal.fraction_correction,body.text,previous)
         nutrition_override=None
         if request:
-            if s.get('edit_source') or (previous and previous.intent in ['meal_log','workout_log']):
+            if s.get('edit_source') or (previous and previous.intent in ['meal_log','workout_log','mixed_log']):
                 return reply_only('Please finish or cancel this entry, then start a new chat to use a usual meal.')
             name,date_text=request
             favorite=next((f for f in app.state.store.favorites() if f['name']==name),None)
@@ -142,10 +146,10 @@ def create_app(store=None):
         else:
             e=external(llm,messages,today(),previous) if s['mode']=='llm' else external(baseline,body.text,today(),previous)
         s.pop('weekly_summary',None)
-        if s.get('edit_source') and e.intent not in ['meal_log','workout_log']:
+        if s.get('edit_source') and e.intent not in ['meal_log','workout_log','mixed_log']:
             raise HTTPException(422,'An edit must remain a meal or workout. Describe the corrected entry.')
         if e.date and e.end_date and e.end_date<e.date: raise HTTPException(422,'End date must be on or after start date.')
-        if e.intent in ['meal_log','workout_log'] and e.date and e.date>today(): raise HTTPException(422,'Only completed meals and workouts can be logged.')
+        if e.intent in ['meal_log','workout_log','mixed_log'] and e.date and e.date>today(): raise HTTPException(422,'Only completed meals and workouts can be logged.')
         if nutrition_override is not None: s['nutrition']=nutrition_override
         elif previous is None or previous.foods!=e.foods: s['nutrition']={}
         s.pop('history',None)
@@ -155,12 +159,15 @@ def create_app(store=None):
             s['history']=app.state.store.history(e.date,e.end_date)
             s['status']='history'
             reply='Here are your confirmed records and known nutrient totals for that date range.'
-        elif not reply and e.intent=='meal_log' and len(s['nutrition'])!=len(e.foods):
+        elif not reply and e.intent in ('meal_log','mixed_log') and len(s['nutrition'])!=len(e.foods):
             s['status']='nutrition'; reply='Choose a USDA match and verify the portion for each food below.'
         elif not reply:
             s['status']='ready'; reply=('The corrected portion uses the same reviewed food and proportional nutrition. ' if correction else 'Loaded the saved meal and portions. ' if request else '')+'Review the draft below, then select Confirm and save.'
         s['reply']=reply; s['messages']=messages+[{'role':'assistant','content':reply}]
         return save(s,body.version)
+    @app.post('/answers')
+    def ask_records(body:answers.Ask):
+        return external(answers.answer,app.state.store,body,today())
     @app.get('/goals')
     def goals(): return app.state.store.goals()
     @app.post('/goals')
@@ -194,18 +201,18 @@ def create_app(store=None):
         if end>today(): raise HTTPException(422,'Choose today or a past date.')
         return personal.weekly_summary(app.state.store,end,calendar)
     @app.get('/foods/search')
-    def foods(q:str=Query(min_length=1,max_length=200)): return external(nutrition.search,q)
+    def foods(q:str=Query(min_length=1,max_length=200)): return external(nutrition.cached_search,app.state.store,q)
     @app.get('/foods/{fdc_id}')
     def food(fdc_id:int):
-        d=external(nutrition.detail,fdc_id)
-        return {'fdc_id':d['fdcId'],'description':d['description'],'portions':nutrition.portions(d)}
+        d=external(nutrition.cached_detail,app.state.store,fdc_id)
+        return {'fdc_id':d['fdcId'],'description':d['description'],'portions':nutrition.portions(d),'cache':d.get('cache')}
     @app.post('/conversations/{id}/nutrition')
     def select_food(id:str,body:Selection):
         s=get(id,body.version); active(s)
         if s.get('label_review'): raise HTTPException(422,'Use the label review form for this entry.')
         e=Extraction.model_validate(s['extraction']) if s['extraction'] else None
-        if not e or e.intent!='meal_log' or missing_slots(e) or body.food_index>=len(e.foods): raise HTTPException(422,'Complete the meal draft before selecting nutrition.')
-        d=external(nutrition.detail,body.fdc_id)
+        if not e or e.intent not in ('meal_log','mixed_log') or missing_slots(e) or body.food_index>=len(e.foods): raise HTTPException(422,'Complete the meal draft before selecting nutrition.')
+        d=external(nutrition.cached_detail,app.state.store,body.fdc_id)
         n=external(nutrition.calculate,d,body.grams,body.portion_id,body.portion_count)
         s['nutrition'][str(body.food_index)]=n
         if len(s['nutrition'])==len(e.foods):
@@ -216,8 +223,14 @@ def create_app(store=None):
         s=get(id)
         if s['status']=='confirmed': return s  # Retry is idempotent; never duplicates a record.
         if s['version']!=body.version: raise HTTPException(409,'Draft changed; review it again.')
-        if s['status']!='ready': raise HTTPException(422,'Complete all missing slots and nutrition portions before confirmation.')
-        s['status']='confirmed';s['reply']='Changes saved. Your history has been updated.' if s.get('edit_source') else 'Saved. This entry is now included in your history.'
+        e=Extraction.model_validate(s['extraction']) if s['extraction'] else None
+        pending=bool(e and e.foods and len(s['nutrition'])<len(e.foods))
+        if not e or missing_slots(e) or s['status'] not in ('ready','nutrition') or (pending and not body.allow_pending): raise HTTPException(422,'Complete missing details and review nutrition, or explicitly save with nutrition pending.')
+        kind='meal and workout' if s['extraction']['intent']=='mixed_log' else 'meal' if s['extraction']['intent']=='meal_log' else 'workout'
+        s['status']='confirmed'
+        s['reply']=(f'Your {kind} {"have" if kind=="meal and workout" else "has"} been updated in your journal.' if s.get('edit_source') else f'Your {kind} {"have" if kind=="meal and workout" else "has"} been recorded in your journal.')+' You can view it in Dashboard / Journal or log another entry.'
+        if pending: s['reply']+=' Nutrition is pending for some foods. Totals are incomplete. Use Edit this entry in your journal to finish later.'
+        s['messages']=s['messages']+[{'role':'assistant','content':s['reply']}]
         return save(s,body.version,{'extraction':s['extraction'],'nutrition':s['nutrition']})
     @app.get('/history')
     def history(start:date,end:date):

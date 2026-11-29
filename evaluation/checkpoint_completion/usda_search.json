@@ -1,0 +1,145 @@
+[
+  {
+    "query": "rice white cooked no added fat",
+    "error": "RuntimeError"
+  },
+  {
+    "query": "egg whole cooked hard boiled",
+    "error": "RuntimeError"
+  },
+  {
+    "query": "bread whole wheat toasted",
+    "matches": [
+      {
+        "fdc_id": 2707710,
+        "description": "Bread, whole wheat, toasted",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 2707717,
+        "description": "Bread, whole wheat, with raisins, toasted",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 2707729,
+        "description": "Bread, French or Vienna, whole wheat, toasted",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 2707603,
+        "description": "Bread, white with whole wheat swirl, toasted",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 172689,
+        "description": "Bread, whole-wheat, commercially prepared, toasted",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 172687,
+        "description": "Bread, wheat, toasted",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 2707721,
+        "description": "Bread, wheat or cracked wheat, toasted",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 172691,
+        "description": "Bread, whole-wheat, prepared from recipe, toasted",
+        "data_type": "SR Legacy"
+      }
+    ]
+  },
+  {
+    "query": "bananas raw",
+    "matches": [
+      {
+        "fdc_id": 2709224,
+        "description": "Banana, raw",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 173944,
+        "description": "Bananas, raw",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 1105073,
+        "description": "Bananas, overripe, raw",
+        "data_type": "Foundation"
+      },
+      {
+        "fdc_id": 169394,
+        "description": "Pepper, banana, raw",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 2709802,
+        "description": "Peppers, banana, raw",
+        "data_type": "Survey (FNDDS)"
+      },
+      {
+        "fdc_id": 1105314,
+        "description": "Bananas, ripe and slightly ripe, raw",
+        "data_type": "Foundation"
+      },
+      {
+        "fdc_id": 2747660,
+        "description": "Peppers, banana or Hungarian wax, seeded, raw",
+        "data_type": "Foundation"
+      },
+      {
+        "fdc_id": 173945,
+        "description": "Bananas, dehydrated, or banana powder",
+        "data_type": "SR Legacy"
+      }
+    ]
+  },
+  {
+    "query": "chicken breast meat only cooked roasted",
+    "matches": [
+      {
+        "fdc_id": 171477,
+        "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 172395,
+        "description": "Chicken, roasting, meat only, cooked, roasted",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 173639,
+        "description": "Chicken, roasting, dark meat, meat only, cooked, roasted",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 173637,
+        "description": "Chicken, roasting, light meat, meat only, cooked, roasted",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 171496,
+        "description": "Turkey, whole, breast, meat only, cooked, roasted",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 171054,
+        "description": "Chicken, broilers or fryers, meat only, cooked, roasted",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 174516,
+        "description": "Turkey, retail parts, breast, meat only, cooked, roasted",
+        "data_type": "SR Legacy"
+      },
+      {
+        "fdc_id": 171078,
+        "description": "Chicken, broilers or fryers, breast, meat only, cooked, fried",
+        "data_type": "SR Legacy"
+      }
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "status": "prepared_not_executed",
+  "reference": "Per-case simulated reference_date; not the system clock",
+  "provenance": "Synthetic model-authored expected answers, checked by structural and independent consistency rules; no human agreement measured.",
+  "extraction_cases": 200,
+  "extraction_families": 40,
+  "dialogues": 60,
+  "dialogue_families": 20,
+  "food_matching_cases": 20,
+  "summary_cases": 20,
+  "split_policy": "All prepared validation material. No claim of independent held-out data; do not mix with original frozen70 results. Keep variants of each family together in any later split.",
+  "files": {
+    "extraction_200.json": "264a7f002125281ec2949892a30f198df89ec5d7ff595dc455232a7e1cfd860d",
+    "dialogues_60.json": "db8dde9ae9ec48c66fef6bd229a110dcf0f9494b555b899eee49084754fed28b",
+    "food_matching_20.json": "053268c3ce0cedd49190e2caec40ee554a7ff5cdf593856253fbcc074c2c91b0",
+    "summary_20.json": "91f1ed70544bdc8f97beb67cabe7c0316c57683e5736be005fb2e16352f0a1c0"
+  }
+}

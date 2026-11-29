@@ -33,7 +33,7 @@ def fraction_correction(text, previous):
     Only complete explicit fraction corrections are accepted. Ambiguity never
     falls through to a model that might pick a food or overwrite the draft.
     """
-    if not previous or previous.intent!='meal_log': return None
+    if not previous or previous.intent not in ('meal_log','mixed_log'): return None
     t=text.lower().strip().rstrip('.!')
     marker=re.search(r'\b(half|quarter|double|twice|three quarters|\d+\s*/\s*\d+)\b',t)
     if not marker: return None
@@ -80,7 +80,7 @@ def weekly_summary(store,end,calendar=False):
     previous_start=start-timedelta(days=7);previous_end=end-timedelta(days=7)
     def period(a,b):
         h=store.history(a,b)
-        meals=[r for r in h['records'] if r['extraction']['intent']=='meal_log']
+        meals=[r for r in h['records'] if r['extraction']['intent'] in ('meal_log','mixed_log')]
         return {k:v for k,v in h.items() if k!='records'} | {'meal_count':len(meals),'logged_days':len({r['date'] for r in meals})}
     current=period(start,end);previous=period(previous_start,previous_end)
     changes={}
@@ -98,6 +98,7 @@ def summary_reply(s):
         unit='kcal' if k=='kcal' else 'g'
         def value(p):
             if not p['meal_count']: return 'no meals logged'
+            if not p['foods_with_nutrients'][k]: return 'nutrition unavailable (not zero intake)'
             return f'{p["known_totals"][k]:g} {unit}'+(' known (incomplete)' if p['foods_missing_nutrients'][k] else ' logged')
         lines.append(f'{label}: {value(a)} versus {value(b)}.')
     return '\n'.join(lines)+'\n'+s['note']

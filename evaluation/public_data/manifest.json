@@ -1,0 +1,19 @@
+{
+  "sample_seed": 1128,
+  "sample_per_corpus": 20,
+  "foodbase_eligible": 484,
+  "foodbase_offset_incompatible_excluded": 516,
+  "exercise_test_sentences": 600,
+  "selection": "Uniform sample before model predictions, only FoodBase docs with fully verified token-offset alignment eligible. Exercise authored test split only.",
+  "sources": {
+    "FoodBase": "https://cs.ijs.si/repository/FoodBase/foodbase.zip",
+    "Exercise Logs": "https://github.com/mayaepps/exercise-logs"
+  },
+  "sample_sha256": "9c68e14c6582b0c14db6ac2cb28d569da1e729bd03a69c6e37533b9a57b384ee",
+  "local_source_sha256": {
+    "FoodBase_curated.xml": "4c65572066d69fde5b3d9600a3929f52967cb3a712f92861e68612d615a253f8",
+    "foodbase.zip": "35599b6bf3a4870120cbcb43d9b427cb1867db48265331921b2e7b70298a8747",
+    "exercise_testMajorityVoteData.csv": "5857c57b76f0be850d1571b3176ac8ecbdd7b84892eef798f8a42305d62e7b8d",
+    "exercise_testDataWithPOS.csv": "8bb68a9cc1fff740f90ee69e4e5cbb87e84e645446f44ab4ee4f1a083ddbb834"
+  }
+}

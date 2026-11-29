@@ -175,3 +175,14 @@ def test_sqlite_restart(tmp_path):
     url=f'sqlite:///{tmp_path}/test.db'
     with TestClient(create_app(Store(url))) as c: s=start(c)
     with TestClient(create_app(Store(url))) as c: assert c.get('/conversations/'+s['id']).json()==s
+
+
+def test_save_reply_is_persisted_once(client):
+    s=turn(client,start(client),'I walked for 20 minutes today')
+    path=f'/conversations/{s["id"]}/confirm'
+    first=client.post(path,json={'version':s['version']}).json()
+    assert 'Your workout has been recorded' in first['reply']
+    assert first['messages'][-1]=={'role':'assistant','content':first['reply']}
+    retry=client.post(path,json={'version':s['version']}).json()
+    assert retry['messages']==first['messages']
+    assert client.get('/conversations/'+s['id']).json()['messages']==first['messages']

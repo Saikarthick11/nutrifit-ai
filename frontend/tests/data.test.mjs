@@ -8,3 +8,6 @@ test('workouts count activities and minutes separately',()=>{const s=summarize([
 test('date shifts handle leap days and year changes',()=>{assert.equal(shiftDate('2024-03-01',-1),'2024-02-29');assert.equal(shiftDate('2026-01-01',-1),'2025-12-31');});
 test('timezone controls today near midnight',()=>assert.equal(dateInZone('America/New_York',new Date('2026-11-14T02:00:00Z')),'2026-11-13'));
 test('seven day chart includes only dates inside range',()=>{const days=weekSeries([meal,{...meal,date:'2026-11-07'}],'2026-11-14');assert.equal(days.length,7);assert.equal(days[0].day,'2026-11-08');assert.equal(days[6].totals.kcal,170);assert.equal(days.reduce((n,d)=>n+d.meals,0),1);});
+
+test('combined entry contributes both meal totals and workout minutes once',()=>{const s=summarize([{...meal,extraction:{...meal.extraction,intent:'mixed_log',workouts:[{name:'walking',duration_minutes:30}]}}]);assert.equal(s.meals,1);assert.equal(s.totals.kcal,170);assert.equal(s.workouts,1);assert.equal(s.minutes,30);});
+test('pending meals remain logged with unknown nutrition',()=>{const s=summarize([{...meal,nutrition:{}}]);assert.equal(s.meals,1);assert.equal(s.known.kcal,0);assert.equal(s.missing.kcal,2);});

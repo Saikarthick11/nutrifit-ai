@@ -1,3 +1,5 @@
+> v1.1 execution note: the user authorized completion after AI-assisted review on November 28, 2026. Two-person independent human review was not performed. The original v1 process below is retained for provenance; this run must be described as AI-reviewed and user-authorized. Familiar task families overlap development.
+
 # NutriFit evaluation annotation guide
 
 ## Dataset status

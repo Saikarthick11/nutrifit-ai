@@ -1,0 +1,4389 @@
+{
+  "scope": "Synthetic templated workflow regression suite; 6 scenario families \u00d7 10 quantity variations, not 60 independent human-authored conversations. Isolated in-memory SQLite; mocked nutrition details; real baseline extraction and app endpoints. No personal records touched.",
+  "total": 60,
+  "passed": 60,
+  "unnecessary_missing_field_flags": 0,
+  "missing_expected_flags": 0,
+  "rows": [
+    {
+      "id": "count_clarification_00",
+      "family": "count_clarification",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.0.quantity"
+          ],
+          "actual_missing": [
+            "foods.0.quantity"
+          ]
+        },
+        {
+          "user": "1",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": 1.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.0.quantity"
+          ],
+          "actual": [
+            "foods.0.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "count_clarification_01",
+      "family": "count_clarification",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.0.quantity"
+          ],
+          "actual_missing": [
+            "foods.0.quantity"
+          ]
+        },
+        {
+          "user": "2",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": 2.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.0.quantity"
+          ],
+          "actual": [
+            "foods.0.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "count_clarification_02",
+      "family": "count_clarification",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.0.quantity"
+          ],
+          "actual_missing": [
+            "foods.0.quantity"
+          ]
+        },
+        {
+          "user": "3",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": 3.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.0.quantity"
+          ],
+          "actual": [
+            "foods.0.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "count_clarification_03",
+      "family": "count_clarification",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.0.quantity"
+          ],
+          "actual_missing": [
+            "foods.0.quantity"
+          ]
+        },
+        {
+          "user": "4",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": 4.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.0.quantity"
+          ],
+          "actual": [
+            "foods.0.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "count_clarification_04",
+      "family": "count_clarification",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.0.quantity"
+          ],
+          "actual_missing": [
+            "foods.0.quantity"
+          ]
+        },
+        {
+          "user": "5",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": 5.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.0.quantity"
+          ],
+          "actual": [
+            "foods.0.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "count_clarification_05",
+      "family": "count_clarification",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.0.quantity"
+          ],
+          "actual_missing": [
+            "foods.0.quantity"
+          ]
+        },
+        {
+          "user": "6",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": 6.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.0.quantity"
+          ],
+          "actual": [
+            "foods.0.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "count_clarification_06",
+      "family": "count_clarification",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.0.quantity"
+          ],
+          "actual_missing": [
+            "foods.0.quantity"
+          ]
+        },
+        {
+          "user": "7",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": 7.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.0.quantity"
+          ],
+          "actual": [
+            "foods.0.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "count_clarification_07",
+      "family": "count_clarification",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.0.quantity"
+          ],
+          "actual_missing": [
+            "foods.0.quantity"
+          ]
+        },
+        {
+          "user": "8",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": 8.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.0.quantity"
+          ],
+          "actual": [
+            "foods.0.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "count_clarification_08",
+      "family": "count_clarification",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.0.quantity"
+          ],
+          "actual_missing": [
+            "foods.0.quantity"
+          ]
+        },
+        {
+          "user": "9",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": 9.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.0.quantity"
+          ],
+          "actual": [
+            "foods.0.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "count_clarification_09",
+      "family": "count_clarification",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.0.quantity"
+          ],
+          "actual_missing": [
+            "foods.0.quantity"
+          ]
+        },
+        {
+          "user": "10",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "eggs",
+                "quantity": 10.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.0.quantity"
+          ],
+          "actual": [
+            "foods.0.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "multi_item_assignment_00",
+      "family": "multi_item_assignment",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 2 slices of toast and eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.1.quantity"
+          ],
+          "actual_missing": [
+            "foods.1.quantity"
+          ]
+        },
+        {
+          "user": "1",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": 1.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.1.quantity"
+          ],
+          "actual": [
+            "foods.1.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "multi_item_assignment_01",
+      "family": "multi_item_assignment",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 2 slices of toast and eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.1.quantity"
+          ],
+          "actual_missing": [
+            "foods.1.quantity"
+          ]
+        },
+        {
+          "user": "2",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": 2.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.1.quantity"
+          ],
+          "actual": [
+            "foods.1.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "multi_item_assignment_02",
+      "family": "multi_item_assignment",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 2 slices of toast and eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.1.quantity"
+          ],
+          "actual_missing": [
+            "foods.1.quantity"
+          ]
+        },
+        {
+          "user": "3",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": 3.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.1.quantity"
+          ],
+          "actual": [
+            "foods.1.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "multi_item_assignment_03",
+      "family": "multi_item_assignment",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 2 slices of toast and eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.1.quantity"
+          ],
+          "actual_missing": [
+            "foods.1.quantity"
+          ]
+        },
+        {
+          "user": "4",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": 4.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.1.quantity"
+          ],
+          "actual": [
+            "foods.1.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "multi_item_assignment_04",
+      "family": "multi_item_assignment",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 2 slices of toast and eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.1.quantity"
+          ],
+          "actual_missing": [
+            "foods.1.quantity"
+          ]
+        },
+        {
+          "user": "5",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": 5.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.1.quantity"
+          ],
+          "actual": [
+            "foods.1.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "multi_item_assignment_05",
+      "family": "multi_item_assignment",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 2 slices of toast and eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.1.quantity"
+          ],
+          "actual_missing": [
+            "foods.1.quantity"
+          ]
+        },
+        {
+          "user": "6",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": 6.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.1.quantity"
+          ],
+          "actual": [
+            "foods.1.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "multi_item_assignment_06",
+      "family": "multi_item_assignment",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 2 slices of toast and eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.1.quantity"
+          ],
+          "actual_missing": [
+            "foods.1.quantity"
+          ]
+        },
+        {
+          "user": "7",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": 7.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.1.quantity"
+          ],
+          "actual": [
+            "foods.1.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "multi_item_assignment_07",
+      "family": "multi_item_assignment",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 2 slices of toast and eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.1.quantity"
+          ],
+          "actual_missing": [
+            "foods.1.quantity"
+          ]
+        },
+        {
+          "user": "8",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": 8.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.1.quantity"
+          ],
+          "actual": [
+            "foods.1.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "multi_item_assignment_08",
+      "family": "multi_item_assignment",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 2 slices of toast and eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.1.quantity"
+          ],
+          "actual_missing": [
+            "foods.1.quantity"
+          ]
+        },
+        {
+          "user": "9",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": 9.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.1.quantity"
+          ],
+          "actual": [
+            "foods.1.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "multi_item_assignment_09",
+      "family": "multi_item_assignment",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 2 slices of toast and eggs today",
+          "reply": "How many eggs did you eat?",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": null,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [
+            "foods.1.quantity"
+          ],
+          "actual_missing": [
+            "foods.1.quantity"
+          ]
+        },
+        {
+          "user": "10",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "toast",
+                "quantity": 2.0,
+                "unit": "slices"
+              },
+              {
+                "name": "eggs",
+                "quantity": 10.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "foods.1.quantity"
+          ],
+          "actual": [
+            "foods.1.quantity"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "active_correction_00",
+      "family": "active_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 50 grams rice today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 50.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "Actually half of the rice",
+          "reply": "The corrected portion uses the same reviewed food and proportional nutrition. Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 25.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "active_correction_01",
+      "family": "active_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 100 grams rice today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 100.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "Actually half of the rice",
+          "reply": "The corrected portion uses the same reviewed food and proportional nutrition. Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 50.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "active_correction_02",
+      "family": "active_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 150 grams rice today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 150.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "Actually half of the rice",
+          "reply": "The corrected portion uses the same reviewed food and proportional nutrition. Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 75.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "active_correction_03",
+      "family": "active_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 200 grams rice today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 200.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "Actually half of the rice",
+          "reply": "The corrected portion uses the same reviewed food and proportional nutrition. Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 100.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "active_correction_04",
+      "family": "active_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 250 grams rice today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 250.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "Actually half of the rice",
+          "reply": "The corrected portion uses the same reviewed food and proportional nutrition. Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 125.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "active_correction_05",
+      "family": "active_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 300 grams rice today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 300.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "Actually half of the rice",
+          "reply": "The corrected portion uses the same reviewed food and proportional nutrition. Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 150.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "active_correction_06",
+      "family": "active_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 350 grams rice today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 350.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "Actually half of the rice",
+          "reply": "The corrected portion uses the same reviewed food and proportional nutrition. Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 175.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "active_correction_07",
+      "family": "active_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 400 grams rice today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 400.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "Actually half of the rice",
+          "reply": "The corrected portion uses the same reviewed food and proportional nutrition. Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 200.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "active_correction_08",
+      "family": "active_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 450 grams rice today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 450.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "Actually half of the rice",
+          "reply": "The corrected portion uses the same reviewed food and proportional nutrition. Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 225.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "active_correction_09",
+      "family": "active_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 500 grams rice today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 500.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "Actually half of the rice",
+          "reply": "The corrected portion uses the same reviewed food and proportional nutrition. Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "rice",
+                "quantity": 250.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "workout_correction_00",
+      "family": "workout_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I walked yesterday",
+          "reply": "How many minutes did you spend walking?",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": null
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual_missing": [
+            "workouts.0.duration_minutes"
+          ]
+        },
+        {
+          "user": "5 minutes",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 5.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I walked 8 minutes yesterday",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 8.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual": [
+            "workouts.0.duration_minutes"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "workout_correction_01",
+      "family": "workout_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I walked yesterday",
+          "reply": "How many minutes did you spend walking?",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": null
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual_missing": [
+            "workouts.0.duration_minutes"
+          ]
+        },
+        {
+          "user": "10 minutes",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 10.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I walked 13 minutes yesterday",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 13.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual": [
+            "workouts.0.duration_minutes"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "workout_correction_02",
+      "family": "workout_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I walked yesterday",
+          "reply": "How many minutes did you spend walking?",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": null
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual_missing": [
+            "workouts.0.duration_minutes"
+          ]
+        },
+        {
+          "user": "15 minutes",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 15.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I walked 18 minutes yesterday",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 18.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual": [
+            "workouts.0.duration_minutes"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "workout_correction_03",
+      "family": "workout_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I walked yesterday",
+          "reply": "How many minutes did you spend walking?",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": null
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual_missing": [
+            "workouts.0.duration_minutes"
+          ]
+        },
+        {
+          "user": "20 minutes",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 20.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I walked 23 minutes yesterday",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 23.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual": [
+            "workouts.0.duration_minutes"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "workout_correction_04",
+      "family": "workout_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I walked yesterday",
+          "reply": "How many minutes did you spend walking?",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": null
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual_missing": [
+            "workouts.0.duration_minutes"
+          ]
+        },
+        {
+          "user": "25 minutes",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 25.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I walked 28 minutes yesterday",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 28.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual": [
+            "workouts.0.duration_minutes"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "workout_correction_05",
+      "family": "workout_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I walked yesterday",
+          "reply": "How many minutes did you spend walking?",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": null
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual_missing": [
+            "workouts.0.duration_minutes"
+          ]
+        },
+        {
+          "user": "30 minutes",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 30.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I walked 33 minutes yesterday",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 33.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual": [
+            "workouts.0.duration_minutes"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "workout_correction_06",
+      "family": "workout_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I walked yesterday",
+          "reply": "How many minutes did you spend walking?",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": null
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual_missing": [
+            "workouts.0.duration_minutes"
+          ]
+        },
+        {
+          "user": "35 minutes",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 35.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I walked 38 minutes yesterday",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 38.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual": [
+            "workouts.0.duration_minutes"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "workout_correction_07",
+      "family": "workout_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I walked yesterday",
+          "reply": "How many minutes did you spend walking?",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": null
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual_missing": [
+            "workouts.0.duration_minutes"
+          ]
+        },
+        {
+          "user": "40 minutes",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 40.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I walked 43 minutes yesterday",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 43.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual": [
+            "workouts.0.duration_minutes"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "workout_correction_08",
+      "family": "workout_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I walked yesterday",
+          "reply": "How many minutes did you spend walking?",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": null
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual_missing": [
+            "workouts.0.duration_minutes"
+          ]
+        },
+        {
+          "user": "45 minutes",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 45.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I walked 48 minutes yesterday",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 48.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual": [
+            "workouts.0.duration_minutes"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "workout_correction_09",
+      "family": "workout_correction",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I walked yesterday",
+          "reply": "How many minutes did you spend walking?",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": null
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual_missing": [
+            "workouts.0.duration_minutes"
+          ]
+        },
+        {
+          "user": "50 minutes",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 50.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I walked 53 minutes yesterday",
+          "reply": "Review the draft below, then select Confirm and save.",
+          "extraction": {
+            "intent": "workout_log",
+            "foods": [],
+            "workouts": [
+              {
+                "name": "walking",
+                "duration_minutes": 53.0
+              }
+            ],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "workouts.0.duration_minutes"
+          ],
+          "actual": [
+            "workouts.0.duration_minutes"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "history_and_grounding_00",
+      "family": "history_and_grounding",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 50 grams chicken today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "chicken",
+                "quantity": 50.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "history_and_grounding_01",
+      "family": "history_and_grounding",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 100 grams chicken today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "chicken",
+                "quantity": 100.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "history_and_grounding_02",
+      "family": "history_and_grounding",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 150 grams chicken today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "chicken",
+                "quantity": 150.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "history_and_grounding_03",
+      "family": "history_and_grounding",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 200 grams chicken today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "chicken",
+                "quantity": 200.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "history_and_grounding_04",
+      "family": "history_and_grounding",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 250 grams chicken today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "chicken",
+                "quantity": 250.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "history_and_grounding_05",
+      "family": "history_and_grounding",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 300 grams chicken today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "chicken",
+                "quantity": 300.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "history_and_grounding_06",
+      "family": "history_and_grounding",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 350 grams chicken today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "chicken",
+                "quantity": 350.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "history_and_grounding_07",
+      "family": "history_and_grounding",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 400 grams chicken today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "chicken",
+                "quantity": 400.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "history_and_grounding_08",
+      "family": "history_and_grounding",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 450 grams chicken today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "chicken",
+                "quantity": 450.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "history_and_grounding_09",
+      "family": "history_and_grounding",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 500 grams chicken today",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "chicken",
+                "quantity": 500.0,
+                "unit": "grams"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-25",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "date_and_rejected_requests_00",
+      "family": "date_and_rejected_requests",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 1 apples",
+          "reply": "What date was this? You can say today, yesterday, or YYYY-MM-DD.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 1.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "date"
+          ],
+          "actual_missing": [
+            "date"
+          ]
+        },
+        {
+          "user": "yesterday",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 1.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I did not eat eggs today",
+          "reply": "Tell me about one meal, one workout, or a nutrition history query.",
+          "extraction": {
+            "intent": "unknown",
+            "foods": [],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "intent"
+          ],
+          "actual_missing": [
+            "intent"
+          ]
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "date"
+          ],
+          "actual": [
+            "date"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [
+            "intent"
+          ],
+          "actual": [
+            "intent"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "date_and_rejected_requests_01",
+      "family": "date_and_rejected_requests",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 2 apples",
+          "reply": "What date was this? You can say today, yesterday, or YYYY-MM-DD.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 2.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "date"
+          ],
+          "actual_missing": [
+            "date"
+          ]
+        },
+        {
+          "user": "yesterday",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 2.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I did not eat eggs today",
+          "reply": "Tell me about one meal, one workout, or a nutrition history query.",
+          "extraction": {
+            "intent": "unknown",
+            "foods": [],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "intent"
+          ],
+          "actual_missing": [
+            "intent"
+          ]
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "date"
+          ],
+          "actual": [
+            "date"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [
+            "intent"
+          ],
+          "actual": [
+            "intent"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "date_and_rejected_requests_02",
+      "family": "date_and_rejected_requests",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 3 apples",
+          "reply": "What date was this? You can say today, yesterday, or YYYY-MM-DD.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 3.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "date"
+          ],
+          "actual_missing": [
+            "date"
+          ]
+        },
+        {
+          "user": "yesterday",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 3.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I did not eat eggs today",
+          "reply": "Tell me about one meal, one workout, or a nutrition history query.",
+          "extraction": {
+            "intent": "unknown",
+            "foods": [],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "intent"
+          ],
+          "actual_missing": [
+            "intent"
+          ]
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "date"
+          ],
+          "actual": [
+            "date"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [
+            "intent"
+          ],
+          "actual": [
+            "intent"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "date_and_rejected_requests_03",
+      "family": "date_and_rejected_requests",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 4 apples",
+          "reply": "What date was this? You can say today, yesterday, or YYYY-MM-DD.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 4.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "date"
+          ],
+          "actual_missing": [
+            "date"
+          ]
+        },
+        {
+          "user": "yesterday",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 4.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I did not eat eggs today",
+          "reply": "Tell me about one meal, one workout, or a nutrition history query.",
+          "extraction": {
+            "intent": "unknown",
+            "foods": [],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "intent"
+          ],
+          "actual_missing": [
+            "intent"
+          ]
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "date"
+          ],
+          "actual": [
+            "date"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [
+            "intent"
+          ],
+          "actual": [
+            "intent"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "date_and_rejected_requests_04",
+      "family": "date_and_rejected_requests",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 5 apples",
+          "reply": "What date was this? You can say today, yesterday, or YYYY-MM-DD.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 5.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "date"
+          ],
+          "actual_missing": [
+            "date"
+          ]
+        },
+        {
+          "user": "yesterday",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 5.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I did not eat eggs today",
+          "reply": "Tell me about one meal, one workout, or a nutrition history query.",
+          "extraction": {
+            "intent": "unknown",
+            "foods": [],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "intent"
+          ],
+          "actual_missing": [
+            "intent"
+          ]
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "date"
+          ],
+          "actual": [
+            "date"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [
+            "intent"
+          ],
+          "actual": [
+            "intent"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "date_and_rejected_requests_05",
+      "family": "date_and_rejected_requests",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 6 apples",
+          "reply": "What date was this? You can say today, yesterday, or YYYY-MM-DD.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 6.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "date"
+          ],
+          "actual_missing": [
+            "date"
+          ]
+        },
+        {
+          "user": "yesterday",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 6.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I did not eat eggs today",
+          "reply": "Tell me about one meal, one workout, or a nutrition history query.",
+          "extraction": {
+            "intent": "unknown",
+            "foods": [],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "intent"
+          ],
+          "actual_missing": [
+            "intent"
+          ]
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "date"
+          ],
+          "actual": [
+            "date"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [
+            "intent"
+          ],
+          "actual": [
+            "intent"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "date_and_rejected_requests_06",
+      "family": "date_and_rejected_requests",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 7 apples",
+          "reply": "What date was this? You can say today, yesterday, or YYYY-MM-DD.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 7.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "date"
+          ],
+          "actual_missing": [
+            "date"
+          ]
+        },
+        {
+          "user": "yesterday",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 7.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I did not eat eggs today",
+          "reply": "Tell me about one meal, one workout, or a nutrition history query.",
+          "extraction": {
+            "intent": "unknown",
+            "foods": [],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "intent"
+          ],
+          "actual_missing": [
+            "intent"
+          ]
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "date"
+          ],
+          "actual": [
+            "date"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [
+            "intent"
+          ],
+          "actual": [
+            "intent"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "date_and_rejected_requests_07",
+      "family": "date_and_rejected_requests",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 8 apples",
+          "reply": "What date was this? You can say today, yesterday, or YYYY-MM-DD.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 8.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "date"
+          ],
+          "actual_missing": [
+            "date"
+          ]
+        },
+        {
+          "user": "yesterday",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 8.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I did not eat eggs today",
+          "reply": "Tell me about one meal, one workout, or a nutrition history query.",
+          "extraction": {
+            "intent": "unknown",
+            "foods": [],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "intent"
+          ],
+          "actual_missing": [
+            "intent"
+          ]
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "date"
+          ],
+          "actual": [
+            "date"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [
+            "intent"
+          ],
+          "actual": [
+            "intent"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "date_and_rejected_requests_08",
+      "family": "date_and_rejected_requests",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 9 apples",
+          "reply": "What date was this? You can say today, yesterday, or YYYY-MM-DD.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 9.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "date"
+          ],
+          "actual_missing": [
+            "date"
+          ]
+        },
+        {
+          "user": "yesterday",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 9.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I did not eat eggs today",
+          "reply": "Tell me about one meal, one workout, or a nutrition history query.",
+          "extraction": {
+            "intent": "unknown",
+            "foods": [],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "intent"
+          ],
+          "actual_missing": [
+            "intent"
+          ]
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "date"
+          ],
+          "actual": [
+            "date"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [
+            "intent"
+          ],
+          "actual": [
+            "intent"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    },
+    {
+      "id": "date_and_rejected_requests_09",
+      "family": "date_and_rejected_requests",
+      "nutrition_source": "fictional fixture, not live USDA",
+      "mode": "baseline API workflow",
+      "passed": true,
+      "error": null,
+      "trace": [
+        {
+          "user": "I ate 10 apples",
+          "reply": "What date was this? You can say today, yesterday, or YYYY-MM-DD.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 10.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "date"
+          ],
+          "actual_missing": [
+            "date"
+          ]
+        },
+        {
+          "user": "yesterday",
+          "reply": "Choose a USDA match and verify the portion for each food below.",
+          "extraction": {
+            "intent": "meal_log",
+            "foods": [
+              {
+                "name": "apple",
+                "quantity": 10.0,
+                "unit": "count"
+              }
+            ],
+            "workouts": [],
+            "date": "2026-11-24",
+            "end_date": null
+          },
+          "expected_missing": [],
+          "actual_missing": []
+        },
+        {
+          "user": "I did not eat eggs today",
+          "reply": "Tell me about one meal, one workout, or a nutrition history query.",
+          "extraction": {
+            "intent": "unknown",
+            "foods": [],
+            "workouts": [],
+            "date": null,
+            "end_date": null
+          },
+          "expected_missing": [
+            "intent"
+          ],
+          "actual_missing": [
+            "intent"
+          ]
+        }
+      ],
+      "question_checks": [
+        {
+          "expected": [
+            "date"
+          ],
+          "actual": [
+            "date"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [],
+          "actual": [],
+          "unnecessary": 0,
+          "missing_expected": 0
+        },
+        {
+          "expected": [
+            "intent"
+          ],
+          "actual": [
+            "intent"
+          ],
+          "unnecessary": 0,
+          "missing_expected": 0
+        }
+      ]
+    }
+  ]
+}

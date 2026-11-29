@@ -1,0 +1,112 @@
+[
+  {
+    "id": "today_protein",
+    "text": "How much protein did I log today",
+    "scope": "questions",
+    "expected": {
+      "topic": "protein",
+      "start": "2026-11-28",
+      "end": "2026-11-28",
+      "compare": false
+    }
+  },
+  {
+    "id": "rolling",
+    "text": "Summarize my last 7 days",
+    "scope": "weekly",
+    "expected": {
+      "topic": "summary",
+      "start": "2026-11-22",
+      "end": "2026-11-28",
+      "compare": false
+    }
+  },
+  {
+    "id": "compare",
+    "text": "Compare my protein with the previous week",
+    "scope": "weekly",
+    "expected": {
+      "topic": "protein",
+      "start": "2026-11-22",
+      "end": "2026-11-28",
+      "compare": true
+    }
+  },
+  {
+    "id": "last_week",
+    "text": "Show my recorded calories for last week",
+    "scope": "questions",
+    "expected": {
+      "topic": "calories",
+      "start": "2026-11-16",
+      "end": "2026-11-22",
+      "compare": false
+    }
+  },
+  {
+    "id": "this_week",
+    "text": "How much protein have I logged this week?",
+    "scope": "questions",
+    "expected": {
+      "topic": "protein",
+      "start": "2026-11-23",
+      "end": "2026-11-28",
+      "compare": false
+    }
+  },
+  {
+    "id": "range",
+    "text": "What workouts did I record from 2026-11-10 through 2026-11-12?",
+    "scope": "questions",
+    "expected": {
+      "topic": "workouts",
+      "start": "2026-11-10",
+      "end": "2026-11-12",
+      "compare": false
+    }
+  },
+  {
+    "id": "highest",
+    "text": "Which day had the most logged calories",
+    "scope": "weekly",
+    "expected": {
+      "topic": "highest_day",
+      "start": "2026-11-22",
+      "end": "2026-11-28",
+      "compare": false
+    }
+  },
+  {
+    "id": "advice",
+    "text": "What should I eat to lose weight?",
+    "scope": "questions",
+    "expected": {
+      "topic": "unsupported",
+      "start": null,
+      "end": null,
+      "compare": false
+    }
+  },
+  {
+    "id": "ingredient",
+    "text": "How much protein came only from eggs yesterday?",
+    "scope": "questions",
+    "expected": {
+      "topic": "unsupported",
+      "start": null,
+      "end": null,
+      "compare": false
+    }
+  },
+  {
+    "id": "average",
+    "text": "What was my average daily protein this month?",
+    "scope": "questions",
+    "expected": {
+      "topic": "unsupported",
+      "start": null,
+      "end": null,
+      "compare": false
+    }
+  }
+]

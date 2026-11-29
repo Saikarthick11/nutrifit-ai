@@ -1,0 +1,167 @@
+{
+  "scope": "Three AI-selected source descriptions, three gram weights each. Decimal reference arithmetic, tolerance 0.001 kcal/g for rounding ties. Not independent human matching or dietary accuracy validation. Search failures are separately retained in usda_search.json.",
+  "rows": [
+    {
+      "fdc_id": 2707710,
+      "description": "Bread, whole wheat, toasted",
+      "grams": 50,
+      "expected": {
+        "kcal": 139.5,
+        "protein_g": 6.75,
+        "carbs_g": 23.7,
+        "fat_g": 1.95
+      },
+      "actual": {
+        "kcal": 139.5,
+        "protein_g": 6.75,
+        "carbs_g": 23.7,
+        "fat_g": 1.95
+      },
+      "passed": true
+    },
+    {
+      "fdc_id": 2707710,
+      "description": "Bread, whole wheat, toasted",
+      "grams": 100,
+      "expected": {
+        "kcal": 279.0,
+        "protein_g": 13.5,
+        "carbs_g": 47.4,
+        "fat_g": 3.9
+      },
+      "actual": {
+        "kcal": 279.0,
+        "protein_g": 13.5,
+        "carbs_g": 47.4,
+        "fat_g": 3.9
+      },
+      "passed": true
+    },
+    {
+      "fdc_id": 2707710,
+      "description": "Bread, whole wheat, toasted",
+      "grams": 175,
+      "expected": {
+        "kcal": 488.25,
+        "protein_g": 23.625,
+        "carbs_g": 82.95,
+        "fat_g": 6.825
+      },
+      "actual": {
+        "kcal": 488.25,
+        "protein_g": 23.625,
+        "carbs_g": 82.95,
+        "fat_g": 6.825
+      },
+      "passed": true
+    },
+    {
+      "fdc_id": 2709224,
+      "description": "Banana, raw",
+      "grams": 50,
+      "expected": {
+        "kcal": 48.5,
+        "protein_g": 0.37,
+        "carbs_g": 11.35,
+        "fat_g": 0.14
+      },
+      "actual": {
+        "kcal": 48.5,
+        "protein_g": 0.37,
+        "carbs_g": 11.35,
+        "fat_g": 0.14
+      },
+      "passed": true
+    },
+    {
+      "fdc_id": 2709224,
+      "description": "Banana, raw",
+      "grams": 100,
+      "expected": {
+        "kcal": 97.0,
+        "protein_g": 0.74,
+        "carbs_g": 22.7,
+        "fat_g": 0.28
+      },
+      "actual": {
+        "kcal": 97.0,
+        "protein_g": 0.74,
+        "carbs_g": 22.7,
+        "fat_g": 0.28
+      },
+      "passed": true
+    },
+    {
+      "fdc_id": 2709224,
+      "description": "Banana, raw",
+      "grams": 175,
+      "expected": {
+        "kcal": 169.75,
+        "protein_g": 1.295,
+        "carbs_g": 39.725,
+        "fat_g": 0.49
+      },
+      "actual": {
+        "kcal": 169.75,
+        "protein_g": 1.295,
+        "carbs_g": 39.725,
+        "fat_g": 0.49
+      },
+      "passed": true
+    },
+    {
+      "fdc_id": 171477,
+      "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "grams": 50,
+      "expected": {
+        "kcal": 82.5,
+        "protein_g": 15.51,
+        "carbs_g": 0.0,
+        "fat_g": 1.785
+      },
+      "actual": {
+        "kcal": 82.5,
+        "protein_g": 15.51,
+        "carbs_g": 0.0,
+        "fat_g": 1.785
+      },
+      "passed": true
+    },
+    {
+      "fdc_id": 171477,
+      "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "grams": 100,
+      "expected": {
+        "kcal": 165.0,
+        "protein_g": 31.02,
+        "carbs_g": 0.0,
+        "fat_g": 3.57
+      },
+      "actual": {
+        "kcal": 165.0,
+        "protein_g": 31.02,
+        "carbs_g": 0.0,
+        "fat_g": 3.57
+      },
+      "passed": true
+    },
+    {
+      "fdc_id": 171477,
+      "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "grams": 175,
+      "expected": {
+        "kcal": 288.75,
+        "protein_g": 54.285,
+        "carbs_g": 0.0,
+        "fat_g": 6.248
+      },
+      "actual": {
+        "kcal": 288.75,
+        "protein_g": 54.285,
+        "carbs_g": 0.0,
+        "fat_g": 6.247
+      },
+      "passed": true
+    }
+  ]
+}

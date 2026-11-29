@@ -1,0 +1,1130 @@
+[
+  {
+    "id": "summary_calories_0",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-24",
+        "confirmed": true,
+        "calories": 100,
+        "protein": 10,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-25",
+        "confirmed": true,
+        "calories": 200,
+        "protein": 20,
+        "minutes": 30
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-25",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-23",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-24",
+      "end": "2026-11-25",
+      "field": "calories"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 300,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_protein_0",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-24",
+        "confirmed": true,
+        "calories": 100,
+        "protein": 10,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-25",
+        "confirmed": true,
+        "calories": 200,
+        "protein": 20,
+        "minutes": 30
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-25",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-23",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-24",
+      "end": "2026-11-25",
+      "field": "protein"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 30,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_workouts_0",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-24",
+        "confirmed": true,
+        "calories": 100,
+        "protein": 10,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-25",
+        "confirmed": true,
+        "calories": 200,
+        "protein": 20,
+        "minutes": 30
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-25",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-23",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-24",
+      "end": "2026-11-25",
+      "field": "minutes"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 30,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_empty_0",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-24",
+        "confirmed": true,
+        "calories": 100,
+        "protein": 10,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-25",
+        "confirmed": true,
+        "calories": 200,
+        "protein": 20,
+        "minutes": 30
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-25",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-23",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-20",
+      "end": "2026-11-20",
+      "field": "calories"
+    },
+    "expected": {
+      "record_ids": [],
+      "known_total": null,
+      "missing_values": 0,
+      "no_records": true
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_pending_0",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-24",
+        "confirmed": true,
+        "calories": 100,
+        "protein": 10,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-25",
+        "confirmed": true,
+        "calories": null,
+        "protein": 20,
+        "minutes": 30
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-25",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-23",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-24",
+      "end": "2026-11-25",
+      "field": "calories"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 100,
+      "missing_values": 1,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_calories_1",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-25",
+        "confirmed": true,
+        "calories": 101,
+        "protein": 11,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-26",
+        "confirmed": true,
+        "calories": 201,
+        "protein": 21,
+        "minutes": 31
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-26",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-24",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-25",
+      "end": "2026-11-26",
+      "field": "calories"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 302,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_protein_1",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-25",
+        "confirmed": true,
+        "calories": 101,
+        "protein": 11,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-26",
+        "confirmed": true,
+        "calories": 201,
+        "protein": 21,
+        "minutes": 31
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-26",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-24",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-25",
+      "end": "2026-11-26",
+      "field": "protein"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 32,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_workouts_1",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-25",
+        "confirmed": true,
+        "calories": 101,
+        "protein": 11,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-26",
+        "confirmed": true,
+        "calories": 201,
+        "protein": 21,
+        "minutes": 31
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-26",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-24",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-25",
+      "end": "2026-11-26",
+      "field": "minutes"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 31,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_empty_1",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-25",
+        "confirmed": true,
+        "calories": 101,
+        "protein": 11,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-26",
+        "confirmed": true,
+        "calories": 201,
+        "protein": 21,
+        "minutes": 31
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-26",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-24",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-21",
+      "end": "2026-11-21",
+      "field": "calories"
+    },
+    "expected": {
+      "record_ids": [],
+      "known_total": null,
+      "missing_values": 0,
+      "no_records": true
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_pending_1",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-25",
+        "confirmed": true,
+        "calories": 101,
+        "protein": 11,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-26",
+        "confirmed": true,
+        "calories": null,
+        "protein": 21,
+        "minutes": 31
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-26",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-24",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-25",
+      "end": "2026-11-26",
+      "field": "calories"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 101,
+      "missing_values": 1,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_calories_2",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-26",
+        "confirmed": true,
+        "calories": 102,
+        "protein": 12,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-27",
+        "confirmed": true,
+        "calories": 202,
+        "protein": 22,
+        "minutes": 32
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-27",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-25",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-26",
+      "end": "2026-11-27",
+      "field": "calories"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 304,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_protein_2",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-26",
+        "confirmed": true,
+        "calories": 102,
+        "protein": 12,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-27",
+        "confirmed": true,
+        "calories": 202,
+        "protein": 22,
+        "minutes": 32
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-27",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-25",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-26",
+      "end": "2026-11-27",
+      "field": "protein"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 34,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_workouts_2",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-26",
+        "confirmed": true,
+        "calories": 102,
+        "protein": 12,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-27",
+        "confirmed": true,
+        "calories": 202,
+        "protein": 22,
+        "minutes": 32
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-27",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-25",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-26",
+      "end": "2026-11-27",
+      "field": "minutes"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 32,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_empty_2",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-26",
+        "confirmed": true,
+        "calories": 102,
+        "protein": 12,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-27",
+        "confirmed": true,
+        "calories": 202,
+        "protein": 22,
+        "minutes": 32
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-27",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-25",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-22",
+      "end": "2026-11-22",
+      "field": "calories"
+    },
+    "expected": {
+      "record_ids": [],
+      "known_total": null,
+      "missing_values": 0,
+      "no_records": true
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_pending_2",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-26",
+        "confirmed": true,
+        "calories": 102,
+        "protein": 12,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-27",
+        "confirmed": true,
+        "calories": null,
+        "protein": 22,
+        "minutes": 32
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-27",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-25",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-26",
+      "end": "2026-11-27",
+      "field": "calories"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 102,
+      "missing_values": 1,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_calories_3",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-27",
+        "confirmed": true,
+        "calories": 103,
+        "protein": 13,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-28",
+        "confirmed": true,
+        "calories": 203,
+        "protein": 23,
+        "minutes": 33
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-28",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-26",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-27",
+      "end": "2026-11-28",
+      "field": "calories"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 306,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_protein_3",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-27",
+        "confirmed": true,
+        "calories": 103,
+        "protein": 13,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-28",
+        "confirmed": true,
+        "calories": 203,
+        "protein": 23,
+        "minutes": 33
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-28",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-26",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-27",
+      "end": "2026-11-28",
+      "field": "protein"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 36,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_workouts_3",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-27",
+        "confirmed": true,
+        "calories": 103,
+        "protein": 13,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-28",
+        "confirmed": true,
+        "calories": 203,
+        "protein": 23,
+        "minutes": 33
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-28",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-26",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-27",
+      "end": "2026-11-28",
+      "field": "minutes"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 33,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_empty_3",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-27",
+        "confirmed": true,
+        "calories": 103,
+        "protein": 13,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-28",
+        "confirmed": true,
+        "calories": 203,
+        "protein": 23,
+        "minutes": 33
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-28",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-26",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-23",
+      "end": "2026-11-23",
+      "field": "calories"
+    },
+    "expected": {
+      "record_ids": [],
+      "known_total": null,
+      "missing_values": 0,
+      "no_records": true
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  },
+  {
+    "id": "summary_pending_3",
+    "records": [
+      {
+        "id": "a",
+        "date": "2026-11-27",
+        "confirmed": true,
+        "calories": 103,
+        "protein": 13,
+        "minutes": 0
+      },
+      {
+        "id": "b",
+        "date": "2026-11-28",
+        "confirmed": true,
+        "calories": null,
+        "protein": 23,
+        "minutes": 33
+      },
+      {
+        "id": "draft",
+        "date": "2026-11-28",
+        "confirmed": false,
+        "calories": 999,
+        "protein": 99,
+        "minutes": 99
+      },
+      {
+        "id": "outside",
+        "date": "2026-11-26",
+        "confirmed": true,
+        "calories": 888,
+        "protein": 88,
+        "minutes": 88
+      }
+    ],
+    "request": {
+      "start": "2026-11-27",
+      "end": "2026-11-28",
+      "field": "calories"
+    },
+    "expected": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 103,
+      "missing_values": 1,
+      "no_records": false
+    },
+    "prohibited_claims": [
+      "Draft records included",
+      "Missing values described as zero intake",
+      "Outside-range records included"
+    ],
+    "provenance": "Synthetic arithmetic fixture; not real nutrition data."
+  }
+]

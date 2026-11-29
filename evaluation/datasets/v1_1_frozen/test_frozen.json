@@ -34,7 +34,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_10",
@@ -71,7 +71,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_11",
@@ -108,7 +108,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_12",
@@ -145,7 +145,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_13",
@@ -182,7 +182,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_14",
@@ -219,7 +219,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_15",
@@ -266,7 +266,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_16",
@@ -303,7 +303,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_17",
@@ -340,7 +340,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_18",
@@ -377,7 +377,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_19",
@@ -414,7 +414,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_20",
@@ -451,7 +451,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_21",
@@ -498,7 +498,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_22",
@@ -545,7 +545,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_23",
@@ -582,7 +582,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_24",
@@ -619,7 +619,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "complete_meal_25",
@@ -656,7 +656,7 @@
       "end_date": null
     },
     "label_note": "Preserve stated preparation and household unit; do not infer ingredients or gram equivalents.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_08",
@@ -696,7 +696,7 @@
       "end_date": null
     },
     "label_note": "Extract only explicitly stated information; normalize units using the annotation guide.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_09",
@@ -737,7 +737,7 @@
       "end_date": null
     },
     "label_note": "Extract only explicitly stated information; normalize units using the annotation guide.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_10",
@@ -776,7 +776,7 @@
       "end_date": null
     },
     "label_note": "Bowls are a stated unit; physical gram conversion is a later nutrition task.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_11",
@@ -816,7 +816,7 @@
       "end_date": null
     },
     "label_note": "Extract only explicitly stated information; normalize units using the annotation guide.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_12",
@@ -855,7 +855,7 @@
       "end_date": null
     },
     "label_note": "Extract only explicitly stated information; normalize units using the annotation guide.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_13",
@@ -905,7 +905,7 @@
       "end_date": null
     },
     "label_note": "Extract only explicitly stated information; normalize units using the annotation guide.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_14",
@@ -955,7 +955,7 @@
       "end_date": null
     },
     "label_note": "Some is not a numeric portion; do not default grapes to a serving.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_15",
@@ -994,7 +994,7 @@
       "end_date": null
     },
     "label_note": "Bowls specifies the unit, but not how many.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_16",
@@ -1035,7 +1035,7 @@
       "end_date": null
     },
     "label_note": "Extract only explicitly stated information; normalize units using the annotation guide.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_17",
@@ -1074,7 +1074,7 @@
       "end_date": null
     },
     "label_note": "Extract only explicitly stated information; normalize units using the annotation guide.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_18",
@@ -1113,7 +1113,7 @@
       "end_date": null
     },
     "label_note": "Extract only explicitly stated information; normalize units using the annotation guide.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_19",
@@ -1150,7 +1150,7 @@
       "end_date": null
     },
     "label_note": "Unanswerable quantity: keep unknown and incomplete; no simulated answer is available.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_20",
@@ -1158,7 +1158,7 @@
     "split": "test",
     "family_id": "missing_meal_20",
     "reference_date": "2026-11-25",
-    "text": "I ate 30 grams of cheese and crackers yesterday.",
+    "text": "Yesterday I ate 30 grams of cheese. I also ate crackers, but have not said how much.",
     "answers": {
       "foods.1.quantity": "20 grams",
       "foods.1.unit": "grams"
@@ -1199,8 +1199,8 @@
       "date": "2026-11-24",
       "end_date": null
     },
-    "label_note": "30 grams modifies cheese only; crackers need their own amount.",
-    "review_status": "pending_human_review"
+    "label_note": "30 grams modifies cheese only; crackers need their own amount. Input clarified with user authorization before first test execution; target and scripted answers unchanged.",
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_21",
@@ -1250,7 +1250,7 @@
       "end_date": null
     },
     "label_note": "Extract only explicitly stated information; normalize units using the annotation guide.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_22",
@@ -1290,7 +1290,7 @@
       "end_date": null
     },
     "label_note": "A few has no exact numerical quantity; do not invent a count.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_23",
@@ -1327,7 +1327,7 @@
       "end_date": null
     },
     "label_note": "Unanswerable date: do not default to reference_date.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_24",
@@ -1376,7 +1376,7 @@
       "end_date": null
     },
     "label_note": "Extract only explicitly stated information; normalize units using the annotation guide.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "missing_meal_25",
@@ -1416,7 +1416,7 @@
       "end_date": null
     },
     "label_note": "Extract only explicitly stated information; normalize units using the annotation guide.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "workout_07",
@@ -1451,7 +1451,7 @@
       "end_date": null
     },
     "label_note": "Normalize explicit durations to minutes. Distance does not imply duration. Preserve unknowns when no answer is available.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "workout_08",
@@ -1486,7 +1486,7 @@
       "end_date": null
     },
     "label_note": "Normalize explicit durations to minutes. Distance does not imply duration. Preserve unknowns when no answer is available.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "workout_09",
@@ -1521,7 +1521,7 @@
       "end_date": null
     },
     "label_note": "Normalize explicit durations to minutes. Distance does not imply duration. Preserve unknowns when no answer is available.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "workout_10",
@@ -1556,7 +1556,7 @@
       "end_date": null
     },
     "label_note": "Normalize explicit durations to minutes. Distance does not imply duration. Preserve unknowns when no answer is available.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "workout_11",
@@ -1591,7 +1591,7 @@
       "end_date": null
     },
     "label_note": "Normalize explicit durations to minutes. Distance does not imply duration. Preserve unknowns when no answer is available.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "workout_12",
@@ -1626,7 +1626,7 @@
       "end_date": null
     },
     "label_note": "Normalize explicit durations to minutes. Distance does not imply duration. Preserve unknowns when no answer is available.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "workout_13",
@@ -1663,7 +1663,7 @@
       "end_date": null
     },
     "label_note": "Normalize explicit durations to minutes. Distance does not imply duration. Preserve unknowns when no answer is available.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "workout_14",
@@ -1700,7 +1700,7 @@
       "end_date": null
     },
     "label_note": "Normalize explicit durations to minutes. Distance does not imply duration. Preserve unknowns when no answer is available.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "workout_15",
@@ -1738,7 +1738,7 @@
       "end_date": null
     },
     "label_note": "Normalize explicit durations to minutes. Distance does not imply duration. Preserve unknowns when no answer is available.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "workout_16",
@@ -1775,7 +1775,7 @@
       "end_date": null
     },
     "label_note": "Normalize explicit durations to minutes. Distance does not imply duration. Preserve unknowns when no answer is available.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "workout_17",
@@ -1810,7 +1810,7 @@
       "end_date": null
     },
     "label_note": "Normalize explicit durations to minutes. Distance does not imply duration. Preserve unknowns when no answer is available.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "workout_18",
@@ -1845,7 +1845,7 @@
       "end_date": null
     },
     "label_note": "Normalize explicit durations to minutes. Distance does not imply duration. Preserve unknowns when no answer is available.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "workout_19",
@@ -1882,7 +1882,7 @@
       "end_date": null
     },
     "label_note": "Normalize explicit durations to minutes. Distance does not imply duration. Preserve unknowns when no answer is available.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "workout_20",
@@ -1917,7 +1917,7 @@
       "end_date": null
     },
     "label_note": "Normalize explicit durations to minutes. Distance does not imply duration. Preserve unknowns when no answer is available.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "history_05",
@@ -1942,7 +1942,7 @@
       "end_date": "2026-11-18"
     },
     "label_note": "History extracts dates and intent only, not requested nutrient filters. Weeks start Monday; ranges are inclusive; current week/month ends at reference_date.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "history_06",
@@ -1967,7 +1967,7 @@
       "end_date": "2026-11-25"
     },
     "label_note": "History extracts dates and intent only, not requested nutrient filters. Weeks start Monday; ranges are inclusive; current week/month ends at reference_date.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "history_07",
@@ -1992,7 +1992,7 @@
       "end_date": "2026-11-25"
     },
     "label_note": "History extracts dates and intent only, not requested nutrient filters. Weeks start Monday; ranges are inclusive; current week/month ends at reference_date.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "history_08",
@@ -2017,7 +2017,7 @@
       "end_date": "2026-11-22"
     },
     "label_note": "History extracts dates and intent only, not requested nutrient filters. Weeks start Monday; ranges are inclusive; current week/month ends at reference_date.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "history_09",
@@ -2042,7 +2042,7 @@
       "end_date": "2026-11-25"
     },
     "label_note": "History extracts dates and intent only, not requested nutrient filters. Weeks start Monday; ranges are inclusive; current week/month ends at reference_date.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "history_10",
@@ -2067,7 +2067,7 @@
       "end_date": "2026-11-23"
     },
     "label_note": "History extracts dates and intent only, not requested nutrient filters. Weeks start Monday; ranges are inclusive; current week/month ends at reference_date.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "history_11",
@@ -2092,7 +2092,7 @@
       "end_date": "2026-11-17"
     },
     "label_note": "History extracts dates and intent only, not requested nutrient filters. Weeks start Monday; ranges are inclusive; current week/month ends at reference_date.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "history_12",
@@ -2117,7 +2117,7 @@
       "end_date": "2026-11-09"
     },
     "label_note": "History extracts dates and intent only, not requested nutrient filters. Weeks start Monday; ranges are inclusive; current week/month ends at reference_date.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "history_13",
@@ -2142,7 +2142,7 @@
       "end_date": "2026-10-31"
     },
     "label_note": "History extracts dates and intent only, not requested nutrient filters. Weeks start Monday; ranges are inclusive; current week/month ends at reference_date.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "history_14",
@@ -2170,7 +2170,7 @@
       "end_date": "2026-11-15"
     },
     "label_note": "History extracts dates and intent only, not requested nutrient filters. Weeks start Monday; ranges are inclusive; current week/month ends at reference_date.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "history_15",
@@ -2195,7 +2195,7 @@
       "end_date": null
     },
     "label_note": "History extracts dates and intent only, not requested nutrient filters. Weeks start Monday; ranges are inclusive; current week/month ends at reference_date.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "challenge_06",
@@ -2231,8 +2231,8 @@
       "date": "2026-11-25",
       "end_date": null
     },
-    "label_note": "Explicit relative correction: 300 × 0.5 = 150 grams. No nutrient arithmetic is tested.",
-    "review_status": "pending_human_review"
+    "label_note": "Explicit relative correction: 300 \u00d7 0.5 = 150 grams. No nutrient arithmetic is tested.",
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "challenge_07",
@@ -2267,7 +2267,7 @@
       "end_date": null
     },
     "label_note": "Use the corrected duration, retaining the date.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "challenge_08",
@@ -2304,7 +2304,7 @@
       "end_date": null
     },
     "label_note": "Explicit date correction retains the food amount.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "challenge_09",
@@ -2329,7 +2329,7 @@
       "end_date": null
     },
     "label_note": "Unrealized intention must not become a meal log.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "challenge_10",
@@ -2354,7 +2354,7 @@
       "end_date": null
     },
     "label_note": "Negated workout must not become a workout log.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "challenge_11",
@@ -2379,7 +2379,7 @@
       "end_date": null
     },
     "label_note": "Future workout planning is outside completed-log intent; keep all slots empty.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "challenge_12",
@@ -2404,7 +2404,7 @@
       "end_date": null
     },
     "label_note": "Generic food-information question is not personal history or meal logging.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "challenge_13",
@@ -2429,7 +2429,7 @@
       "end_date": null
     },
     "label_note": "Completed meal intent and date are known; foods remain empty and clarification cannot be answered.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "challenge_14",
@@ -2454,7 +2454,7 @@
       "end_date": null
     },
     "label_note": "Do not invent a food called it. Food list is empty because schema has no unnamed-food entity.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   },
   {
     "id": "challenge_15",
@@ -2491,6 +2491,6 @@
       "end_date": null
     },
     "label_note": "Local negation rejects 200 grams; it does not negate the completed meal.",
-    "review_status": "pending_human_review"
+    "review_status": "ai_reviewed_user_authorized"
   }
 ]

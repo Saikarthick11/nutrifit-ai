@@ -1,0 +1,19 @@
+{
+  "status": "static_checks_passed",
+  "model_or_app_evaluation_run": false,
+  "counts": {
+    "extraction": 200,
+    "dialogues": 60,
+    "food_matching": 20,
+    "summary": 20
+  },
+  "categories": {
+    "complete_meal": 50,
+    "missing_meal": 40,
+    "workout": 40,
+    "history": 30,
+    "challenge": 30,
+    "mixed": 10
+  },
+  "limits": "Schema, bounds, duplicates, answer-slot and fixture arithmetic checks do not establish independent semantic label correctness."
+}

@@ -1,29 +1,37 @@
-# Evaluation status
+# Evaluation
 
-Run from this directory with `../backend/.venv/bin/python run.py`.
+## Current work
 
-The 12 labelled cases are development smoke checks, including one food outside baseline vocabulary. They are not sufficient to support a final claim that one system outperforms another. The checked-in runner can run the four paired conditions; API-backed conditions require local credentials. Results are ignored by git because predictions can contain user-derived data in future datasets.
+- `datasets/v2_prepared/`: current extraction, dialogue, food matching, summary and planner cases.
+- `results/v3_baseline.json`: latest rule-based extraction results (200/200 with follow-up answers; 155/200 without).
+- `results/v3_dialogues_baseline.json`: latest dialogue checks (126/126 turns).
+- `results/v2_matching_fixed_*`: food-matching results after the suitability fix (20/20).
+- `results/v2_llm.json`: incomplete Gemini run; retain its checkpoint to resume and account for failures.
+- `results/v2_summary*` and `v2_ui_checks.json`: summary and layout evidence.
 
-Current baseline smoke run: intent 11/12 in both conditions; frame exact match 7/12 without clarification and 11/12 with clarification. The baseline cannot extract salmon. Clarification helps fill missing slots, but these fixtures were also used during development. Do not report them as held-out results.
+These are synthetic, known validation cases, not independent human labels or unseen-data accuracy. Backend regression tests live in `backend/tests/`.
 
-See the root README for the held-out evaluation plan and deadlines.
+## Commands
 
-## 100 case annotation draft added November 25
-
-`datasets/v1/` contains 100 synthetic AI-authored cases: 30 development cases and 70 proposed test cases. All are pending human label and near-duplicate review; the test split is not yet frozen or executed.
-
-- `development.json`: runnable development cases.
-- `test_candidate.json`: proposed held-out cases; do not use for prompt tuning.
-- `LABEL_REVIEW.md`: all 100 inputs, initial labels, clarification answers, final targets, and reviewer spaces.
-- `ANNOTATION_GUIDE.md`: label conventions, category counts, limits, and review/freeze procedure.
-- `manifest.json`: version, review status, counts, and dataset hashes.
-
-Each case has both `initial_expected` and `expected`. The existing metric uses the final `expected` target in both clarification conditions. Initial extraction accuracy is a separate analysis and must not be conflated with final recovery of missing information. Deliberately unanswerable and unknown-intent cases are not expected to become complete records.
+Run from the project root:
 
 ```sh
-# Run from evaluation/
-../backend/.venv/bin/python validate_dataset.py
-../backend/.venv/bin/python run.py --dataset datasets/v1/development.json --modes baseline --output results/dev_baseline_v1.json
+backend/.venv/bin/python evaluation/run.py --modes baseline --dataset evaluation/datasets/v2_prepared/extraction_200.json --output evaluation/results/v3_baseline.json
+backend/.venv/bin/python evaluation/run_dialogues.py --mode baseline --output evaluation/results/v3_dialogues_baseline.json
+backend/.venv/bin/python evaluation/validate_prepared.py
+node evaluation/collect_matching.mjs
 ```
 
-Validation passed for schemas, counts, unique inputs/IDs, declared family separation, clarification answer keys, dates, and hashes. The baseline-only development check completed in both conditions. No Gemini calls were made and the proposed test cases were not evaluated. This work does not add full input-to-saved-record timing.
+`run_v2_live.py` resumes the partial Gemini experiment; it requires quota and credentials. Application changes since that run must be accounted for before combining results. `check_planner.py` runs live planner checks. `score_prepared.py`, `summarize.py`, and `summarize_v2.py` calculate results; the v2 summary describes the historical v2 run, not the later fixes.
+
+## Supporting files still in use
+
+- `datasets/v1_1_frozen/`, `results/test_frozen_20261128.json`, and `FINAL_EVALUATION_20261128*`: original frozen experiment and its evidence.
+- Earlier v2 baseline/matching results and implementation manifest: before-fix evidence for reported improvements.
+- `checkpoint_completion/`: API, persistence, public-corpus and USDA verification evidence.
+- `public_data/` and `public_ner.py`: public-source samples, required source files and licenses.
+- `annotation/`: postponed independent-review materials and agreement calculator; no completed human agreement is claimed.
+- Remaining runners, validators and their tests: reproducibility and regression checks.
+- Report/demo drafts and outage notes: retained for the final project stage.
+
+Removed obsolete development runs, redundant partial files with completed results, the superseded expansion draft, the original draft duplicated by the frozen dataset, unused public-data extras, and Python caches. Original failures and incomplete live results were retained.
