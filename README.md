@@ -162,3 +162,7 @@ Authentication, multi-user deployment, Apple Watch integration, and model traini
 - [Gemini structured outputs](https://ai.google.dev/gemini-api/docs/structured-output)
 - [USDA API guide](https://fdc.nal.usda.gov/api-guide/)
 - [USDA Foundation Foods documentation](https://fdc.nal.usda.gov/Foundation_Foods_Documentation/)
+
+### Testing on separate computers
+
+Each teammate must run their own backend and use their own local database. Browser conversations use locally stored conversation IDs; the journal, goals and saved foods belong to the configured backend database. There are no separate user accounts. If both computers point at the same backend or remote database, their saved journal data is shared. A copied database or browser profile can also carry test state. Do not clear a database to diagnose this. Compare the backend destination and database host locally without sharing passwords or API keys. Database files are excluded from Git. The identical toast-and-eggs sentence is also a built-in example and alone does not prove chats were shared.

@@ -31,7 +31,7 @@ def request(path, params=None):
             raise RuntimeError('USDA returned an unreadable response. Please retry in a moment.') from None
 
 def search(query):
-    data = request('/foods/search',{'query':query,'pageSize':8,'dataType':','.join(SUPPORTED)})
+    data = request('/foods/search',{'query':query,'pageSize':25,'dataType':SUPPORTED})
     return [{'fdc_id':f['fdcId'],'description':f['description'],'data_type':f['dataType']} for f in data.get('foods',[]) if f.get('dataType') in SUPPORTED]
 
 def detail(fdc_id):
@@ -112,7 +112,12 @@ def cached_lookup(store, key, fetch):
 def cached_search(store,query):
     import hashlib
     key='search:'+hashlib.sha256(' '.join(query.lower().split()).encode()).hexdigest()
-    value,info=cached_lookup(store,key,lambda:search(query))
+    try:
+        value,info=cached_lookup(store,'candidates25:'+key,lambda:search(query))
+    except RuntimeError as error:
+        # Keep the previous small candidate cache usable during an outage.
+        def failed(): raise error
+        value,info=cached_lookup(store,key,failed)
     return [{**item,'cache':info} for item in value]
 
 def cached_detail(store,fdc_id):

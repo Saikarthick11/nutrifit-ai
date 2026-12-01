@@ -1,0 +1,530 @@
+[
+  {
+    "id": "dialogue_food_quantity_0",
+    "family_id": "food_quantity",
+    "reference_date": "2026-11-25",
+    "turns": [
+      {
+        "text": "I ate eggs today at 8 am.",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": null,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-25",
+          "end_date": null
+        }
+      },
+      {
+        "text": "2",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": 2,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-25",
+          "end_date": null
+        }
+      }
+    ],
+    "provenance": "Synthetic model-authored dialogue; three variants per scenario; not human-observed."
+  },
+  {
+    "id": "dialogue_preserve_first_food_0",
+    "family_id": "preserve_first_food",
+    "reference_date": "2026-11-25",
+    "turns": [
+      {
+        "text": "I ate 2 slices of toast and eggs today.",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "toast",
+              "quantity": 2,
+              "unit": "slices"
+            },
+            {
+              "name": "eggs",
+              "quantity": null,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-25",
+          "end_date": null
+        }
+      },
+      {
+        "text": "3",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "toast",
+              "quantity": 2,
+              "unit": "slices"
+            },
+            {
+              "name": "eggs",
+              "quantity": 3,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-25",
+          "end_date": null
+        }
+      }
+    ],
+    "provenance": "Synthetic model-authored dialogue; three variants per scenario; not human-observed."
+  },
+  {
+    "id": "dialogue_help_preserves_draft_0",
+    "family_id": "help_preserves_draft",
+    "reference_date": "2026-11-25",
+    "turns": [
+      {
+        "text": "I ate eggs today at 9 am.",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": null,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-25",
+          "end_date": null
+        }
+      },
+      {
+        "text": "What do you mean?",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": null,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-25",
+          "end_date": null
+        }
+      },
+      {
+        "text": "2",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": 2,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-25",
+          "end_date": null
+        }
+      }
+    ],
+    "provenance": "Synthetic model-authored dialogue; three variants per scenario; not human-observed."
+  },
+  {
+    "id": "dialogue_food_quantity_1",
+    "family_id": "food_quantity",
+    "reference_date": "2026-11-26",
+    "turns": [
+      {
+        "text": "I ate eggs today at 9 am.",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": null,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-26",
+          "end_date": null
+        }
+      },
+      {
+        "text": "3",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": 3,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-26",
+          "end_date": null
+        }
+      }
+    ],
+    "provenance": "Synthetic model-authored dialogue; three variants per scenario; not human-observed."
+  },
+  {
+    "id": "dialogue_mixed_duration_1",
+    "family_id": "mixed_duration",
+    "reference_date": "2026-11-26",
+    "turns": [
+      {
+        "text": "I ate 3 eggs and walked today.",
+        "expected": {
+          "intent": "mixed_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": 3,
+              "unit": "count"
+            }
+          ],
+          "workouts": [
+            {
+              "name": "walking",
+              "duration_minutes": null
+            }
+          ],
+          "date": "2026-11-26",
+          "end_date": null
+        }
+      },
+      {
+        "text": "30 minutes",
+        "expected": {
+          "intent": "mixed_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": 3,
+              "unit": "count"
+            }
+          ],
+          "workouts": [
+            {
+              "name": "walking",
+              "duration_minutes": 30
+            }
+          ],
+          "date": "2026-11-26",
+          "end_date": null
+        }
+      }
+    ],
+    "provenance": "Synthetic model-authored dialogue; three variants per scenario; not human-observed."
+  },
+  {
+    "id": "dialogue_food_correction_1",
+    "family_id": "food_correction",
+    "reference_date": "2026-11-26",
+    "turns": [
+      {
+        "text": "I ate 3 eggs today.",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": 3,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-26",
+          "end_date": null
+        }
+      },
+      {
+        "text": "Actually, I ate 4 eggs.",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": 4,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-26",
+          "end_date": null
+        }
+      }
+    ],
+    "provenance": "Synthetic model-authored dialogue; three variants per scenario; not human-observed."
+  },
+  {
+    "id": "dialogue_preserve_first_food_1",
+    "family_id": "preserve_first_food",
+    "reference_date": "2026-11-26",
+    "turns": [
+      {
+        "text": "I ate 3 slices of toast and eggs today.",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "toast",
+              "quantity": 3,
+              "unit": "slices"
+            },
+            {
+              "name": "eggs",
+              "quantity": null,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-26",
+          "end_date": null
+        }
+      },
+      {
+        "text": "4",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "toast",
+              "quantity": 3,
+              "unit": "slices"
+            },
+            {
+              "name": "eggs",
+              "quantity": 4,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-26",
+          "end_date": null
+        }
+      }
+    ],
+    "provenance": "Synthetic model-authored dialogue; three variants per scenario; not human-observed."
+  },
+  {
+    "id": "dialogue_help_preserves_draft_1",
+    "family_id": "help_preserves_draft",
+    "reference_date": "2026-11-26",
+    "turns": [
+      {
+        "text": "I ate eggs today at 10 am.",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": null,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-26",
+          "end_date": null
+        }
+      },
+      {
+        "text": "What do you mean?",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": null,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-26",
+          "end_date": null
+        }
+      },
+      {
+        "text": "3",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": 3,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-26",
+          "end_date": null
+        }
+      }
+    ],
+    "provenance": "Synthetic model-authored dialogue; three variants per scenario; not human-observed."
+  },
+  {
+    "id": "dialogue_food_quantity_2",
+    "family_id": "food_quantity",
+    "reference_date": "2026-11-27",
+    "turns": [
+      {
+        "text": "I ate eggs today at 10 am.",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": null,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-27",
+          "end_date": null
+        }
+      },
+      {
+        "text": "4",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": 4,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-27",
+          "end_date": null
+        }
+      }
+    ],
+    "provenance": "Synthetic model-authored dialogue; three variants per scenario; not human-observed."
+  },
+  {
+    "id": "dialogue_preserve_first_food_2",
+    "family_id": "preserve_first_food",
+    "reference_date": "2026-11-27",
+    "turns": [
+      {
+        "text": "I ate 4 slices of toast and eggs today.",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "toast",
+              "quantity": 4,
+              "unit": "slices"
+            },
+            {
+              "name": "eggs",
+              "quantity": null,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-27",
+          "end_date": null
+        }
+      },
+      {
+        "text": "5",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "toast",
+              "quantity": 4,
+              "unit": "slices"
+            },
+            {
+              "name": "eggs",
+              "quantity": 5,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-27",
+          "end_date": null
+        }
+      }
+    ],
+    "provenance": "Synthetic model-authored dialogue; three variants per scenario; not human-observed."
+  },
+  {
+    "id": "dialogue_help_preserves_draft_2",
+    "family_id": "help_preserves_draft",
+    "reference_date": "2026-11-27",
+    "turns": [
+      {
+        "text": "I ate eggs today at 11 am.",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": null,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-27",
+          "end_date": null
+        }
+      },
+      {
+        "text": "What do you mean?",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": null,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-27",
+          "end_date": null
+        }
+      },
+      {
+        "text": "4",
+        "expected": {
+          "intent": "meal_log",
+          "foods": [
+            {
+              "name": "eggs",
+              "quantity": 4,
+              "unit": "count"
+            }
+          ],
+          "workouts": [],
+          "date": "2026-11-27",
+          "end_date": null
+        }
+      }
+    ],
+    "provenance": "Synthetic model-authored dialogue; three variants per scenario; not human-observed."
+  }
+]

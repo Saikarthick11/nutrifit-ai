@@ -24,4 +24,4 @@ for(const c of cases){
  await new Promise(resolve=>setImmediate(resolve));
  rows.push({id:c.id,action:requested===null?'abstain':'select',fdc_id:requested,scope:'Actual mount-effect suggestion. No suggestion while asking rice/bread type counted as abstention; no claim user confirmed it.'});
 }
-fs.writeFileSync(new URL('./results/v2_matching_fixed_predictions.json',import.meta.url),JSON.stringify(rows,null,2)+'\n');console.log(`Collected ${rows.length} FoodPicker suggestion results`);
+fs.writeFileSync(process.argv[2]??new URL('./results/v2_matching_fixed_predictions.json',import.meta.url),JSON.stringify(rows,null,2)+'\n');console.log(`Collected ${rows.length} FoodPicker suggestion results`);

@@ -20,3 +20,10 @@ test('egg count uses a labelled USDA egg size, never a cup',()=>{
  assert.equal(p.id,4);assert.equal(2/p.amount*p.grams,100);
  assert.equal(standardPortion('egg',[{id:3,amount:1,label:'1 cup',grams:200}]),undefined);
 });
+
+test('FNDDS explicit label amount works when amount field is absent',()=>{
+ const p=standardPortion('slices',[{id:1,label:'1 medium or regular slice',grams:33}]);
+ assert.equal(p.amount,1);
+ assert.equal(2/p.amount*p.grams,66);
+ assert.equal(standardPortion('slices',[{id:2,label:'regular slice',grams:33}]),undefined);
+});

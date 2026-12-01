@@ -33,3 +33,15 @@ def test_baseline_uses_same_convention():
     result=baseline('I ate 2 apples today',date(2026,11,25))
     assert result.foods[0].name=='apple'
     assert normalize_names(result)==result
+
+
+def test_countable_missing_quantity_does_not_need_unit_question():
+    from extraction import normalize_names
+    from models import Extraction, Food, Workout
+    result=normalize_names(Extraction(intent='meal_log',foods=[Food(name='eggs'),Food(name='milk'),Food(name='eggs',quantity=100,unit='grams')]))
+    assert result.foods[0].unit=='count' and result.foods[0].quantity is None
+    assert result.foods[1].unit is None
+    assert result.foods[2].unit=='grams'
+    result=normalize_names(Extraction(intent='workout_log',workouts=[Workout(name='hiking session',duration_minutes=30),Workout(name='custom session')]))
+    assert result.workouts[0].name=='hiking'
+    assert result.workouts[1].name=='custom session'

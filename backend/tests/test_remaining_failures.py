@@ -63,3 +63,16 @@ def test_gemini_timeout_preserves_safe_error(monkeypatch):
     with pytest.raises(RuntimeError,match='draft has not changed') as exc:
         llm([{'role':'user','content':'I ate eggs'}],TODAY)
     assert 'private' not in str(exc.value)
+
+
+def test_new_sentence_regressions():
+    from extraction import baseline
+    from datetime import date
+    day=date(2026,12,1)
+    f=baseline('Today I ate half a cup of oatmeal.',day).foods[0]
+    assert (f.quantity,f.unit)==(.5,'cups')
+    f=baseline('I ate 2 toast slices and eggs today.',day).foods[0]
+    assert (f.quantity,f.unit)==(2,'slices')
+    for text,start,end in [('Show my meals from yesterday.','2026-11-30','2026-11-30'),('Show my records for last week.','2026-11-23','2026-11-29')]:
+        e=baseline(text,day)
+        assert e.intent=='history' and str(e.date)==start and str(e.end_date)==end

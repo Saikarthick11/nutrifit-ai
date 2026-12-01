@@ -24,4 +24,4 @@ for case in cases:
    key='kcal' if field=='calories' else 'protein_g';total=h['known_totals'][key] if h['foods_with_nutrients'][key] else None;unknown=h['foods_missing_nutrients'][key]
   preds.append({'id':case['id'],'result':{'record_ids':[r['id'] for r in h['records']],'known_total':total,'missing_values':unknown,'no_records':not h['records']},'reply':response.json()['reply'],'scope':'Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated.'})
  store.engine.dispose()
-p=ROOT/'evaluation/results/v2_summary_predictions.json';p.write_text(json.dumps(preds,indent=2)+'\n');print('Collected',len(preds),'production summary fixture results')
+p=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'evaluation/results/v2_summary_predictions.json';p.write_text(json.dumps(preds,indent=2)+'\n');print('Collected',len(preds),'production summary fixture results')

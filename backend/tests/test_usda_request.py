@@ -29,3 +29,13 @@ def test_rate_limit_is_safe_and_not_retried(monkeypatch):
     monkeypatch.setattr(nutrition.httpx,'Client',Client)
     with pytest.raises(RuntimeError,match='request limit') as exc: nutrition.search('dal')
     assert 'secret' not in str(exc.value) and len(calls)==1
+
+
+def test_search_uses_bounded_wider_candidates(monkeypatch):
+    captured={}
+    def request(path,params):
+        captured.update(params)
+        return {'foods':[]}
+    monkeypatch.setattr(nutrition,'request',request)
+    assert nutrition.search('orange juice')==[]
+    assert captured['pageSize']==25 and captured['dataType']==nutrition.SUPPORTED

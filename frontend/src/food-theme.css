@@ -25,3 +25,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .chat-panel #food-suggestions .rice-choices{display:flex;flex-wrap:wrap;gap:8px}
 .chat-panel #food-suggestions .rice-choices h3,.chat-panel #food-suggestions .rice-choices p{flex-basis:100%}
 @media(max-width:650px){.chat-panel #food-suggestions{padding:14px}}
+
+/* Explicit gaps keep expanded serving controls separate from their actions. */
+.food .portion-editor{display:grid;gap:20px;min-width:0}
+.food .portion-editor>button{justify-self:start;max-width:100%;white-space:normal;min-height:44px}
+.food .portion-fields{display:grid;gap:18px;min-width:0;padding:20px;border:1px solid #eaded4;border-radius:12px;background:#fffcf8}
+.food fieldset .portion-fields>label,.food .portion-fields details>label{display:grid;gap:8px;margin:0;min-width:0}
+.food .portion-fields h3,.food .portion-fields p{margin:0}
+.food .portion-fields input,.food .portion-fields select{display:block;width:100%;max-width:100%;min-width:0;margin:0;min-height:44px}
+.food .portion-fields summary{font-size:13px;cursor:pointer;line-height:1.5;padding:4px 0}
+.food .portion-fields details[open]>label{margin-top:12px}
+.food .portion-submit{margin:0}
+@media(max-width:650px){.food .portion-fields{padding:14px;gap:16px}.food .portion-editor>.portion-submit{width:100%;justify-self:stretch}}

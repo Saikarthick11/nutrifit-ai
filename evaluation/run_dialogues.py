@@ -22,7 +22,7 @@ def main():
     if not help_reply:draft=provider(messages,date.fromisoformat(case['reference_date']),draft) if a.mode=='llm' else baseline(turn['text'],date.fromisoformat(case['reference_date']),draft)
     pred=draft.model_dump(mode='json') if draft else {};actual=missing_slots(draft) if draft else ['intent']
     messages.append({'role':'assistant','content':help_reply or question(draft) or 'Ready to review.'})
-   except Exception as exc:pred={};actual=[];error='rate_limit' if isinstance(exc,RuntimeError) and 'Gemini quota or rate limit reached.' in str(exc) else type(exc).__name__
+   except Exception as exc:pred={};actual=[];error='rate_limit' if isinstance(exc,RuntimeError) and 'Gemini quota or rate limit reached.' in str(exc) else next((label for prefix,label in [('Gemini took too long','timeout'),('Gemini returned an invalid','invalid_extraction'),('Gemini did not complete','incomplete_output'),('Gemini returned no structured','empty_output'),('Unable to reach Gemini','transport_error'),('Google returned a different model','model_mismatch'),('Gemini request failed','upstream_failure')] if isinstance(exc,RuntimeError) and str(exc).startswith(prefix)),type(exc).__name__)
    gold=turn['expected'];expected=missing(gold)
    rows.append(dict(id=case['id'],turn=i+1,exact_match=pred==gold,prediction=pred,error=error,unexpected_missing_slots=sorted(set(actual)-set(expected)),omitted_missing_slots=sorted(set(expected)-set(actual))))
    if error=='rate_limit':break

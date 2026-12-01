@@ -75,3 +75,17 @@ def test_partial_pending_counts_only_missing_food(monkeypatch):
         assert h['known_totals']['kcal']==150 and h['foods_missing_nutrients']['kcal']==1
         assert h['foods_with_nutrients']['kcal']==1
         assert h['records'][0]['extraction']['workouts'][0]['duration_minutes']==10
+
+
+def test_wider_search_refreshes_legacy_cache_and_keeps_outage_fallback(monkeypatch):
+    import hashlib
+    key='search:'+hashlib.sha256(b'orange juice').hexdigest()
+    store=Store('sqlite:///:memory:')
+    old=[{'fdc_id':1,'description':'old fixture','data_type':'Foundation'}]
+    store.cache_put(key,old,datetime.now(timezone.utc).isoformat())
+    monkeypatch.setattr(nutrition,'search',lambda q:unavailable())
+    assert nutrition.cached_search(store,'orange juice')[0]['fdc_id']==1
+    monkeypatch.setattr(nutrition,'search',lambda q:[{'fdc_id':2,'description':'new fixture','data_type':'Foundation'}])
+    assert nutrition.cached_search(store,'orange juice')[0]['fdc_id']==2
+    monkeypatch.setattr(nutrition,'search',lambda q:unavailable())
+    assert nutrition.cached_search(store,'orange juice')[0]['fdc_id']==2
