@@ -4,7 +4,7 @@ from pathlib import Path
 from collections import defaultdict
 from extended_metrics import score
 ROOT=Path(__file__).parent;DATA=ROOT/'datasets/v2_prepared';RESULTS=ROOT/'results'
-parser=argparse.ArgumentParser();parser.add_argument('--prefix',default='v2');args=parser.parse_args();prefix=args.prefix
+parser=argparse.ArgumentParser();parser.add_argument('--prefix',default='dec01');args=parser.parse_args();prefix=args.prefix
 cases={c['id']:c for c in json.loads((DATA/'extraction_200.json').read_text())};digest=hashlib.sha256((DATA/'extraction_200.json').read_bytes()).hexdigest();summaries=[]
 for file in [f'{prefix}_baseline.json',f'{prefix}_llm.json']:
  path=RESULTS/file

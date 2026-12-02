@@ -2,7 +2,7 @@
 
 Each teammate labels their own 20 inputs before seeing the other sheet or the existing answer key. Do not discuss labels until both are finished. Use the initial message only; do not invent follow-up answers. Reference date is November 25, 2026.
 
-Replace each null `label` with an object containing intent, foods, workouts, date and end_date. Missing values stay null; empty entity lists are []. Foods have name, quantity and unit. Workouts have name and duration_minutes. Intent is meal_log, workout_log, history or unknown. Use the conventions in ../datasets/v1_1_frozen/ANNOTATION_GUIDE.md. Do not open LABEL_REVIEW.md while labeling.
+Replace each null `label` with an object containing intent, foods, workouts, date and end_date. Missing values stay null; empty entity lists are []. Foods have name, quantity and unit. Workouts have name and duration_minutes. Intent is meal_log, workout_log, history or unknown. Use the conventions in ANNOTATION_GUIDE.md.
 
 After both files are complete:
 

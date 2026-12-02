@@ -6,7 +6,7 @@
 4. Open Dashboard / Journal. Verify both foods and workout minutes, then edit the entry if needed. Use clearly identified demo records; avoid deleting personal records.
 5. Ask “How long did I exercise today?” in Questions and check it against the journal. Ask a weekly protein comparison and show that unlogged days are not treated as zero intake.
 6. Show an incomplete entry and explain why it is not saved. Show an unsupported question and the bounded response.
-7. Present original frozen scores separately from current regression results. Explain the small public-data pilot and pending reviewer agreement honestly.
+7. Present the retained complete comparison separately from post-fix regression results. Explain the small public-data pilot and pending reviewer agreement honestly.
 
 Automated regression commands:
 

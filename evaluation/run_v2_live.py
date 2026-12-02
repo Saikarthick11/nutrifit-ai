@@ -4,7 +4,7 @@ from pathlib import Path
 from datetime import datetime,timezone
 from run import run_case,PacedGemini,PROMPT_VERSION,NORMALIZATION_VERSION,gemini_model
 from models import Extraction
-ROOT=Path(__file__).parent;data=ROOT/'datasets/v2_prepared/extraction_200.json';out=ROOT/'results/v2_llm.json'
+ROOT=Path(__file__).parent;data=ROOT/'datasets/v2_prepared/extraction_200.json';out=ROOT/'results/dec01_final_llm.json'
 parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=out);args=parser.parse_args();out=args.output
 implementation={name:hashlib.sha256((ROOT.parent/'backend'/name).read_bytes()).hexdigest() for name in ['extraction.py','models.py']}
 cases=json.loads(data.read_text());digest=hashlib.sha256(data.read_bytes()).hexdigest()
