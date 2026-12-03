@@ -37,3 +37,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .food .portion-fields details[open]>label{margin-top:12px}
 .food .portion-submit{margin:0}
 @media(max-width:650px){.food .portion-fields{padding:14px;gap:16px}.food .portion-editor>.portion-submit{width:100%;justify-self:stretch}}
+
+/* Direct entry controls and compact food review. */
+.chat-workspace .messages{height:auto;min-height:180px;max-height:340px}
+.entry-details{padding:22px 24px;border-top:1px solid #eaded4;background:#fffcf8}
+.entry-details h3{margin:0 0 6px;font-size:17px}.entry-details p{margin:0 0 18px;color:#806b60;font-size:13px}
+.entry-details fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:16px}.entry-details legend{font-size:13px;font-weight:600;margin-bottom:10px}
+.date-options{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.date-options button,.date-options input{min-height:40px;width:auto;border:1px solid #e3d7ce;border-radius:9px;background:white;color:#624b40;padding:8px 12px}.date-options button[aria-pressed=true]{background:#f9e6d5;border-color:#b65b34;color:#803d23}
+.detail-row{display:grid;grid-template-columns:minmax(100px,1fr) 110px 130px;gap:12px;align-items:center;padding:14px;background:white;border:1px solid #ecdfd5;border-radius:12px}.detail-row label{display:grid;gap:5px;font-size:12px;color:#806b60}.detail-row input,.detail-row select{width:100%;min-width:0;margin:0;min-height:40px}.entry-details .confirm{justify-self:start;margin-top:4px}
+.chat-panel #food-suggestions{padding:20px;display:grid;gap:14px;background:#faf7f3}.chat-panel #food-suggestions .food{padding:16px!important;border:1px solid #e7dcd2;border-radius:14px;background:white}.chat-panel #food-suggestions .food>h3{font-size:16px;margin:0 0 12px}
+.chat-panel #food-suggestions .rice-choices{padding:12px 0;margin:0;border:0;background:transparent;gap:8px}.chat-panel #food-suggestions .rice-choices h3{font-size:13px;margin:0 0 4px;color:#806b60;font-weight:500}.chat-panel #food-suggestions .rice-choices .secondary{padding:9px 14px;margin:0;min-height:40px;border-radius:9px;background:white;border:1px solid #e3d7ce;font-size:13px}.chat-panel #food-suggestions .rice-choices button[aria-pressed=true]{background:#f9e6d5;border-color:#b65b34;color:#803d23}
+.lookup-notice{background:#fcf6eb;border:1px solid #ecdcc0;border-radius:10px;padding:14px;margin-bottom:12px;font-size:13px;color:#725c41}.lookup-notice p{margin:6px 0 12px}.lookup-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.lookup-notice .secondary{margin:0;font-size:12px;padding:8px 12px}
+@media(max-width:650px){.entry-details{padding:16px}.detail-row{grid-template-columns:1fr 1fr}.detail-row strong{grid-column:1/-1}.date-options input{max-width:100%}.chat-panel #food-suggestions{padding:12px}.chat-workspace .messages{min-height:160px;max-height:300px}}

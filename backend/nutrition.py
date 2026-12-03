@@ -14,6 +14,10 @@ def request(path, params=None):
         try:
             with httpx.Client(timeout=20) as client:
                 response = client.get(BASE+path,params={'api_key':key,**(params or {})})
+                # Some USDA gateway paths reject valid GET searches with HTML 400.
+                # The equivalent JSON search endpoint avoids that query-string path.
+                if path=='/foods/search' and response.status_code==400:
+                    response=client.post(BASE+path,params={'api_key':key},json=params or {})
                 response.raise_for_status()
                 return response.json()
         except httpx.HTTPStatusError as exc:

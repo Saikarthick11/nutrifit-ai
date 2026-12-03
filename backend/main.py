@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from models import Message, Turn, Start, Selection, Confirm, Extraction
+from models import Message, Turn, Start, Selection, Confirm, Extraction, DraftDetails
 from extraction import baseline, llm, missing_slots, question, gemini_model, clarification_help
 from storage import Store, Conflict
 import nutrition
@@ -206,6 +206,25 @@ def create_app(store=None):
     def food(fdc_id:int):
         d=external(nutrition.cached_detail,app.state.store,fdc_id)
         return {'fdc_id':d['fdcId'],'description':d['description'],'portions':nutrition.portions(d),'cache':d.get('cache')}
+    @app.post('/conversations/{id}/details')
+    def draft_details(id:str,body:DraftDetails):
+        s=get(id,body.version); active(s)
+        if s.get('label_review'): raise HTTPException(422,'Use the label review form for this entry.')
+        e=Extraction.model_validate(s['extraction']) if s['extraction'] else None
+        if not e or e.intent not in ('meal_log','workout_log'):
+            raise HTTPException(422,'Start a single meal or workout first.')
+        if body.date>today(): raise HTTPException(422,'Choose today or a past date.')
+        if [f.name for f in body.foods]!=[f.name for f in e.foods] or [w.name for w in body.workouts]!=[w.name for w in e.workouts]:
+            raise HTTPException(422,'Use chat to change foods or activities.')
+        for i,f in enumerate(body.foods):
+            if f!=e.foods[i]: s['nutrition'].pop(str(i),None)
+        e.date=body.date;e.foods=body.foods;e.workouts=body.workouts
+        missing=missing_slots(e)
+        if missing: raise HTTPException(422,'Complete the quantities, units and durations.')
+        s.update(extraction=e.model_dump(mode='json'),missing_fields=[],status='nutrition' if len(s['nutrition'])<len(e.foods) else 'ready')
+        s['reply']='Review your food choices below.' if e.foods else 'Ready to review and save.'
+        s['messages']=s['messages']+[{'role':'assistant','content':s['reply']}]
+        return save(s,body.version)
     @app.post('/conversations/{id}/nutrition')
     def select_food(id:str,body:Selection):
         s=get(id,body.version); active(s)

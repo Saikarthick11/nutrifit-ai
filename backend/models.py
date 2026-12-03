@@ -41,3 +41,9 @@ class Selection(StrictModel):
 class Confirm(StrictModel):
     version: int = Field(ge=0)
     allow_pending: bool = False
+
+class DraftDetails(StrictModel):
+    version: int = Field(ge=0)
+    date: Date
+    foods: list[Food] = Field(max_length=20)
+    workouts: list[Workout] = Field(max_length=20)
