@@ -2,7 +2,7 @@ export type Food = {name:string;quantity:number|null;unit:string|null};
 export type NutrientKey = 'kcal'|'protein_g'|'carbs_g'|'fat_g';
 export type Nutrients = Record<NutrientKey,number|null>;
 export type Nutrition = {cache?:{cached:boolean;stale:boolean;fetched_at:string};source?:'nutrition_label';fdc_id?:number;description:string;grams:number|null;portion_source:string;source_url?:string;nutrients:Nutrients};
-export type Draft = {intent:string;date:string|null;end_date:string|null;foods:Food[];workouts:{name:string;duration_minutes:number|null}[]};
+export type Draft = {meal_type?:'breakfast'|'lunch'|'dinner'|'snack'|null;notes?:string;intent:string;date:string|null;end_date:string|null;foods:Food[];workouts:{name:string;duration_minutes:number|null}[]};
 export type Entry = {id:string;date:string;extraction:Draft;nutrition:Record<string,Nutrition>};
 export type History = {start:string;end:string;known_totals:Record<NutrientKey,number>;foods_missing_nutrients:Record<NutrientKey,number>;records:Entry[]};
 export type Conversation = {label_review?:Record<string,unknown>;edit_source?:string;edit_source_version?:number;id:string;version:number;mode:'baseline'|'llm';status:string;reply:string;messages:{role:string;content:string}[];extraction:Draft|null;nutrition:Record<string,Nutrition>;history?:History};
@@ -47,4 +47,15 @@ export async function api<T>(path:string,body?:unknown):Promise<T>{
  try{data=await response.json();}catch{throw new Error('The service is unavailable. Please try again in a moment.');}
  if(!response.ok)throw new Error(typeof data.detail==='string'?data.detail:'Please check the entered values.');
  return data as T;
+}
+
+export function formatFoodAmount(food:Food,includeName=true):string {
+ const quantity=food.quantity==null?'Amount needed':food.quantity.toLocaleString('en-US',{maximumFractionDigits:3});
+ const raw=food.unit??'';
+ const unit=raw==='count'?'':food.quantity===1?({slices:'slice',grams:'gram',teaspoons:'teaspoon',tablespoons:'tablespoon',cups:'cup',servings:'serving',packets:'packet'} as Record<string,string>)[raw]??raw:raw;
+ return [quantity,unit,includeName?food.name:''].filter(Boolean).join(' ');
+}
+export function formatNutrient(value:number|null):string {
+ if(value==null)return 'Unknown';
+ return value>0&&value<0.1?'<0.1':value.toLocaleString('en-US',{maximumFractionDigits:1});
 }

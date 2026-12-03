@@ -1,6 +1,7 @@
 // Execute the actual FoodPicker mount effect with deterministic API/hook doubles.
 // Measures initial suggestions only, not user confirmation or live USDA retrieval.
 import fs from 'node:fs';
+import {formatFoodAmount} from '../frontend/src/data.ts';
 import vm from 'node:vm';
 import {createRequire} from 'node:module';
 const require=createRequire(new URL('../frontend/package.json',import.meta.url));
@@ -18,7 +19,7 @@ for(const c of cases){
  const foodName=c.query.replace(/^(I ate |Find a match for |For my meal I had |Please match |My food was )/,'');
  const fakeReact={useState:x=>[typeof x==='function'?x():x,()=>{}],useEffect:fn=>effects.push(fn)};
  const api=async path=>{if(path.startsWith('/foods/search'))return c.candidates;requested=Number(path.split('/').at(-1));return {fdc_id:requested,description:c.candidates.find(x=>x.fdc_id===requested)?.description,portions:[]};};
- vm.runInNewContext(compiled,{exports:module.exports,module,require:name=>name==='react'?fakeReact:name==='./data'?{api}:name==='./foodMatching'?helperModule.exports:name==='./standardPortion'?portionModule.exports:require(name),console});
+ vm.runInNewContext(compiled,{exports:module.exports,module,require:name=>name==='react'?fakeReact:name==='./data'?{api,formatFoodAmount}:name==='./foodMatching'?helperModule.exports:name==='./standardPortion'?portionModule.exports:require(name),console});
  module.exports.FoodPicker({food:{name:foodName,quantity:1,unit:'count'},index:0,conversation:{nutrition:{},status:'nutrition'},onChange:()=>{},onAction:()=>{},busy:false});
  for(const effect of effects)effect();
  await new Promise(resolve=>setImmediate(resolve));

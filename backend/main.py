@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from models import Message, Turn, Start, Selection, Confirm, Extraction, DraftDetails
-from extraction import baseline, llm, missing_slots, question, gemini_model, clarification_help
+from extraction import baseline, llm, missing_slots, question, gemini_model, clarification_help, normalize_names
 from storage import Store, Conflict
 import nutrition
 import label_ocr
@@ -93,10 +93,25 @@ def create_app(store=None):
         source=get(id)
         if source['status']!='confirmed' or not app.state.store.record_exists(id):
             raise HTTPException(404,'Saved entry not found.')
+        extraction=deepcopy(source['extraction']);values=deepcopy(source['nutrition'])
+        if not source.get('label_review'):
+            original=Extraction.model_validate(extraction)
+            normalized=normalize_names(original)
+            if len(normalized.foods)>len(original.foods):
+                # Only the edit draft changes. Keep nutrition for untouched food rows.
+                values={};used=set()
+                for new_index,food in enumerate(normalized.foods):
+                    for old_index,old_food in enumerate(original.foods):
+                        if old_index not in used and food==old_food:
+                            used.add(old_index)
+                            if str(old_index) in source['nutrition']: values[str(new_index)]=deepcopy(source['nutrition'][str(old_index)])
+                            break
+                extraction=normalized.model_dump(mode='json')
+        missing=missing_slots(Extraction.model_validate(extraction))
         reply=('Editing a saved label entry. Choose Review label values to change the amount, date or nutrition.' if source.get('label_review') else 'Editing a saved entry. Tell me what to change, then review and save changes.')+' Your original entry stays unchanged until confirmation.'
         return app.state.store.create({'id':str(uuid4()),'version':0,'mode':body.mode,
-            'status':('nutrition' if len(source['nutrition'])<len(source['extraction']['foods']) else 'ready'),'messages':[{'role':'assistant','content':reply}],
-            'extraction':source['extraction'],'nutrition':source['nutrition'],'missing_fields':[],
+            'status':('draft' if missing else 'nutrition' if len(values)<len(extraction['foods']) else 'ready'),'messages':[{'role':'assistant','content':reply}],
+            'extraction':extraction,'nutrition':values,'missing_fields':missing,
             'reply':reply,'edit_source':id,'edit_source_version':source['version'],**({'label_review':source['label_review']} if source.get('label_review') else {})})
     @app.get('/conversations/{id}')
     def conversation(id:str): return get(id)
@@ -145,6 +160,11 @@ def create_app(store=None):
                 nutrition_override[str(index)]=external(personal.scale_nutrition,nutrition_override[str(index)],factor)
         else:
             e=external(llm,messages,today(),previous) if s['mode']=='llm' else external(baseline,body.text,today(),previous)
+        if e.intent in ('meal_log','workout_log','mixed_log'):
+            meal_tag=re.search(r'\b(breakfast|lunch|dinner|snack)\b',body.text,re.I)
+            if meal_tag: e.meal_type=meal_tag.group(1).lower()
+            elif previous and not e.meal_type: e.meal_type=previous.meal_type
+            if previous and not e.notes: e.notes=previous.notes
         s.pop('weekly_summary',None)
         if s.get('edit_source') and e.intent not in ['meal_log','workout_log','mixed_log']:
             raise HTTPException(422,'An edit must remain a meal or workout. Describe the corrected entry.')
@@ -219,6 +239,7 @@ def create_app(store=None):
         for i,f in enumerate(body.foods):
             if f!=e.foods[i]: s['nutrition'].pop(str(i),None)
         e.date=body.date;e.foods=body.foods;e.workouts=body.workouts
+        e.meal_type=body.meal_type;e.notes=body.notes.strip()
         missing=missing_slots(e)
         if missing: raise HTTPException(422,'Complete the quantities, units and durations.')
         s.update(extraction=e.model_dump(mode='json'),missing_fields=[],status='nutrition' if len(s['nutrition'])<len(e.foods) else 'ready')
@@ -231,8 +252,13 @@ def create_app(store=None):
         if s.get('label_review'): raise HTTPException(422,'Use the label review form for this entry.')
         e=Extraction.model_validate(s['extraction']) if s['extraction'] else None
         if not e or e.intent not in ('meal_log','mixed_log') or missing_slots(e) or body.food_index>=len(e.foods): raise HTTPException(422,'Complete the meal draft before selecting nutrition.')
+        if (body.consumed_quantity is None)!=(body.consumed_unit is None): raise HTTPException(422,'Supply both the consumed quantity and unit.')
         d=external(nutrition.cached_detail,app.state.store,body.fdc_id)
         n=external(nutrition.calculate,d,body.grams,body.portion_id,body.portion_count)
+        if body.consumed_quantity is not None:
+            e.foods[body.food_index].quantity=body.consumed_quantity
+            e.foods[body.food_index].unit=body.consumed_unit
+            s['extraction']=e.model_dump(mode='json')
         s['nutrition'][str(body.food_index)]=n
         if len(s['nutrition'])==len(e.foods):
             s['status']='ready';s['reply']='All portions verified. Review the food matches and gram weights, then Confirm and save.'

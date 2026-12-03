@@ -45,3 +45,25 @@ def test_countable_missing_quantity_does_not_need_unit_question():
     result=normalize_names(Extraction(intent='workout_log',workouts=[Workout(name='hiking session',duration_minutes=30),Workout(name='custom session')]))
     assert result.workouts[0].name=='hiking'
     assert result.workouts[1].name=='custom session'
+
+
+@pytest.mark.parametrize('name',['avocado toast with honey','avacado toast with honey','toast with avocado and honey'])
+def test_explicit_toast_toppings_are_separate_and_not_assigned_bread_quantity(name):
+    source=Extraction(intent='meal_log',foods=[{'name':name,'quantity':2,'unit':'slices'}])
+    result=normalize_names(source)
+    assert [f.name for f in result.foods]==['toast','avocado','honey']
+    assert result.foods[0].quantity==2 and result.foods[0].unit=='slices'
+    assert all(f.quantity is None and f.unit is None for f in result.foods[1:])
+    assert source.foods[0].name==name
+    assert normalize_names(result)==result
+
+
+def test_topping_split_does_not_invent_restaurant_ingredients_or_duplicate_explicit_toppings():
+    source=Extraction(intent='meal_log',foods=[{'name':'kung pao chicken from Panda Express','quantity':1,'unit':'serving'},{'name':'toast','quantity':2,'unit':'slices'},{'name':'honey','quantity':1,'unit':'teaspoons'}])
+    assert normalize_names(source)==source
+
+
+def test_baseline_recognizes_honey_and_avocado_separately():
+    e=baseline('I ate 2 slices toast with avocado and 1 teaspoon honey today',date(2026,12,3))
+    assert [f.name for f in e.foods]==['toast','avocado','honey']
+    assert e.foods[-1].quantity==1 and e.foods[-1].unit=='teaspoons'

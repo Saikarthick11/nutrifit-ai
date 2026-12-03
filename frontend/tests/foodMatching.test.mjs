@@ -63,3 +63,9 @@ test('wider live results preserve whole almonds and ready-to-drink orange juice'
  assert.equal(suitableFood('orange juice','Orange juice, 100%, NFS'),true);
  assert.equal(suitableFood('orange juice','Orange juice, chilled, includes from concentrate'),true);
 });
+
+test('plain honey rejects honey-flavoured dishes and preserves actual honey',()=>{
+ for(const d of ['Honey mustard','Cereals, honey nut','Chicken, honey glazed','Honey butter','Honey roasted almonds','Honey syrup'])assert.equal(suitableFood('honey',d),false,d);
+ for(const d of ['Honey','Honey, raw','Honey, clover'])assert.equal(suitableFood('honey',d),true,d);
+ assert.deepEqual(suitableMatches('honey',[{description:'Honey mustard'},{description:'Honey'}]),[{description:'Honey'}]);
+});

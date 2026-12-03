@@ -24,7 +24,7 @@ def missing(e):
  return result
 
 def check_frame(e,reference):
- assert Extraction.model_validate(e).model_dump(mode='json')==e
+ assert Extraction.model_validate(e).model_dump(mode='json',include=set(e))==e
  if e['date']:assert e['date']<=reference
  if e['end_date']:assert e['date']<=e['end_date']<=reference
  if e['intent'] in ('meal_log','workout_log','mixed_log'):assert e['end_date'] is None

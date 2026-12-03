@@ -52,3 +52,29 @@ def test_only_saved_entries_can_be_edited(client):
  s=saved_workout(client);draft=edit(client,s)
  assert client.post('/conversations/'+draft['id']+'/messages',json={'version':draft['version'],'text':'Show nutrition yesterday'}).status_code==422
  assert len(history(client)['records'])==1
+
+
+def test_edit_old_toast_toppings_splits_only_draft_and_retains_untouched_nutrition(client):
+    from copy import deepcopy
+    store=client.app.state.store
+    e={'intent':'meal_log','date':'2026-12-03','end_date':None,'foods':[{'name':'bread','quantity':2,'unit':'slices'},{'name':'avacado toast with honey','quantity':1,'unit':'slices'}],'workouts':[]}
+    n={'0':{'description':'Bread, white','grams':56,'nutrients':{'kcal':149.52,'protein_g':5.281,'carbs_g':27.552,'fat_g':2.01}}}
+    source=store.create({'id':'legacy-toast','version':0,'status':'draft','mode':'llm','extraction':deepcopy(e),'nutrition':deepcopy(n),'messages':[]})
+    source['status']='confirmed';store.save(source,0,{'extraction':e,'nutrition':n})
+    draft=client.post('/records/legacy-toast/edit',json={'mode':'llm'}).json()
+    assert [f['name'] for f in draft['extraction']['foods']]==['bread','toast','avocado','honey']
+    assert draft['status']=='draft' and draft['nutrition']==n
+    original=client.get('/history?start=2026-12-03&end=2026-12-03').json()['records'][0]
+    assert original['extraction']==e and original['nutrition']==n
+
+
+def test_reviewed_amount_updates_food_text_and_nutrition_together(client,monkeypatch):
+    monkeypatch.setattr(nutrition,'detail',lambda _:DATA)
+    s=turn(client,start(client),'I ate 2 eggs today')
+    body={'version':s['version'],'food_index':0,'fdc_id':123,'grams':150,'consumed_quantity':3,'consumed_unit':'count'}
+    r=client.post('/conversations/'+s['id']+'/nutrition',json=body)
+    assert r.status_code==200
+    draft=r.json();assert draft['extraction']['foods'][0]['quantity']==3 and draft['nutrition']['0']['grams']==150
+    assert history(client)['records']==[]
+    body={'version':draft['version'],'food_index':0,'fdc_id':123,'grams':100,'consumed_quantity':2}
+    assert client.post('/conversations/'+s['id']+'/nutrition',json=body).status_code==422

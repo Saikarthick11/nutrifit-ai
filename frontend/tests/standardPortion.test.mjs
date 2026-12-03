@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {standardPortion} from '../src/standardPortion.ts';
+import {servingOptions} from '../src/standardPortion.ts';
 const regular={id:1,amount:1,label:'1 medium or regular slice',grams:33};
 test('three slices retain quantity using the regular USDA serving',()=>{
  const p=standardPortion('slices',[{id:2,amount:1,label:'1 thin slice',grams:20},regular]);
@@ -26,4 +27,19 @@ test('FNDDS explicit label amount works when amount field is absent',()=>{
  assert.equal(p.amount,1);
  assert.equal(2/p.amount*p.grams,66);
  assert.equal(standardPortion('slices',[{id:2,label:'regular slice',grams:33}]),undefined);
+});
+
+test('spoon abbreviations retain honey quantity using the complete listed portion',()=>{
+ assert.equal(standardPortion('tsp',[{id:1,amount:1,label:'1 teaspoon',grams:7}])?.id,1);
+ assert.equal(standardPortion('tablespoons',[{id:2,amount:1,label:'1 tbsp',grams:21}])?.id,2);
+});
+
+
+test('honey teaspoon uses one third of the listed USDA tablespoon, not an assumed weight',()=>{
+ const [p]=servingOptions('teaspoons',[{id:9,amount:1,label:'1 tbsp',grams:21}]);
+ assert.equal(p.id,9);assert.equal(p.label,'1 teaspoon');assert.equal(p.grams,7);assert.equal(p.multiplier,1/3);
+ assert.equal(standardPortion('teaspoons',[p])?.id,9);
+});
+test('regular bread serving is preferred over a large thick slice',()=>{
+ assert.equal(standardPortion('slices',[{id:1,amount:1,label:'1 large or thick slice',grams:39},{id:2,amount:1,label:'1 medium or regular slice',grams:25}])?.id,2);
 });
