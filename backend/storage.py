@@ -62,10 +62,11 @@ class Store:
     def record_exists(self,id):
         with self.engine.connect() as c:
             return c.execute(select(records.c.id).where(records.c.id==id)).first() is not None
-    def history(self,start,end):
+    def history(self,start,end,meal_type=None):
         with self.engine.connect() as c:
             rows = c.execute(select(records.c.id,records.c.date,records.c.payload).where(records.c.date>=start,records.c.date<=end).order_by(records.c.date,records.c.id)).all()
         items = [{'id':r.id,'date':r.date.isoformat(),**r.payload} for r in rows]
+        if meal_type: items=[r for r in items if r['extraction'].get('meal_type')==meal_type]
         totals = {k:0.0 for k in ['kcal','protein_g','carbs_g','fat_g']}
         unknown = {k:0 for k in totals}
         known = {k:0 for k in totals}

@@ -39,3 +39,21 @@ def test_search_uses_bounded_wider_candidates(monkeypatch):
     monkeypatch.setattr(nutrition,'request',request)
     assert nutrition.search('orange juice')==[]
     assert captured['pageSize']==25 and captured['dataType']==nutrition.SUPPORTED
+
+
+def test_search_gateway_400_uses_json_fallback(monkeypatch):
+    calls=[]
+    class Client:
+        def __init__(self,**kwargs): pass
+        def __enter__(self): return self
+        def __exit__(self,*args): pass
+        def get(self,*args,**kwargs):
+            return httpx.Response(400,text='<html>Bad Request</html>',request=httpx.Request('GET','https://example.com'))
+        def post(self,url,**kwargs):
+            calls.append(kwargs)
+            return httpx.Response(200,json={'foods':[]},request=httpx.Request('POST','https://example.com'))
+    monkeypatch.setenv('USDA_API_KEY','test')
+    monkeypatch.setattr(nutrition.httpx,'Client',Client)
+    assert nutrition.search('egg whole cooked hard-boiled')==[]
+    assert calls[0]['json']['query']=='egg whole cooked hard-boiled'
+    assert 'api_key' not in calls[0]['json']

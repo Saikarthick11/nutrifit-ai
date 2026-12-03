@@ -11,7 +11,7 @@ for c in json.loads((ROOT/'evaluation/datasets/v2_prepared/planner_10.json').rea
  start=time.monotonic();row={'id':c['id']}
  try:
   p=plan_question(Ask(text=c['text'],scope=c['scope']),date(2026,11,28)).model_dump(mode='json');e=c['expected']
-  row.update(passed=p['topic']=='unsupported' if e['topic']=='unsupported' else p==e,prediction=p)
+  row.update(passed=p['topic']=='unsupported' if e['topic']=='unsupported' else {k:v for k,v in p.items() if k in e}==e,prediction=p)
  except Exception as exc:row.update(passed=False,error=type(exc).__name__)
  rows.append(row)
  args.output.write_text(json.dumps({'scope':'Ten prepared query-plan checks; unsupported requests scored by topic only, because no date query is executed. Not human-validated.','rows':rows},indent=2)+'\n')

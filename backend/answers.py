@@ -11,8 +11,9 @@ from extraction import gemini_model
 class Plan(StrictModel):
     start: date
     end: date
-    topic: Literal['summary','calories','protein','carbs','fat','meals','workouts','goals','highest_day','unsupported']
+    topic: Literal['summary','calories','protein','carbs','fat','meals','workouts','goals','highest_day','notes','unsupported']
     compare: bool = False
+    meal_type: Literal['breakfast','lunch','dinner','snack'] | None = None
 
 class Ask(StrictModel):
     text: str = Field(min_length=1,max_length=2000)
@@ -25,6 +26,7 @@ Dates are inclusive. Questions defaults to today; weekly defaults to the last se
 This week means Monday through today; last week means the previous full Monday–Sunday.
 Explicit dates override defaults. Inherit prior dates/topic for follow-ups such as "and protein?" or "yesterday?".
 compare=true only for explicit comparisons, using the immediately preceding equal-length period.
+Set meal_type to breakfast/lunch/dinner/snack when explicitly requested; inherit it for follow-ups and clear it when the user asks for all meals. Notes questions use topic=notes and return saved comments only.
 Topics: calories, protein, carbs, fat for totals; meals for foods eaten; workouts for activity/minutes;
 goals for saved daily targets; highest_day for the day with most logged calories; summary for an overview.
 Use unsupported for advice, logging/editing requests, ingredient-specific filters, averages, unsupported metrics,
@@ -34,6 +36,11 @@ def quick_plan(body,today):
     # Exact starter questions have known semantics; no network call is needed.
     text=re.sub(r'[?.!]$', '', ' '.join(body.text.lower().split()))
     if body.context is not None: return None
+    meal=re.fullmatch(r'what did i (?:eat|have) for (breakfast|lunch|dinner|snack)(?: (today|yesterday))?',text)
+    if meal:
+        day=today-timedelta(days=1) if meal[2]=='yesterday' else today
+        return Plan(start=day,end=day,topic='meals',meal_type=meal[1])
+
     start=today-timedelta(days=6) if body.scope=='weekly' else today
     starters={
         'summarize my last 7 days':('summary',False,today-timedelta(days=6),today),
@@ -57,7 +64,7 @@ def plan_question(body,today):
     if not key: raise RuntimeError('Questions are not configured yet.')
     try:
         with genai.Client(api_key=key,http_options=types.HttpOptions(timeout=30000,retry_options=types.HttpRetryOptions(attempts=1))) as client:
-            response=client.models.generate_content(model=gemini_model(),contents=json.dumps({'today':today.isoformat(),'scope':body.scope,'previous_context':body.context.model_dump(mode='json') if body.context else None,'question':body.text}),config=types.GenerateContentConfig(system_instruction=PROMPT,response_mime_type='application/json',response_json_schema=Plan.model_json_schema(),temperature=0))
+            response=client.models.generate_content(model=gemini_model(),contents=json.dumps({'today':today.isoformat(),'scope':body.scope,'previous_context':body.context.model_dump(mode='json',exclude_none=True) if body.context else None,'question':body.text}),config=types.GenerateContentConfig(system_instruction=PROMPT,response_mime_type='application/json',response_json_schema=Plan.model_json_schema(),temperature=0))
     except errors.APIError as exc:
         if exc.code==429: message='The question service has reached its usage limit. Please try again later; your saved data is available in Dashboard / Journal.'
         elif exc.code in (401,403): message='The question service could not authenticate. Please check the Gemini API configuration.'
@@ -80,16 +87,16 @@ KEYS={'calories':('kcal','Calories','kcal'),'protein':('protein_g','Protein','g'
 def answer(store,body,today):
     from conversation_help import conversational_reply
     friendly=conversational_reply(body.text,scope=body.scope)
-    if friendly: return {"reply":friendly,"context":body.context.model_dump(mode="json") if body.context else None,"source":None}
+    if friendly: return {"reply":friendly,"context":body.context.model_dump(mode="json",exclude_none=True) if body.context else None,"source":None}
     plan=plan_question(body,today)
     if plan.topic=='unsupported':
-        return {'reply':'I can summarize saved meals, workouts, calories and macros, check your targets, or compare date ranges. Try “How much protein did I log yesterday?” Use Tracking to add or change an entry.','context':body.context.model_dump(mode='json') if body.context else None,'source':None}
+        return {'reply':'I can summarize saved meals, workouts, calories and macros, check your targets, or compare date ranges. Try “How much protein did I log yesterday?” Use Tracking to add or change an entry.','context':body.context.model_dump(mode='json',exclude_none=True) if body.context else None,'source':None}
     if plan.end<plan.start or plan.end>today or (plan.end-plan.start).days>365:
         raise ValueError('Choose a past or current date range of up to 366 days.')
     def summary(a,b):
-        h=store.history(a,b);records=h['records'];meals=[r for r in records if r['extraction']['intent'] in ('meal_log','mixed_log')]
+        h=store.history(a,b,meal_type=plan.meal_type);records=h['records'];meals=[r for r in records if r['extraction']['intent'] in ('meal_log','mixed_log')]
         days=len({r['date'] for r in meals})
-        lines=[f'{a.isoformat()} to {b.isoformat()}']
+        lines=[f'{a.isoformat()} to {b.isoformat()}'+(f' · {plan.meal_type.title()}' if plan.meal_type else '')]
         def nutrient(topic):
             k,label,unit=KEYS[topic]
             if not meals:return f'{label}: no meals logged.'
@@ -115,9 +122,14 @@ def answer(store,body,today):
                 high=max(values.values()); winners=[d for d,v in sorted(values.items()) if v==high]
                 lines.append(f'Highest recorded calories: {high:g} kcal on '+', '.join(winners)+'.')
                 if h['foods_missing_nutrients']['kcal']:lines.append('Some calorie values are missing, so this ranking is incomplete.')
-        elif plan.topic=='meals':
+        elif plan.topic in ('meals','notes'):
             lines.append(f'{len(meals)} saved meal(s).')
-            for r in meals[:8]:lines.append(r['date']+': '+', '.join(f'{f["quantity"]:g} {f["unit"]} {f["name"]}' for f in r['extraction']['foods'])+'.')
+            for r in meals[:8]:
+                e=r['extraction']
+                label=' · '+e['meal_type'].title() if e.get('meal_type') else ''
+                lines.append(r['date']+label+': '+', '.join(f'{f["quantity"]:g} {f["unit"]} {f["name"]}' for f in e['foods'])+'.')
+                if e.get('notes'): lines.append('Note: '+e['notes'])
+                elif plan.topic=='notes': lines.append('No note saved for this meal.')
             if len(meals)>8:lines.append(f'Plus {len(meals)-8} more meals in Dashboard / Journal.')
         else:
             workouts=[w for r in records for w in r['extraction']['workouts']]

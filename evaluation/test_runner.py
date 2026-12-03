@@ -37,3 +37,11 @@ class PacingTests(unittest.TestCase):
         self.assertEqual(self.now, 0)
 
 if __name__ == '__main__': unittest.main()
+
+
+def test_optional_context_is_scored_only_when_annotated():
+    from run import annotated_prediction
+    prediction={'intent':'meal_log','meal_type':'lunch','notes':'Cafe'}
+    assert annotated_prediction(prediction,{'intent':'meal_log'})=={'intent':'meal_log'}
+    assert annotated_prediction(prediction,{'intent':'meal_log','meal_type':'dinner'})=={'intent':'meal_log','meal_type':'lunch'}
+    assert prediction['notes']=='Cafe'  # Keep the raw provider prediction intact.

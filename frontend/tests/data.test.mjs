@@ -11,3 +11,9 @@ test('seven day chart includes only dates inside range',()=>{const days=weekSeri
 
 test('combined entry contributes both meal totals and workout minutes once',()=>{const s=summarize([{...meal,extraction:{...meal.extraction,intent:'mixed_log',workouts:[{name:'walking',duration_minutes:30}]}}]);assert.equal(s.meals,1);assert.equal(s.totals.kcal,170);assert.equal(s.workouts,1);assert.equal(s.minutes,30);});
 test('pending meals remain logged with unknown nutrition',()=>{const s=summarize([{...meal,nutrition:{}}]);assert.equal(s.meals,1);assert.equal(s.known.kcal,0);assert.equal(s.missing.kcal,2);});
+
+test('human-readable quantities and nutrients preserve unknowns and small positive values',async()=>{
+ const {formatFoodAmount,formatNutrient}=await import('../src/data.ts');
+ assert.equal(formatFoodAmount({name:'honey',quantity:1,unit:'teaspoons'}),'1 teaspoon honey');
+ assert.equal(formatNutrient(5.281),'5.3');assert.equal(formatNutrient(null),'Unknown');assert.equal(formatNutrient(0),'0');assert.equal(formatNutrient(.021),'<0.1');
+});

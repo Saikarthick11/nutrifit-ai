@@ -6,7 +6,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'backend'))
 from extraction import baseline,question,missing_slots
 from models import Extraction
 from conversation_help import conversational_reply
-from run import PacedGemini
+from run import PacedGemini,annotated_prediction
 from validate_prepared import missing
 
 def main():
@@ -24,7 +24,7 @@ def main():
     messages.append({'role':'assistant','content':help_reply or question(draft) or 'Ready to review.'})
    except Exception as exc:pred={};actual=[];error='rate_limit' if isinstance(exc,RuntimeError) and 'Gemini quota or rate limit reached.' in str(exc) else next((label for prefix,label in [('Gemini took too long','timeout'),('Gemini returned an invalid','invalid_extraction'),('Gemini did not complete','incomplete_output'),('Gemini returned no structured','empty_output'),('Unable to reach Gemini','transport_error'),('Google returned a different model','model_mismatch'),('Gemini request failed','upstream_failure')] if isinstance(exc,RuntimeError) and str(exc).startswith(prefix)),type(exc).__name__)
    gold=turn['expected'];expected=missing(gold)
-   rows.append(dict(id=case['id'],turn=i+1,exact_match=pred==gold,prediction=pred,error=error,unexpected_missing_slots=sorted(set(actual)-set(expected)),omitted_missing_slots=sorted(set(expected)-set(actual))))
+   rows.append(dict(id=case['id'],turn=i+1,exact_match=annotated_prediction(pred,gold)==gold,prediction=pred,error=error,unexpected_missing_slots=sorted(set(actual)-set(expected)),omitted_missing_slots=sorted(set(expected)-set(actual))))
    if error=='rate_limit':break
   a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps({'scope':'Scripted-turn extraction adapter with help handling, not persisted API workflows. Slot differences are clarification proxies, not a human unnecessary-question judgment.','status':'quota_blocked' if error=='rate_limit' else 'in_progress','mode':a.mode,'dataset_sha256':hashlib.sha256(a.dataset.read_bytes()).hexdigest(),'rows':rows},indent=2)+'\n')
   if error=='rate_limit':raise SystemExit(2)

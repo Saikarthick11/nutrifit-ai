@@ -108,6 +108,14 @@ SQLite is an optional local development backend: set `DATABASE_URL=sqlite:///nut
 
 The Research view exposes a limited rule-based baseline without Gemini. Normal Chat uses Gemini. USDA credentials are needed for food retrieval. No fabricated nutrition fallback is used when a provider fails.
 
+## Meal context and serving review
+
+Food matches and amounts are staged in one review. There are no per-food confirmation buttons: **Save meal** applies reviewed amounts and saves once. Missing nutrition requires the explicit **Save now and add missing nutrition later** choice. Editing an amount updates its displayed food quantity and nutrition together. Simple toast toppings (such as avocado and honey) are separate foods; unknown topping amounts still require review. Honey teaspoon amounts can use the exact 3-teaspoons-per-tablespoon conversion from a listed USDA tablespoon weight. Source calculations remain available under collapsed details.
+
+The entry form offers editable serving quantities for dishes, alongside household units and optional measured grams. A suggested quantity of one must be reviewed; it is not an inferred amount eaten or an assumed gram weight. Nutrition still requires a compatible USDA portion or measured weight. If a restaurant-specific match or portion is unavailable, save with nutrition pending rather than inventing calories.
+
+Meals can include breakfast, lunch, dinner or snack and an optional note. Explicit meal labels and dates are extracted from chat; otherwise the form defaults the date to today in the configured application timezone. Today and Yesterday show their calendar dates. Meal labels and notes are saved with the entry and retained during editing. Journal questions can filter by meal label, including nutrient totals; older entries without labels are excluded from label-specific results. Notes are displayed as saved text, not interpreted as nutrition facts.
+
 ## Nutrition and OCR behavior
 
 USDA nutrients are calculated as `nutrient per 100 g × reviewed grams / 100`. Household portions use the gram weight for the complete selected USDA portion row. Counts and cups are not assumed to have a particular weight. Users review the food, preparation, quantity, and portion before confirmation.
@@ -132,8 +140,10 @@ From `frontend`:
 
 ```sh
 npm run build
-node --experimental-strip-types --test tests/data.test.mjs
+node --experimental-strip-types --test tests/*.test.mjs
 ```
+
+A complete workout goes directly to a compact activity/date/duration review with **Save workout**. Its editor stays collapsed unless details are missing or the user chooses **Edit workout**; meal controls and label scanning are hidden for workouts.
 
 The tests cover dialogue, confirmation, editing conflicts, nutrition arithmetic, label validation, usual meals, goals, weekly comparisons, and frontend aggregation/date helpers. Automated provider responses are mocked; passing tests is not a claim of live model accuracy.
 
