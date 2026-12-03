@@ -1,36 +1,39 @@
 # Evaluation
 
-Keep app tests in `backend/tests` and `frontend/tests`. This folder contains the datasets, runners, source licenses, and evidence still needed for evaluation.
+The extraction experiment compares rule-based and Gemini methods with clarification enabled and disabled. Both use the same 200 synthetic cases, fixed reference dates, and scripted follow-up answers.
 
-## Current evidence
+Metrics include intent accuracy, frame exact match, slot accuracy, completeness, dialogue turns, latency, and errors. Separate fixtures check food matching, summaries, and query planning.
 
-- `results/dec01_summary.json`: latest complete paired comparison on 200 known synthetic cases. Rule-based: 155/200 without follow-ups, 200/200 with them. Gemini: 147/200 and 192/200. Its raw baseline, Gemini and dialogue files are retained.
-- `results/dec01_final_baseline.json`: post-fix rule-based run, 155/200 and 200/200.
-- `results/dec01_final_llm.json`: post-fix Gemini rerun, quota-blocked. 16 rows recorded, including two rate-limit failures; 384 unattempted. It is not a completed comparison.
-- `results/dec01_fresh_results.json`: first run on 20 new synthetic sentences. Rule-based 13/20 and 16/20; Gemini 16/20 and 20/20. `dec01_repaired_baseline.json` is the separate post-fix regression rerun, 16/20 and 20/20.
-- `results/dec01_dialogue_recheck_results.json`: 25/25 turns passed across the 11 previously failing Gemini dialogues. Earlier failures remain in the complete-run evidence.
-- Matching and summary predictions/scores: 20/20 each. Planner: 10/10. `dec01_food_screening_final.json` retains the live USDA candidate evidence used for matching fixes.
+## Run
 
-These are synthetic and known regression cases, not independent human-reviewed accuracy. Do not merge partial or post-fix results into earlier complete comparisons.
-
-## Resume the pending run
-
-From the project root, once quota is available:
+From the project root:
 
 ```sh
+backend/.venv/bin/python evaluation/run.py --modes baseline --dataset evaluation/datasets/v2_prepared/extraction_200.json --output evaluation/results/baseline.json
 backend/.venv/bin/python evaluation/run_v2_live.py
 ```
 
-The runner checks implementation hashes and retains already recorded failures. Use a new output filename for a separate clean experiment. Never overwrite a completed experiment to improve its score.
+The Gemini runner requires API credentials and quota. It checkpoints progress and verifies implementation hashes before resuming.
 
-## Files still used
+## Materials
 
-- `datasets/v2_prepared/`: 200 extraction cases, dialogues, food matching, summaries and planner fixtures.
-- `datasets/dec01_fresh_20.json` and `dec01_dialogue_recheck.json`: datasets for the retained follow-up evaluations.
-- `public_data/`: source datasets, provenance and required licenses.
-- `checkpoint_completion/`: API, persistence, workout/public-corpus and nutrition-calculation evidence.
-- `annotation/`: postponed independent-review materials; no completed human agreement is claimed.
-- `DEMO_GUIDE.md` and `USDA_OUTAGE_PROTECTION.md`: demo instructions and implemented outage behaviour.
-- Python/JavaScript runners and tests: reproducible evaluation and scoring.
+- `datasets/`: extraction and dialogue cases, matching fixtures, and summary fixtures.
+- `public_data/`: public-source samples, provenance, and licenses.
+- `annotation/`: independent-review materials.
+- `results/`: local experiment outputs, excluded from Git.
+- `checkpoint_completion/`: integration and data-validation evidence.
 
-Teammate setup issue: resolved by the user. Human review remains postponed; final report/demo preparation remains deferred. Latest app verification: 153 backend tests and 22 frontend tests passed; the subsequently added independent-database isolation test also passed. Mobile portion controls were checked at 390px and 320px.
+## Results
+
+Final-target frame exact match on 200 cases per condition (December 2, 2026 implementation, before the subsequent meal-review changes):
+
+| Method | Without clarification | With clarification |
+| --- | ---: | ---: |
+| Rule-based | 155/200 (77.5%) | 200/200 (100%) |
+| Gemini | 152/200 (76%) | 196/200 (98%) |
+
+Gemini's clarification condition reuses each initial prediction, then requests missing details using scripted answers. Two initial quota failures are retained as failures in both conditions; two additional clarification-condition cases had extraction mismatches. The run resumed from a checkpoint with unchanged extraction and schema hashes. Scores include failures and use all 200 cases as the denominator.
+
+The no-clarification condition is scored against the final target, including details absent from some initial messages. Initial-evidence metrics are recorded separately in `results/dec01_final_summary.json`. Raw results are `dec01_final_baseline.json` and `dec01_final_llm.json` in the local results folder.
+
+Cases are synthetic and have been used during development, including rule-based tuning; these scores do not establish general superiority or unseen-data accuracy. Independent human agreement has not been measured.
