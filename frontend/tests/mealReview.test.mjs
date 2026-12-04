@@ -51,3 +51,46 @@ test('unfinished edit cannot silently keep old nutrition when choosing pending',
  assert.deepEqual(unresolvedFoods(existing,{'0':null}),[0,1]);
  await assert.rejects(saveMealDraft(existing,{'0':null},true,async()=>{throw new Error('must not call');},()=>{}),/Finish editing/);
 });
+
+test('unapplied details block saving an otherwise ready meal',()=>{
+ const {MealReview}=component('MealReview');
+ const ready={...c,status:'ready',nutrition:{'0':{description:'Toast'},'1':{description:'Honey'}}};
+ const html=renderToStaticMarkup(React.createElement(MealReview,{conversation:ready,onChange:()=>{},onAction:()=>{},busy:false,unsavedDetails:true}));
+ assert.match(html,/Apply your detail changes before saving/);
+ assert.match(html,/<button class="confirm" disabled="">Save meal/);
+});
+test('combined entries show workout duration and date before saving',()=>{
+ const {MealReview}=component('MealReview');
+ const mixed={...c,extraction:{...c.extraction,intent:'mixed_log',workouts:[{name:'walking',duration_minutes:30}]}};
+ const html=renderToStaticMarkup(React.createElement(MealReview,{conversation:mixed,onChange:()=>{},onAction:()=>{},busy:false}));
+ assert.match(html,/Workout review/);
+ assert.match(html,/walking/);assert.match(html,/30/);
+ assert.match(html,/Save meal &amp; workout/);
+});
+
+function renderPreparedPortion({unit='slices',quantity=2,portion='1',count='2',edit=false}={}){
+ const detail={fdc_id:10,description:'Whole wheat toast',portions:[{id:1,amount:1,label:'1 regular slice',grams:33}]};
+ const states=[false,'toast',[],detail,'',portion,count,false,false,false,'',0,'Whole wheat',edit];
+ let cursor=0;
+ const hooks={...React,useState:()=>[states[cursor++],()=>{}],useEffect:()=>{}};
+ const module={exports:{}};
+ const compiled=ts.transpileModule(fs.readFileSync(new URL('../src/FoodPicker.tsx',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+ vm.runInNewContext(compiled,{module,exports:module.exports,require:n=>n==='react'?hooks:n==='./data'?data:n==='./foodMatching'?matching:n==='./standardPortion'?portions:require(n)});
+ return renderToStaticMarkup(React.createElement(module.exports.FoodPicker,{food:{name:'toast',quantity,unit},index:0,conversation:c,busy:false}));
+}
+test('known quantity shows a compact amount without asking for servings again',()=>{
+ const html=renderPreparedPortion();
+ assert.match(html,/2 slices/);assert.match(html,/66/);assert.match(html,/Edit amount/);
+ assert.doesNotMatch(html,/Number of servings|Weight \(g\)|Choose a serving size/);
+});
+test('optional amount editor retains the existing quantity',()=>{
+ const html=renderPreparedPortion({edit:true});
+ assert.match(html,/Number of servings/);assert.match(html,/value="2"/);
+ assert.match(html,/Done editing amount/);
+});
+test('unmatched household amounts still require portion clarification',()=>{
+ const html=renderPreparedPortion({unit:'bowl',quantity:1,portion:'',count:''});
+ assert.match(html,/Choose a serving that matches your amount/);
+ assert.match(html,/Choose a serving size/);
+ assert.doesNotMatch(html,/Done editing amount/);
+});

@@ -231,8 +231,8 @@ def create_app(store=None):
         s=get(id,body.version); active(s)
         if s.get('label_review'): raise HTTPException(422,'Use the label review form for this entry.')
         e=Extraction.model_validate(s['extraction']) if s['extraction'] else None
-        if not e or e.intent not in ('meal_log','workout_log'):
-            raise HTTPException(422,'Start a single meal or workout first.')
+        if not e or e.intent not in ('meal_log','workout_log','mixed_log'):
+            raise HTTPException(422,'Start a meal or workout first.')
         if body.date>today(): raise HTTPException(422,'Choose today or a past date.')
         if [f.name for f in body.foods]!=[f.name for f in e.foods] or [w.name for w in body.workouts]!=[w.name for w in e.workouts]:
             raise HTTPException(422,'Use chat to change foods or activities.')

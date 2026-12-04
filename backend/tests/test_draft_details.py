@@ -61,3 +61,23 @@ def test_complete_walking_goes_directly_to_review_and_confirmation(client,monkey
         assert client.post(f"/conversations/{c['id']}/confirm",json=body).status_code==200
     records=client.get('/history?start=2026-12-03&end=2026-12-03').json()['records']
     assert len(records)==1 and records[0]['extraction']['workouts'][0]['duration_minutes']==30
+
+
+def test_mixed_details_and_confirmation_preserve_reviewed_values(client):
+    c=client.post('/conversations',json={'mode':'baseline'}).json()
+    c=client.post(f"/conversations/{c['id']}/messages",json={'version':c['version'],'text':'I ate 2 eggs and walked for 30 minutes today'}).json()
+    assert c['extraction']['intent']=='mixed_log'
+    e=c['extraction']
+    e['foods'][0]['quantity']=3
+    e['workouts'][0]['duration_minutes']=45
+    body={'version':c['version'],'date':'2026-01-01','foods':e['foods'],'workouts':e['workouts'],'meal_type':'breakfast','notes':'Morning walk'}
+    response=client.post(f"/conversations/{c['id']}/details",json=body)
+    assert response.status_code==200
+    c=response.json()
+    response=client.post(f"/conversations/{c['id']}/confirm",json={'version':c['version'],'allow_pending':True})
+    assert response.status_code==200
+    record=client.get('/history?start=2026-01-01&end=2026-01-01').json()['records'][0]['extraction']
+    assert record['foods'][0]['quantity']==3
+    assert record['workouts'][0]['duration_minutes']==45
+    assert record['date']=='2026-01-01'
+    assert record['meal_type']=='breakfast' and record['notes']=='Morning walk'
