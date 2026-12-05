@@ -1,4 +1,5 @@
 from datetime import date
+import pytest
 import answers
 from test_workflow import client
 from test_personal import c, meal, confirm
@@ -67,6 +68,20 @@ def test_question_timeout_has_safe_actionable_message(monkeypatch):
     assert 'sensitive' not in str(exc.value)
 
 
+@pytest.mark.parametrize('library',['httpx','httpx2'])
+@pytest.mark.parametrize('error_name',['ReadTimeout','ConnectError'])
+def test_question_transport_errors_are_sanitized(monkeypatch,library,error_name):
+    from importlib import import_module
+    from google import genai
+    error_type=getattr(import_module(library),error_name)
+    monkeypatch.setenv('GEMINI_API_KEY','test')
+    monkeypatch.setattr(genai,'Client',lambda **kw:(_ for _ in ()).throw(error_type('sensitive-upstream-data')))
+    with pytest.raises(RuntimeError) as error:
+        answers.plan_question(answers.Ask(scope='questions',text='Show calories for my recent meals'),date(2026,12,5))
+    assert 'sensitive' not in str(error.value)
+    assert ('too long' if error_name=='ReadTimeout' else 'Unable to reach') in str(error.value)
+
+
 def test_compound_plan_and_totals(c,monkeypatch):
     body=answers.Ask(scope='questions',text='What did i eat for lunch today and how much protein was there')
     plan=answers.quick_plan(body,date(2026,11,18))
@@ -75,6 +90,40 @@ def test_compound_plan_and_totals(c,monkeypatch):
     reply=ask(c,monkeypatch,'meals',include_nutrients=['protein','carbs']).json()['reply']
     assert 'rice' in reply and 'Protein: 24 g recorded' in reply
     assert 'Carbs: nutrition unavailable' in reply
+
+
+@pytest.mark.parametrize('phrase,nutrients',[
+    ('how much protein did it contain',['protein']),
+    ('how many calories did that have',['calories']),
+    ('how much protein and carbs did the meal contain',['protein','carbs']),
+])
+def test_compound_meal_phrasings_keep_requested_nutrients(phrase,nutrients,monkeypatch):
+    from google import genai
+    monkeypatch.setattr(genai,'Client',lambda **kw:(_ for _ in ()).throw(AssertionError('No provider call expected')))
+    previous=answers.Plan(start=date(2026,11,1),end=date(2026,11,7),topic='workouts',workout_types=['running'])
+    body=answers.Ask(scope='questions',text='What did I eat for lunch today and '+phrase+'?',context=previous)
+    plan=answers.plan_question(body,date(2026,11,18))
+    assert plan.start==plan.end==date(2026,11,18)
+    assert plan.meal_type=='lunch' and plan.topic=='meals' and plan.include_nutrients==nutrients
+    assert plan.workout_types==[]
+
+
+def test_compound_meal_live_failure_phrase_returns_foods_and_protein(c):
+    import test_personal
+    saved=meal(c)
+    saved=test_personal.send(c,saved,'This was lunch')
+    confirm(c,saved)
+    result=c.post('/answers',json={'scope':'questions','text':'What did I eat for lunch today and how much protein did it contain?'})
+    assert result.status_code==200
+    assert 'rice' in result.json()['reply'] and 'Protein: 24 g recorded' in result.json()['reply']
+
+
+def test_compound_meal_keeps_context_dates_and_does_not_ignore_extra_constraints():
+    previous=answers.Plan(start=date(2026,11,1),end=date(2026,11,7),topic='meals')
+    body=answers.Ask(scope='questions',text='What did I eat for dinner and how much fat did it have?',context=previous)
+    assert answers.quick_plan(body,date(2026,11,18)).start==previous.start
+    body.text='What did I eat for lunch today and how much protein did it contain from chicken?'
+    assert answers.quick_plan(body,date(2026,11,18)) is None
 
 
 def test_protein_ranking_uses_protein_handles_ties_and_unknown():

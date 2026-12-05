@@ -269,6 +269,7 @@ def llm(messages: list[dict], today: date, previous: Extraction | None = None) -
 
 def _llm_once(messages: list[dict], today: date, previous: Extraction | None = None) -> Extraction:
     import httpx
+    import httpx2
     from google import genai
     from google.genai import types, errors
     from pydantic import ValidationError
@@ -297,9 +298,9 @@ def _llm_once(messages: list[dict], today: date, previous: Extraction | None = N
         if exc.code == 429:
             raise GeminiError('rate_limit', 'Gemini quota or rate limit reached. Check your Google AI Studio quota and try later.') from None
         raise GeminiError('upstream_'+str(exc.code), 'Gemini request failed. Check model availability and retry.', retryable=exc.code in (500,502,503,504)) from None
-    except (httpx.TimeoutException, TimeoutError):
+    except (httpx.TimeoutException, httpx2.TimeoutException, TimeoutError):
         raise GeminiError('timeout', 'Gemini took too long to respond. Please retry; your draft has not changed.', retryable=True) from None
-    except httpx.TransportError:
+    except (httpx.TransportError, httpx2.TransportError):
         raise GeminiError('transport_error', 'Unable to reach Gemini. Please retry; your draft has not changed.', retryable=True) from None
     actual = response.model_version
     if actual and actual != model and not actual.startswith(model + '-'):

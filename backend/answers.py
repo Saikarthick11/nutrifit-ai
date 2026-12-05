@@ -7,11 +7,13 @@ from typing import Literal
 from pydantic import Field
 from models import StrictModel
 from extraction import gemini_model
+from workouts import quick_workout_query,workout_reply
 
 class Plan(StrictModel):
     start: date
     end: date
     topic: Literal['summary','calories','protein','carbs','fat','meals','workouts','goals','highest_day','notes','unsupported']
+    workout_types: list[str] = Field(default_factory=list,max_length=10)
     metric: Literal['calories','protein','carbs','fat'] = 'calories'
     include_nutrients: list[Literal['calories','protein','carbs','fat']] = Field(default_factory=list)
     compare: bool = False
@@ -29,9 +31,11 @@ This week means Monday through today; last week means the previous full Monday�
 Explicit dates override defaults. Inherit prior dates/topic for follow-ups such as "and protein?" or "yesterday?".
 compare=true only for explicit comparisons, using the immediately preceding equal-length period.
 Set meal_type to breakfast/lunch/dinner/snack when explicitly requested; inherit it for follow-ups and clear it when the user asks for all meals. Notes questions use topic=notes and return saved comments only.
+For workout questions, use topic=workouts and workout_types to filter activity names. Canonical examples: weight training (includes strength training/weightlifting), running, walking, cycling, swimming, jogging, hiking, rowing, dancing, yoga. Use [] only for all activities. Questions asking which days an activity occurred use this same operation. Multiple requested activities are OR filters. Preserve dates and activity filters on follow-ups; an explicit new activity replaces the old filter and "all workouts" clears it. Clear meal_type for workouts. Do not silently drop requested activity names or other constraints. Unsupported intensity, distance, sets/reps or duration-threshold filters must use unsupported. Questions combining activity filters with nutrition totals are unsupported.
 Topics: calories, protein, carbs, fat for totals; meals for foods eaten; workouts for activity/minutes;
 goals for saved daily targets; highest_day for the day with the most recorded nutrient, setting metric to calories/protein/carbs/fat; summary for an overview.
 For compound questions asking what was eaten AND nutrient totals, use meals with include_nutrients listing every requested nutrient. Preserve the meal_type and date filters.
+For example, "What did I eat for lunch today and how much protein did it contain?" requires topic=meals, meal_type=lunch, include_nutrients=["protein"]. Never return just the foods when nutrients are also requested.
 For highest_day, last N days includes today and the previous N-1 days; do not set compare=true for ranking days within a range.
 Use unsupported for advice, logging/editing requests, ingredient-specific filters, averages, unsupported metrics,
 or questions that cannot be answered by these operations. Never silently ignore such constraints.'''
@@ -39,11 +43,16 @@ or questions that cannot be answered by these operations. Never silently ignore 
 def quick_plan(body,today):
     # Exact starter questions have known semantics; no network call is needed.
     text=re.sub(r'[?.!]$', '', ' '.join(body.text.lower().split()))
-    if body.context is not None: return None
-    meal=re.fullmatch(r'what did i (?:eat|have) for (breakfast|lunch|dinner|snack)(?: (today|yesterday))?(?: and how much (protein|calories|carbs|fat) (?:was there|did i (?:eat|have)))?',text)
+    workout=quick_workout_query(text,today,body.scope,body.context)
+    if workout is not None:return Plan(**workout)
+    nutrients=r'(?:protein|calories|carbs|fat)(?:(?:,? and |, )(?:protein|calories|carbs|fat))*'
+    meal=re.fullmatch(r'what did i (?:eat|have) for (breakfast|lunch|dinner|snack)(?: (today|yesterday))?(?: and how (?:much|many) ('+nutrients+r') (?:was there|did i (?:eat|have)|did (?:it|that|the meal) (?:contain|have)))?',text)
     if meal:
         day=today-timedelta(days=1) if meal[2]=='yesterday' else today
-        return Plan(start=day,end=day,topic='meals',meal_type=meal[1],include_nutrients=[meal[3]] if meal[3] else [])
+        start,end=(body.context.start,body.context.end) if body.context and not meal[2] else (day,day)
+        requested=re.findall(r'protein|calories|carbs|fat',meal[3] or '')
+        return Plan(start=start,end=end,topic='meals',meal_type=meal[1],include_nutrients=list(dict.fromkeys(requested)))
+    if body.context is not None: return None
 
     ranking=re.fullmatch(r'(?:in )?(?:my |the )?last (\d{1,3}) days which day did i (?:eat|have|log) (?:the )?most (protein|calories|carbs|fat)',text)
     if ranking and 1<=int(ranking[1])<=366:
@@ -66,6 +75,7 @@ def plan_question(body,today):
     from google.genai import types, errors
     from pydantic import ValidationError
     import httpx
+    import httpx2
     direct=quick_plan(body,today)
     if direct is not None: return direct
     key=os.getenv('GEMINI_API_KEY','').strip()
@@ -79,9 +89,9 @@ def plan_question(body,today):
         elif exc.code==404: message='The configured Gemini model is unavailable. Please check the model setting.'
         else: message='The question service is temporarily unavailable. Please try again in a moment.'
         raise RuntimeError(message) from None
-    except (httpx.TimeoutException,TimeoutError):
+    except (httpx.TimeoutException,httpx2.TimeoutException,TimeoutError):
         raise RuntimeError('The question service took too long to respond. Please try again.') from None
-    except httpx.TransportError:
+    except (httpx.TransportError,httpx2.TransportError):
         raise RuntimeError('Unable to reach the question service. Please check your connection and retry.') from None
     if not response.candidates or response.candidates[0].finish_reason!=types.FinishReason.STOP or not response.text:
         raise RuntimeError('I could not interpret that question. Please rephrase and try again.')
@@ -101,7 +111,9 @@ def answer(store,body,today):
         return {'reply':'I can summarize saved meals, workouts, calories and macros, check your targets, or compare date ranges. Try “How much protein did I log yesterday?” Use Tracking to add or change an entry.','context':body.context.model_dump(mode='json',exclude_none=True,exclude_unset=True) if body.context else None,'source':None}
     if plan.end<plan.start or plan.end>today or (plan.end-plan.start).days>365:
         raise ValueError('Choose a past or current date range of up to 366 days.')
+    if plan.workout_types and plan.topic!='workouts': raise ValueError('Activity filters are supported for workout questions only.')
     def summary(a,b):
+        if plan.topic=='workouts':return workout_reply(store.history(a,b)['records'],a,b,plan.workout_types)
         h=store.history(a,b,meal_type=plan.meal_type);records=h['records'];meals=[r for r in records if r['extraction']['intent'] in ('meal_log','mixed_log')]
         days=len({r['date'] for r in meals})
         lines=[f'{a.isoformat()} to {b.isoformat()}'+(f' · {plan.meal_type.title()}' if plan.meal_type else '')]
