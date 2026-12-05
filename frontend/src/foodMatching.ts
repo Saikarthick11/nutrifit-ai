@@ -3,6 +3,15 @@ export const normalizeFoodName=(value:string)=>value.replace(/\b(?:avacado|avoca
 export function suitableFood(query:string, description:string):boolean {
  const normalize=(value:string)=>normalizeFoodName(value).toLowerCase().replace(/\b(apples|oranges|pears|carrots|almonds)\b/g,word=>word.slice(0,-1)).replace(/\beggs\b/g,'egg').replace(/hard[- ]boiled/g,'boiled').replace(/whole[- ]wheat/g,'whole wheat').replace(/skinless/g,'meat only').replace(/toast(?:ed)?\b/g,'bread toasted').replace(/roast(?:ed)?\b/g,'roasted').replace(/\bchips\b/g,'chip').replace(/\bbananas\b/g,'banana').replace(/[^a-z0-9]+/g,' ').trim();
  const q=normalize(query), d=normalize(description);
+ // Known product names include their mix-ins; do not treat them as plain ice cream.
+ const productName=(value:string)=>normalize(value).replace(/\bm m s\b/g,'mms').replace(/\bmcdonald s\b/g,'mcdonalds');
+ const productQuery=productName(query), productResult=productName(description);
+ if(/^(?:mcdonalds )?(?:(?:oreo|mms) )?mcflurry(?: with (?:oreo(?: cookies)?|mms(?: candies)?))?$/.test(productQuery)){
+  const flavor=productResult==='mcdonalds mcflurry with oreo cookies'?'oreo':productResult==='mcdonalds mcflurry with mms candies'?'mms':null;
+  if(!flavor)return false;
+  const requested=/\boreo\b/.test(productQuery)?'oreo':/\bmms\b/.test(productQuery)?'mms':null;
+  return !requested||requested===flavor;
+ }
  const tokens=d.split(' ');
  if(q==='honey'&&!tokens.every(t=>['honey','raw','pure','strained','liquid','clover','wildflower','nfs','natural'].includes(t)))return false;
  const required=q.split(' ').filter(t=>!['a','an','the','of','and','plain','some'].includes(t));

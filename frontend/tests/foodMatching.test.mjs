@@ -69,3 +69,17 @@ test('plain honey rejects honey-flavoured dishes and preserves actual honey',()=
  for(const d of ['Honey','Honey, raw','Honey, clover'])assert.equal(suitableFood('honey',d),true,d);
  assert.deepEqual(suitableMatches('honey',[{description:'Honey mustard'},{description:'Honey'}]),[{description:'Honey'}]);
 });
+
+
+test('McFlurry names retain known flavors without substituting another product',()=>{
+ const oreo="McDONALD'S, McFLURRY with OREO cookies";
+ const candy="McDONALD'S, McFLURRY with M&M'S CANDIES";
+ assert.equal(suitableFood('Oreo McFlurry',oreo),true);
+ assert.equal(suitableFood("M&M’s McFlurry",candy),true);
+ assert.equal(suitableFood('McFlurry',oreo),true);
+ assert.equal(suitableFood('McFlurry',candy),true);
+ assert.equal(suitableFood('Oreo McFlurry',candy),false);
+ assert.equal(suitableFood("Oreo and M&M's McFlurry",oreo),false);
+ assert.equal(suitableFood('Oreo McFlurry','Oreo cookies'),false);
+ assert.equal(suitableFood('McFlurry','McFlurry cake'),false);
+});

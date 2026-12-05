@@ -81,3 +81,12 @@ def test_mixed_details_and_confirmation_preserve_reviewed_values(client):
     assert record['workouts'][0]['duration_minutes']==45
     assert record['date']=='2026-01-01'
     assert record['meal_type']=='breakfast' and record['notes']=='Morning walk'
+
+
+def test_multiple_meal_occasions_do_not_label_every_food_as_breakfast(client):
+    c=client.post('/conversations',json={'mode':'baseline'}).json()
+    response=client.post(f"/conversations/{c['id']}/messages",json={'version':c['version'],'text':'Today I ate 2 eggs at breakfast and 3 eggs at lunch.'})
+    assert response.status_code==200
+    e=response.json()['extraction']
+    assert e['intent']=='meal_log' and e['meal_type'] is None
+    assert [f['quantity'] for f in e['foods']]==[2,3]

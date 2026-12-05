@@ -161,8 +161,8 @@ def create_app(store=None):
         else:
             e=external(llm,messages,today(),previous) if s['mode']=='llm' else external(baseline,body.text,today(),previous)
         if e.intent in ('meal_log','workout_log','mixed_log'):
-            meal_tag=re.search(r'\b(breakfast|lunch|dinner|snack)\b',body.text,re.I)
-            if meal_tag: e.meal_type=meal_tag.group(1).lower()
+            meal_tags={tag.lower() for tag in re.findall(r'\b(breakfast|lunch|dinner|snack)\b',body.text,re.I)}
+            if meal_tags: e.meal_type=next(iter(meal_tags)) if len(meal_tags)==1 else None
             elif previous and not e.meal_type: e.meal_type=previous.meal_type
             if previous and not e.notes: e.notes=previous.notes
         s.pop('weekly_summary',None)

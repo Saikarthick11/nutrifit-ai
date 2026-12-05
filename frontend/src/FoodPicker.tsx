@@ -27,12 +27,12 @@ export function FoodPicker({food,index,conversation,busy,onSelection}:{food:Food
  }
  async function lookup(q:string){setQuery(q);setDetail(null);setMatches([]);setLoading(true);setError('');try{
   const results=suitableMatches(food.name,suitableMatches(q,await search(q)));setMatches(results);
-  if(results.length){prepare(await api<Detail>('/foods/'+results[0].fdc_id));setAlternatives(false);}else setAlternatives(true);
+  if(results.length&&!/^(?:mcdonald['’]?s\s+)?mcflurry$/i.test(q.trim())){prepare(await api<Detail>('/foods/'+results[0].fdc_id));setAlternatives(false);}else setAlternatives(true);
  }catch(e){setError(e instanceof Error?e.message:'Food lookup failed.');}finally{setLoading(false);}}
  useEffect(()=>{
   if(chosen||bread||eggs||rice)return;
   let active=true;setLoading(true);setError('');
-  search(food.name).then(async hits=>{if(!active)return;const results=suitableMatches(food.name,hits);setMatches(results);if(!results.length){setAlternatives(true);return;}const d=await api<Detail>('/foods/'+results[0].fdc_id);if(active)prepare(d);}).catch(e=>{if(active)setError(e.message);}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};
+  search(food.name).then(async hits=>{if(!active)return;const results=suitableMatches(food.name,hits);setMatches(results);if(!results.length||/^(?:mcdonald['’]?s\s+)?mcflurry$/i.test(food.name.trim())){setAlternatives(true);return;}const d=await api<Detail>('/foods/'+results[0].fdc_id);if(active)prepare(d);}).catch(e=>{if(active)setError(e.message);}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};
  },[food.name,food.quantity,food.unit,retry,!!chosen,bread,eggs,rice]);
  const selected=detail?.portions.find(p=>String(p.id)===portion);
  const valid=!!detail&&!loading&&(byWeight?Number(grams)>0&&Number(grams)<=100000:!!selected&&Number(count)>0&&Number(count)<=10000&&selected.grams*Number(count)<=100000);

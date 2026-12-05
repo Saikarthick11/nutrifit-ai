@@ -59,7 +59,7 @@ node --experimental-strip-types --test tests/*.test.mjs
 npm run build
 ```
 
-The evaluation compares rule-based and Gemini extraction on 200 synthetic cases. With clarification, final-target exact match was 200/200 for rule-based extraction and 196/200 for Gemini, including API failures. These are development-set results from the December 2 version, before the latest meal-review changes. See [evaluation](evaluation/README.md) for all four conditions, methodology, and limitations.
+The December 5 evaluation compares rule-based and Gemini extraction on 200 synthetic development cases. Both achieved 155/200 (77.5%) final-target exact match without clarification and 200/200 (100%) with clarification, with no failed extraction attempts remaining after the configured retry policy. On 60 separate scripted dialogues, rule-based matched 126/126 turns and Gemini matched 125/126; one Gemini request failed. These are development-set results, not independent real-user accuracy estimates. See [evaluation](evaluation/README.md) for setup, metrics, results and limitations.
 
 ## Scope
 

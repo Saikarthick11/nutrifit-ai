@@ -76,7 +76,7 @@ def run_case(case,mode,clarify,provider=None):
             text=case.get('answers',{}).get(missing[0])
             if text is None: break
             messages.append({'role':'assistant','content':question(draft)})
-    except Exception as e: error='rate_limit' if isinstance(e, RuntimeError) and 'Gemini quota or rate limit reached.' in str(e) else type(e).__name__  # Do not log provider request URLs or credentials.
+    except Exception as e: error='rate_limit' if isinstance(e, RuntimeError) and 'Gemini quota or rate limit reached.' in str(e) else getattr(e,'code',type(e).__name__)  # Do not log provider request URLs or credentials.
     predicted=draft.model_dump(mode='json') if draft and not error else {}
     expected=Extraction.model_validate(case['expected']).model_dump(mode='json',include=set(case['expected']))
     scored=annotated_prediction(predicted,case['expected'])
