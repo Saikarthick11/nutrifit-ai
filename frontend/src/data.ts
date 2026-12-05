@@ -59,3 +59,13 @@ export function formatNutrient(value:number|null):string {
  if(value==null)return 'Unknown';
  return value>0&&value<0.1?'<0.1':value.toLocaleString('en-US',{maximumFractionDigits:1});
 }
+
+export function workoutSummary(entries:Entry[]){
+ const aliases:Record<string,string>={run:'running',ran:'running',walk:'walking',walked:'walking','weight lifting':'weight training',weightlifting:'weight training','strength training':'weight training','resistance training':'weight training',weights:'weight training','lifted weights':'weight training','lift weights':'weight training'};
+ const sessions=entries.filter(e=>['workout_log','mixed_log'].includes(e.extraction.intent)).flatMap(e=>e.extraction.workouts.map(w=>{
+  const raw=w.name.toLowerCase().replace(/[^\w ]/g,' ').replace(/\s+/g,' ').trim().replace(/ sessions?$/,'');
+  return {date:e.date,name:aliases[raw]??raw,minutes:typeof w.duration_minutes==='number'&&Number.isFinite(w.duration_minutes)&&w.duration_minutes>0?w.duration_minutes:null};
+ })).sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name));
+ const activities=Array.from(new Set(sessions.map(s=>s.name))).map(name=>{const rows=sessions.filter(s=>s.name===name);return {name,sessions:rows.length,minutes:rows.reduce((n,s)=>n+(s.minutes??0),0),known:rows.filter(s=>s.minutes!==null).length,days:new Set(rows.map(s=>s.date)).size};});
+ return {sessions,activities,count:sessions.length,days:new Set(sessions.map(s=>s.date)).size,minutes:sessions.reduce((n,s)=>n+(s.minutes??0),0),known:sessions.filter(s=>s.minutes!==null).length};
+}

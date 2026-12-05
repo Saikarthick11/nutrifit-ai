@@ -48,6 +48,8 @@ On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
 
 Enter a message such as “I ate 2 slices of toast and 2 eggs today” or “I walked for 30 minutes today.” Answer any follow-up questions, review the date and amounts, then select **Save meal** or **Save workout**. The date defaults to today and can be changed. Refreshing starts a fresh chat while saved journal entries remain. Use the journal to edit entries and Questions or Weekly insights to explore saved records.
 
+The Dashboard shows workouts for its selected day, and Insights shows sessions, minutes, activity days and dated workouts for the seven days ending on its selected date. Ask “Which days did I do weight training this week?” or “Which days did I run this week?” to see matching dates and durations. Follow up with “And running?” to keep the date range, “Last week?” to keep the activity, or “Show all workouts” to clear the activity filter. “This week” means Monday through today; “last week” means the previous Monday through Sunday. Strength training and weightlifting match weight training. Only confirmed entries count; missing durations remain unknown, and days without logs do not imply rest days.
+
 ## Tests and evaluation
 
 ```sh
