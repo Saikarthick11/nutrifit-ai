@@ -1,9 +1,32 @@
-# Public-corpus pilot
+# Public-Corpus Entity Extraction Pilot
 
-Sources: https://cs.ijs.si/repository/FoodBase/foodbase.zip and https://github.com/mayaepps/exercise-logs (author repository; MIT license).
+## Objective and sources
 
-Downloaded raw corpora and sampled text are local-only and ignored by Git. No pickle files were executed. FoodBase redistribution permissions have not been established.
+This exploratory pilot evaluates span-based entity extraction using external corpora. It uses a separate NER adapter and therefore addresses a different task from the application's structured meal/workout extraction benchmark.
 
-The deterministic sample uses seed 1128, 20 examples per corpus. Exercise Logs uses the authored test split (600 sentences). FoodBase has 1000 curated documents; only 484 aligned exactly with the adapter tokenizer. The other 516 were excluded before sampling. This is a biased eligibility subset and a small pilot, not a full-corpus benchmark.
+| Corpus | Source and access conditions |
+| --- | --- |
+| FoodBase | [Corpus archive](https://cs.ijs.si/repository/FoodBase/foodbase.zip); redistribution permissions have not been established. |
+| Exercise Logs | [Author repository](https://github.com/mayaepps/exercise-logs); MIT license. |
 
-Run `python evaluation/public_ner.py --prepare` after restoring the raw XML and exercise_testDataWithPOS.csv. Then run without --prepare to call Gemini (40 requests). Results contain token offsets, not the raw text. The prompt is a separate span-NER adapter, not the production logging extractor. Baseline is a small token vocabulary adapter. Do not compare these scores directly with custom-frame exact match.
+Downloaded corpora and sampled text remain local and are excluded from Git. No pickle files were executed during preparation.
+
+## Sampling protocol
+
+Sampling is deterministic, using seed `1128` and 20 examples per corpus. Exercise Logs supplies an authored test split of 600 sentences. Of 1,000 curated FoodBase documents, 484 aligned exactly with the adapter tokenizer; the remaining 516 were excluded before sampling.
+
+This alignment requirement introduces selection bias. The resulting 40-example sample is an exploratory pilot, not a representative full-corpus evaluation.
+
+## Execution
+
+Restore the raw XML and `exercise_testDataWithPOS.csv` expected by `evaluation/public_ner.py`, then prepare the sample from the repository root:
+
+```sh
+backend/.venv/bin/python evaluation/public_ner.py --prepare
+```
+
+Run the script without `--prepare` to invoke the LLM for 40 requests. Live execution requires credentials and quota. Result files contain token offsets rather than the raw text.
+
+## Interpretation
+
+The LLM prompt is a dedicated span-NER adapter, while the baseline uses a limited token vocabulary. Neither adapter is identical to the production logging extractor. Consequently, these scores should not be compared directly with custom-frame exact match. Corpus eligibility, sample size and adapter differences constrain conclusions about generalization.

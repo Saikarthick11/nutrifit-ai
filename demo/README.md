@@ -1,34 +1,39 @@
-# Insights demo dataset
+# Synthetic Journal Demonstration Dataset
 
-This fixture contains **synthetic presentation data**, not a person's actual food intake or exercise history. It includes 56 meal/snack entries and 10 workouts across November 23–December 6, 2026. Nutrient values were calculated from 13 public USDA FoodData Central records; each food retains its USDA ID, description, gram amount and source URL. This is demo content, not an accuracy benchmark or a dietary recommendation.
+## Purpose and provenance
 
-## Install on another laptop
+The dataset supports reproducible demonstrations of journal queries, nutrition summaries and activity comparisons. It contains 56 meal/snack entries and 10 workouts across two consecutive weeks. Nutrient values were calculated from 13 public USDA FoodData Central records; each food retains its USDA identifier, description, gram amount and source URL.
 
-Pull the code, install the backend dependencies, and start that laptop's own PostgreSQL database. Keep the laptop's existing `backend/.env` and credentials. From the project root, using the existing Python environment:
+These are synthetic records, not personal health data, an accuracy benchmark or dietary recommendations.
+
+## Installation
+
+Install the backend dependencies and start the local PostgreSQL database. Preserve the existing `backend/.env` and credentials. From the repository root, using the configured Python environment:
 
 ```sh
-# Preview without adding records:
-backend/.venv-local/bin/python backend/seed_demo.py
-
-# Back up existing entries and add the samples:
-backend/.venv-local/bin/python backend/seed_demo.py --apply
+backend/.venv/bin/python backend/seed_demo.py
+backend/.venv/bin/python backend/seed_demo.py --apply
 ```
 
-If the environment is named `.venv`, replace `.venv-local` accordingly. Windows users can use `backend\.venv\Scripts\python.exe`.
+The first command previews the installation; the second backs up existing records and inserts the samples. Replace `.venv` with `.venv-local` if that is the environment name. On Windows, use `backend\.venv\Scripts\python.exe`.
 
-The script loads `backend/.env` and uses its database connection. It requires no live Gemini or USDA requests. It inserts only missing demo IDs, leaves existing records and goals unchanged, and runs the inserts in one transaction. Running it again skips those IDs, including any demo entries you have since edited. Before adding records, it saves a private local backup under `backups/`; backups and credentials are excluded from Git.
+The installer reads `backend/.env` and requires no live LLM or USDA requests. Inserts run in one transaction. Only missing demo identifiers are inserted; existing records and goals remain unchanged. Repeated installation skips existing identifiers, including edited demo entries. Before insertion, a private backup is created under `backups/`, which is excluded from Git.
 
-Refresh the app and set **Insights → Week ending → December 6, 2026**. Select Protein to compare November 30–December 6 with November 23–29. The latest demo week has 28 meals/snacks, six workout sessions, 205 workout minutes and six days with activity.
+## Reproducible demonstration
 
-Questions with fixed dates remain reproducible after the presentation date changes:
+Use the `start` and `end` values printed by the installer to identify the installed interval. Refresh the application and set **Insights → Week ending** to that end value. Selecting Protein compares the final seven days with the preceding seven days.
+
+The final week contains 28 meals/snacks, six workout sessions, 205 workout minutes and six activity days. To test contextual questions, replace the placeholders below with the final week's bounds:
 
 ```text
-Which days did I do weight training from 2026-11-30 to 2026-12-06?
+Which days did I do weight training from <week-start> to <week-end>?
 And running?
 ```
 
-Expected: weight training on November 30 and December 3, 75 minutes total; running on December 1 and 4, 55 minutes total. Existing entries on the same dates also count, so totals can differ between laptops. Existing pending nutrition is not filled with invented values or hidden.
+Within that week, weight training occurs on the first and fourth days, totaling 75 minutes; running occurs on the second and fifth days, totaling 55 minutes. Existing records in the same interval also contribute to totals, so installations can produce different combined values. Pending nutrition remains explicitly incomplete.
 
-To shift the entire fixture, pass a past/current end date, for example `--end-date 2026-12-06 --apply`. A different end date creates a separate set of IDs; avoid installing overlapping sets unless intended. Shifted dates also shift the weekdays. Future end dates are rejected.
+## Temporal configuration and data lifecycle
 
-To remove the samples later, identify entries by the exact `demo-insights-YYYYMMDD-` prefix. The installer does not delete or overwrite data.
+The default interval is defined in the fixture and installer. To shift the dataset, supply `--end-date` with a past or current ISO-formatted date (`YYYY-MM-DD`), together with `--apply`. Future end dates are rejected. Shifting preserves relative spacing but can change the weekdays.
+
+Each end date generates a distinct identifier set. Avoid installing overlapping intervals unless the resulting combined records are intended. Demo records are identified by the exact `demo-insights-YYYYMMDD-` prefix. The installer does not delete or overwrite records.

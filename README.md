@@ -127,7 +127,7 @@ One external LLM request failed. All returned dialogue predictions matched their
 
 The datasets were authored with model assistance and used during development, including baseline tuning. Repeated scenario families limit diversity, and independent human annotation agreement has not been measured. The reported results therefore characterize development-set behavior rather than unseen-user accuracy. The small paraphrase study does not establish general model superiority, and equivalent-unit mismatches can understate semantic correctness under strict scoring.
 
-Results correspond to the dated experiments rather than every subsequent source revision. The [evaluation documentation](evaluation/README.md) records scoring details, model/prompt versions and reproduction commands. Raw December 5 predictions and provenance remain in the local, Git-ignored results directory and are not distributed in a fresh clone.
+Results correspond to the recorded experimental runs rather than every subsequent source revision. The [evaluation documentation](evaluation/README.md) records scoring details, model/prompt versions and reproduction commands. Raw primary-benchmark predictions and provenance remain in the local, Git-ignored results directory and are not distributed in a fresh clone.
 
 ## Run locally
 
