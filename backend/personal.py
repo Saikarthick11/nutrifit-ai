@@ -1,4 +1,4 @@
-"""Validated personal features; no generated nutrient totals or assumed portions."""
+"""Meal shortcuts, portion corrections and personal goals."""
 import re
 from copy import deepcopy
 from datetime import timedelta, date
@@ -30,8 +30,8 @@ class FavoriteUse(StrictModel):
 def fraction_correction(text, previous):
     """Return (extraction, index, factor, question) or None for ordinary extraction.
 
-    Only complete explicit fraction corrections are accepted. Ambiguity never
-    falls through to a model that might pick a food or overwrite the draft.
+    Ambiguous corrections return a clarification question instead of
+    changing the draft or invoking ordinary extraction.
     """
     if not previous or previous.intent not in ('meal_log','mixed_log'): return None
     t=text.lower().strip().rstrip('.!')
@@ -46,7 +46,7 @@ def fraction_correction(text, previous):
         a,b=map(int,ratio.replace(' ','').split('/')); factor=a/b if b else 0
     else: factor={'half':.5,'quarter':.25,'a quarter':.25,'double':2,'twice':2,'three quarters':.75}[ratio]
     if not 0<factor<=10: return (previous,None,None,'Please use a positive amount no more than ten times the current portion.')
-    # Match a whole food name or distinctive words. Multiple matches ask, never guess.
+    # Multiple food matches require clarification.
     targets=[i for i,f in enumerate(previous.foods) if re.search(r'\b'+re.escape(f.name.lower())+r'\b',t)]
     if not targets:
         targets=[i for i,f in enumerate(previous.foods) if any(re.search(r'\b'+re.escape(w)+r'\b',t) for w in f.name.lower().split() if len(w)>2)]

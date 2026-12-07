@@ -10,7 +10,7 @@ This small assistant-authored test contains 12 paired scenarios (24 messages): o
 
 `results.json` contains the completed historical run, its model/version metadata, input and implementation hashes, predictions and errors. The remaining LLM exact-match failure expresses 250 milliliters as 0.25 liters. It is a representation mismatch under the strict scorer, not a different consumed volume. Results describe this test only.
 
-`protocol.txt` records the procedure. Original labels and the interrupted initial connection-failure run are preserved for provenance. Canonical unit labels were corrected consistently before any successful LLM response. These are separate attempts and must not be silently combined or reported as one uninterrupted run.
+`protocol.txt` records the procedure. Original labels and the interrupted initial connection-failure run are preserved for provenance. Canonical unit labels were corrected consistently before any successful LLM response. The completed run and interrupted attempt have separate result files.
 
 To rerun both methods with the shared runner from the repository root (requires Gemini credentials and quota):
 

@@ -1,4 +1,4 @@
-"""Explicitly invoked dialogue extraction regression; does not save personal records."""
+"""Evaluate extraction across scripted conversations without persisting records."""
 import argparse,json,sys,hashlib
 from pathlib import Path
 from datetime import date
@@ -17,7 +17,7 @@ def main():
   for i,turn in enumerate(case['turns']):
    messages.append({'role':'user','content':turn['text']});error=None
    try:
-    # Social/help replies preserve the draft as in the app; no synthetic gold state is injected.
+    # Help replies preserve the current predicted draft.
     help_reply=conversational_reply(turn['text'],draft)
     if not help_reply:draft=provider(messages,date.fromisoformat(case['reference_date']),draft) if a.mode=='llm' else baseline(turn['text'],date.fromisoformat(case['reference_date']),draft)
     pred=draft.model_dump(mode='json') if draft else {};actual=missing_slots(draft) if draft else ['intent']

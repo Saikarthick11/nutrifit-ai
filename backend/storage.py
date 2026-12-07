@@ -85,7 +85,6 @@ class Store:
         with self.engine.connect() as c:
             return c.execute(select(preferences.c.value).where(preferences.c.id=='goals')).scalar_one_or_none() or {k:None for k in ('kcal','protein_g','carbs_g','fat_g')}
     def set_goals(self,value):
-        # Atomic upsert for both supported databases.
         from sqlalchemy.dialects.postgresql import insert as pg_insert
         from sqlalchemy.dialects.sqlite import insert as sqlite_insert
         insert=pg_insert if self.engine.dialect.name=='postgresql' else sqlite_insert

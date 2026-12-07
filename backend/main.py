@@ -55,7 +55,7 @@ def create_app(store=None):
     def extract(message:Message):
         e=external(baseline,message.text,today())
         missing=[f'quantity:{f.name}' for f in e.foods if f.quantity is None]
-        # Preserve the original baseline endpoint contract for the initial experiment.
+        # Keep the baseline endpoint response compatible with evaluation clients.
         return {'intent':e.intent,'foods':[f.model_dump() for f in e.foods],'missing_fields':missing,'clarification_question':f'How many {missing[0].split(":")[1]} did you eat?' if missing else None}
     @app.post('/extract')
     def extract_llm(message:Message): return external(llm,[{'role':'user','content':message.text}],today())

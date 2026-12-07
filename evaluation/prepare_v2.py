@@ -98,7 +98,7 @@ for v in range(3):
  for family,turns in specifications:
   dialogues.append(dict(id=f'dialogue_{family}_{v}',family_id=family,reference_date=str(d),turns=[dict(text=t,expected=e) for t,e in turns],provenance='Synthetic model-authored dialogue; three variants per scenario; not human-observed.'))
 write('dialogues_60.json',dialogues)
-# Match candidates are copied from saved live USDA responses, not invented IDs.
+# Candidate records come from the saved USDA search fixture.
 sources=json.loads((BASE/'fixtures/usda_search.json').read_text())
 groups={r['query']:r['matches'] for r in sources if r.get('matches')}
 matchcases=[]
@@ -112,7 +112,7 @@ for i,(query,group) in enumerate([('rye toast','bread whole wheat toasted'),('fr
  if query=='fried chicken breast':candidates=[x for x in candidates if 'fried' not in x['description'].lower()]
  matchcases.append(dict(id=f'abstain_{i}',query=query,candidates=candidates,acceptable_ids=[],expected_action='abstain',rationale='No supplied candidate matches the requested food/preparation. Do not choose the nearest unrelated result.'))
 write('food_matching_20.json',matchcases)
-# Summary fixtures use invented records and independent arithmetic, not USDA nutrient claims.
+# Synthetic nutrient values test summary arithmetic independently of USDA.
 summary=[]
 for v in range(4):
  d=date(2026,11,25)+timedelta(days=v);a=d-timedelta(days=1)

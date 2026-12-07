@@ -1,7 +1,7 @@
 """Score externally collected predictions against fixed matching/summary fixtures.
 Prediction file: list of {id, action, fdc_id} for matching, or {id, result}
 for summary. result has record_ids, known_total, missing_values, no_records.
-This scorer does not call a model or imply the application's manual matcher is automated.
+Scores supplied predictions only; model calls and user selection occur separately.
 """
 import argparse,json,hashlib
 from pathlib import Path

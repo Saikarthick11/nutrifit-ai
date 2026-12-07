@@ -1,4 +1,4 @@
-"""Checkpointed live extraction run. Stops rather than burning calls after quota failures."""
+"""Resumable live extraction benchmark with quota handling."""
 import json,hashlib,argparse
 from pathlib import Path
 from datetime import datetime,timezone

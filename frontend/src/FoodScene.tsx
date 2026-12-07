@@ -1,6 +1,5 @@
 import { useState } from 'react';
 
-/** A little optional delight; never changes or logs food. */
 export function FoodScene() {
   const [playing, setPlaying] = useState(false);
   return <button type="button" className={'food-scene'+(playing?' is-playing':'')} aria-label="Play food illustration animation" onClick={()=>setPlaying(true)} onAnimationEnd={()=>setPlaying(false)}>

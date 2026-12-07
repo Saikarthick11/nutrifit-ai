@@ -1,4 +1,4 @@
-"""Score independently completed annotation sheets; never fabricate missing labels."""
+"""Compute agreement between two completed annotation sheets."""
 import json,argparse
 from pathlib import Path
 from collections import Counter
