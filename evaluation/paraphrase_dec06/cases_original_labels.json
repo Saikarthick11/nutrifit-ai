@@ -1,0 +1,518 @@
+[
+  {
+    "id": "eggs_simple",
+    "pair": "eggs",
+    "variant": "simple",
+    "text": "I ate 2 eggs today.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "meal_log",
+      "foods": [
+        {
+          "name": "eggs",
+          "quantity": 2,
+          "unit": "items"
+        }
+      ],
+      "workouts": [],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "eggs_varied",
+    "pair": "eggs",
+    "variant": "varied",
+    "text": "Today I had a couple of eggs.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "meal_log",
+      "foods": [
+        {
+          "name": "eggs",
+          "quantity": 2,
+          "unit": "items"
+        }
+      ],
+      "workouts": [],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "toast_simple",
+    "pair": "toast",
+    "variant": "simple",
+    "text": "I ate 2 slices of toast today.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "meal_log",
+      "foods": [
+        {
+          "name": "toast",
+          "quantity": 2,
+          "unit": "slices"
+        }
+      ],
+      "workouts": [],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "toast_varied",
+    "pair": "toast",
+    "variant": "varied",
+    "text": "Toast was what I ate today; the amount was two slices.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "meal_log",
+      "foods": [
+        {
+          "name": "toast",
+          "quantity": 2,
+          "unit": "slices"
+        }
+      ],
+      "workouts": [],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "rice_simple",
+    "pair": "rice",
+    "variant": "simple",
+    "text": "I ate 150 grams of rice today.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "meal_log",
+      "foods": [
+        {
+          "name": "rice",
+          "quantity": 150,
+          "unit": "grams"
+        }
+      ],
+      "workouts": [],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "rice_varied",
+    "pair": "rice",
+    "variant": "varied",
+    "text": "My rice portion today weighed one hundred and fifty grams, and I ate it all.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "meal_log",
+      "foods": [
+        {
+          "name": "rice",
+          "quantity": 150,
+          "unit": "grams"
+        }
+      ],
+      "workouts": [],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "milk_simple",
+    "pair": "milk",
+    "variant": "simple",
+    "text": "I drank 250 milliliters of milk today.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "meal_log",
+      "foods": [
+        {
+          "name": "milk",
+          "quantity": 250,
+          "unit": "milliliters"
+        }
+      ],
+      "workouts": [],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "milk_varied",
+    "pair": "milk",
+    "variant": "varied",
+    "text": "Today I finished some milk: a quarter of a liter.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "meal_log",
+      "foods": [
+        {
+          "name": "milk",
+          "quantity": 250,
+          "unit": "milliliters"
+        }
+      ],
+      "workouts": [],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "banana_simple",
+    "pair": "banana",
+    "variant": "simple",
+    "text": "I ate 1 banana today.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "meal_log",
+      "foods": [
+        {
+          "name": "banana",
+          "quantity": 1,
+          "unit": "items"
+        }
+      ],
+      "workouts": [],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "banana_varied",
+    "pair": "banana",
+    "variant": "varied",
+    "text": "I was going to have two bananas today, but I only ate one banana.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "meal_log",
+      "foods": [
+        {
+          "name": "banana",
+          "quantity": 1,
+          "unit": "items"
+        }
+      ],
+      "workouts": [],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "yogurt_simple",
+    "pair": "yogurt",
+    "variant": "simple",
+    "text": "I ate 100 grams of yogurt yesterday.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "meal_log",
+      "foods": [
+        {
+          "name": "yogurt",
+          "quantity": 100,
+          "unit": "grams"
+        }
+      ],
+      "workouts": [],
+      "date": "2026-12-05",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "yogurt_varied",
+    "pair": "yogurt",
+    "variant": "varied",
+    "text": "Yesterday I ate yogurt, 100 grams of it; please log that for yesterday.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "meal_log",
+      "foods": [
+        {
+          "name": "yogurt",
+          "quantity": 100,
+          "unit": "grams"
+        }
+      ],
+      "workouts": [],
+      "date": "2026-12-05",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "running_simple",
+    "pair": "running",
+    "variant": "simple",
+    "text": "I ran for 30 minutes today.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "workout_log",
+      "foods": [],
+      "workouts": [
+        {
+          "name": "running",
+          "duration_minutes": 30
+        }
+      ],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "running_varied",
+    "pair": "running",
+    "variant": "varied",
+    "text": "I went running today for half an hour.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "workout_log",
+      "foods": [],
+      "workouts": [
+        {
+          "name": "running",
+          "duration_minutes": 30
+        }
+      ],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "walking_simple",
+    "pair": "walking",
+    "variant": "simple",
+    "text": "I walked for 45 minutes today.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "workout_log",
+      "foods": [],
+      "workouts": [
+        {
+          "name": "walking",
+          "duration_minutes": 45
+        }
+      ],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "walking_varied",
+    "pair": "walking",
+    "variant": "varied",
+    "text": "Today I spent three quarters of an hour walking.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "workout_log",
+      "foods": [],
+      "workouts": [
+        {
+          "name": "walking",
+          "duration_minutes": 45
+        }
+      ],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "cycling_simple",
+    "pair": "cycling",
+    "variant": "simple",
+    "text": "I cycled for 20 minutes today.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "workout_log",
+      "foods": [],
+      "workouts": [
+        {
+          "name": "cycling",
+          "duration_minutes": 20
+        }
+      ],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "cycling_varied",
+    "pair": "cycling",
+    "variant": "varied",
+    "text": "My cycling session today started at 9:10 am and ended at 9:30 am.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "workout_log",
+      "foods": [],
+      "workouts": [
+        {
+          "name": "cycling",
+          "duration_minutes": 20
+        }
+      ],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "yoga_simple",
+    "pair": "yoga",
+    "variant": "simple",
+    "text": "I did yoga for 15 minutes today.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "workout_log",
+      "foods": [],
+      "workouts": [
+        {
+          "name": "yoga",
+          "duration_minutes": 15
+        }
+      ],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "yoga_varied",
+    "pair": "yoga",
+    "variant": "varied",
+    "text": "Yoga today: I planned 30 minutes, but stopped after 15 minutes.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "workout_log",
+      "foods": [],
+      "workouts": [
+        {
+          "name": "yoga",
+          "duration_minutes": 15
+        }
+      ],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "swimming_simple",
+    "pair": "swimming",
+    "variant": "simple",
+    "text": "I swam for 25 minutes yesterday.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "workout_log",
+      "foods": [],
+      "workouts": [
+        {
+          "name": "swimming",
+          "duration_minutes": 25
+        }
+      ],
+      "date": "2026-12-05",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "swimming_varied",
+    "pair": "swimming",
+    "variant": "varied",
+    "text": "Yesterday was my swimming session; it lasted twenty-five minutes.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "workout_log",
+      "foods": [],
+      "workouts": [
+        {
+          "name": "swimming",
+          "duration_minutes": 25
+        }
+      ],
+      "date": "2026-12-05",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "rowing_simple",
+    "pair": "rowing",
+    "variant": "simple",
+    "text": "I rowed for 10 minutes today.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "workout_log",
+      "foods": [],
+      "workouts": [
+        {
+          "name": "rowing",
+          "duration_minutes": 10
+        }
+      ],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  },
+  {
+    "id": "rowing_varied",
+    "pair": "rowing",
+    "variant": "varied",
+    "text": "I finished a ten-minute rowing session today.",
+    "reference_date": "2026-12-06",
+    "expected": {
+      "intent": "workout_log",
+      "foods": [],
+      "workouts": [
+        {
+          "name": "rowing",
+          "duration_minutes": 10
+        }
+      ],
+      "date": "2026-12-06",
+      "end_date": null
+    },
+    "answers": {},
+    "review_status": "new_assistant_authored_not_independently_reviewed"
+  }
+]

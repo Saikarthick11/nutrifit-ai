@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 import nutrition
 ROOT=Path(__file__).resolve().parents[1]
 def run():
+ (ROOT/'evaluation/results').mkdir(parents=True,exist_ok=True)
  load_dotenv(ROOT/'backend/.env');rows=[]
  for fdc in [2707710,2709224,171477]:
   try:
@@ -22,8 +23,8 @@ def run():
     # Allow one last-digit rounding difference at exact ties.
     passed=all(got['nutrients'][k]==v if v is None else got['nutrients'][k] is not None and abs(got['nutrients'][k]-v)<=.001001 for k,v in expected.items())
     rows.append({'fdc_id':fdc,'description':data['description'],'grams':grams,'expected':expected,'actual':got['nutrients'],'passed':passed})
-   (ROOT/f'evaluation/checkpoint_completion/usda_{fdc}.json').write_text(json.dumps(data,indent=2)+'\n')
+   (ROOT/f'evaluation/results/usda_{fdc}.json').write_text(json.dumps(data,indent=2)+'\n')
   except Exception as exc:rows.append({'fdc_id':fdc,'passed':False,'error':type(exc).__name__})
  out={'scope':'Three AI-selected source descriptions, three gram weights each. Decimal reference arithmetic, tolerance 0.001 kcal/g for rounding ties. Not independent human matching or dietary accuracy validation. Search failures are separately retained in usda_search.json.','rows':rows}
- (ROOT/'evaluation/checkpoint_completion/usda_arithmetic.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out,indent=2))
+ (ROOT/'evaluation/results/usda_arithmetic.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out,indent=2))
 if __name__=='__main__':run()

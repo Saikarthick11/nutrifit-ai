@@ -36,6 +36,7 @@ def prepare():
  manifest={'sample_seed':1128,'sample_per_corpus':20,'foodbase_eligible':len(food),'foodbase_offset_incompatible_excluded':invalid,'exercise_test_sentences':len(exercises),'selection':'Uniform sample before model predictions, only FoodBase docs with fully verified token-offset alignment eligible. Exercise authored test split only.','sources':{'FoodBase':'https://cs.ijs.si/repository/FoodBase/foodbase.zip','Exercise Logs':'https://github.com/mayaepps/exercise-logs'},'sample_sha256':hashlib.sha256((p/'ner_sample.json').read_bytes()).hexdigest()}
  (p/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');print(json.dumps(manifest))
 def run():
+ (BASE/'results').mkdir(parents=True,exist_ok=True)
  from google import genai
  from google.genai import types
  load_dotenv(BASE.parent/'backend/.env');sample=json.loads((BASE/'public_data/ner_sample.json').read_text());results=[]
@@ -52,7 +53,7 @@ def run():
   except Exception as exc:predicted=[];error=type(exc).__name__
   for mode,spans in [('baseline',baseline),('llm',predicted)]:
    g=Counter(map(tuple,row['gold']));p=Counter(map(tuple,spans));results.append({'id':row['id'],'corpus':row['corpus'],'mode':mode,'predicted':spans,'gold':row['gold'],'error':error if mode=='llm' else None,**prf(sum((g&p).values()),sum((p-g).values()),sum((g-p).values()))})
-  (BASE/'checkpoint_completion/public_ner_results.json').write_text(json.dumps({'adapter':'separate-token-span-NER-v1','model':gemini_model(),'prompt':PROMPT,'sample_sha256':hashlib.sha256((BASE/'public_data/ner_sample.json').read_bytes()).hexdigest(),'rows':results},indent=2)+'\n');print('Completed public NER',len(results)//2,'/40',error or 'ok',flush=True)
+  (BASE/'results/public_ner_results.json').write_text(json.dumps({'adapter':'separate-token-span-NER-v1','model':gemini_model(),'prompt':PROMPT,'sample_sha256':hashlib.sha256((BASE/'public_data/ner_sample.json').read_bytes()).hexdigest(),'rows':results},indent=2)+'\n');print('Completed public NER',len(results)//2,'/40',error or 'ok',flush=True)
   time.sleep(max(0,6-(time.monotonic()-start)))
 if __name__=='__main__':
  prepare() if '--prepare' in sys.argv else run()

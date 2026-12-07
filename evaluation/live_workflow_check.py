@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from main import create_app
 from storage import Store
 import argparse
-parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=ROOT/'evaluation/checkpoint_completion/live_workflow.json');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=ROOT/'evaluation/results/live_workflow.json');args=parser.parse_args()
 rows=[]
 step='start'
 with TestClient(create_app(Store('sqlite:///:memory:'))) as c:
@@ -30,4 +30,5 @@ with TestClient(create_app(Store('sqlite:///:memory:'))) as c:
   assert '20 minutes' in answer.json()['reply']
   rows.append({'passed':True,'scope':'Real Gemini extraction and USDA detail; in-memory DB; save, duplicate retry, history totals and workout answer','food':saved['nutrition']['0']['description'],'calories':h['known_totals']['kcal'],'minutes':20})
  except Exception as exc:rows.append({'passed':False,'error':type(exc).__name__,'stage':step,'prediction':s.get('extraction') if step=='extraction' else None})
+args.output.parent.mkdir(parents=True,exist_ok=True)
 args.output.write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps(rows))

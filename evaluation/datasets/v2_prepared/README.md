@@ -1,6 +1,6 @@
-# Prepared evaluation material — not executed
+# Synthetic evaluation datasets
 
-This version replaces the proposed use of the 200 repetitive `expansion_draft` cases. That superseded draft was removed during cleanup; do not count both versions. The original 100 cases remain a historical dataset; adding these 200 yields 300 synthetic messages across versions, not 300 independent human-labelled or unseen cases.
+These fixtures were prepared with model assistance and subsequently used in the December 5 development evaluation. See [the evaluation protocol and recorded results](../../README.md). Static validation results describe dataset checks only, not model performance.
 
 ## Contents
 
@@ -11,13 +11,13 @@ This version replaces the proposed use of the 200 repetitive `expansion_draft` c
 
 ## Provenance and validation
 
-Cases and expected answers were authored with model assistance. Independent human validation/agreement is absent. `validation.json` records structural checks, unique inputs, date bounds, permitted answer slots, candidate membership and independent fixture arithmetic checks. These checks are useful but do not prove all semantic labels are correct. No app/model evaluation has been run on this version.
+Cases and expected answers were authored with model assistance. Independent human validation/agreement is absent. `validation.json` records structural checks, unique inputs, date bounds, permitted answer slots, candidate membership and independent fixture arithmetic checks. These checks are useful but do not prove all semantic labels are correct. Execution results are documented separately in the evaluation README.
 
-The manifest hashes the inputs. All families are currently in one prepared-validation pool; no new independent held-out score is claimed. Keep family variants together in any future split. Original frozen70 results and their code snapshot must remain unchanged.
+The manifest hashes the inputs. All families are currently in one prepared-validation pool; no new independent held-out score is claimed. Keep family variants together in any future split. Historical results must not be relabelled as current-run evidence.
 
-## Later execution
+## Reproduce
 
-From the project root, when testing is authorized:
+From the project root:
 
 ```sh
 backend/.venv/bin/python evaluation/run.py --dataset evaluation/datasets/v2_prepared/extraction_200.json --modes baseline llm --output evaluation/results/v2_extraction.json
@@ -27,6 +27,6 @@ backend/.venv/bin/python evaluation/run_dialogues.py --mode llm --output evaluat
 
 Gemini runs consume quota. The dialogue runner uses extraction plus conversational help, not persisted API operations. Existing integration tests separately exercise persistence. Errors and unexpected missing-slot requests remain in outputs. Compare entire turn frames to detect wrong entity assignments; the slot-request difference is a proxy, not a human rating of unnecessary questions.
 
-For matching, collect choices with `{id, action: "select"|"abstain", fdc_id: number|null}`. For summary, collect `{id, result:{record_ids,known_total,missing_values,no_records}}` from the implementation under test. Do not copy gold results into predictions. Then use `score_prepared.py --suite matching|summary --predictions FILE --output FILE`. Missing predictions count as failures. These two fixture suites still need execution adapters or documented manual collection during the later testing phase; a scoring script alone is not a completed evaluation.
+For matching, collect choices with `{id, action: "select"|"abstain", fdc_id: number|null}`. For summary, collect `{id, result:{record_ids,known_total,missing_values,no_records}}` from the implementation under test. Do not copy gold results into predictions. Then use `score_prepared.py --suite matching|summary --predictions FILE --output FILE`. Missing predictions count as failures. The collection adapters are `evaluation/collect_matching.mjs` and `evaluation/collect_summary_fixtures.py`; a scoring script alone is not a completed evaluation.
 
 Static checks only: `backend/.venv/bin/python evaluation/validate_prepared.py`. This does not invoke Gemini, USDA, or the app.

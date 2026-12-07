@@ -63,7 +63,7 @@ def run_case(family,n):
    return {'id':f'{family}_{n:02}','family':family,'nutrition_source':'fictional fixture, not live USDA','mode':'baseline API workflow','passed':error is None,'error':error,'trace':j.trace,'question_checks':j.question_checks}
 def main_run():
  import argparse
- parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=Path(__file__).parent/'checkpoint_completion/integration_results.json');args=parser.parse_args()
+ parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=Path(__file__).parent/'results/integration_results.json');args=parser.parse_args()
  families=['count_clarification','multi_item_assignment','active_correction','workout_correction','history_and_grounding','date_and_rejected_requests']
  rows=[run_case(f,n) for f in families for n in range(10)]
  report={'scope':'Synthetic templated workflow regression suite; 6 scenario families × 10 quantity variations, not 60 independent human-authored conversations. Isolated in-memory SQLite; mocked nutrition details; real baseline extraction and app endpoints. No personal records touched.','total':len(rows),'passed':sum(r['passed'] for r in rows),'unnecessary_missing_field_flags':sum(q['unnecessary'] for r in rows for q in r['question_checks']),'missing_expected_flags':sum(q['missing_expected'] for r in rows for q in r['question_checks']),'rows':rows}

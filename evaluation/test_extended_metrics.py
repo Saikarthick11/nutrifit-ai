@@ -1,6 +1,6 @@
 import unittest
 from extended_metrics import score
-from annotation.agreement import agreement
+from annotation_agreement import agreement
 class MetricsTests(unittest.TestCase):
  def test_duplicate_entity_and_wrong_quantity(self):
   g={'intent':'meal_log','foods':[{'name':'apple','quantity':2,'unit':'count'}],'workouts':[]}

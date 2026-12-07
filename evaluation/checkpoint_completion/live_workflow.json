@@ -1,9 +1,0 @@
-[
-  {
-    "passed": true,
-    "scope": "Real Gemini extraction and USDA detail; in-memory DB; save, duplicate retry, history totals and workout answer",
-    "food": "Banana, raw",
-    "calories": 97.0,
-    "minutes": 20
-  }
-]

@@ -1,5 +1,7 @@
 # Evaluation
 
+The original benchmark below is a historical December 5 run. See the separate [December 6 paraphrase experiment](paraphrase_dec06/README.md) for the 24-message wording comparison used in the presentation.
+
 ## Setup and method
 
 Python scripts compare rule-based and Gemini extraction using the same 200 synthetic development cases: 50 complete meals, 40 missing-detail cases, 40 workouts, 30 history queries, 30 challenges and 10 combined entries. Each case specifies a reference date, expected structured fields and scripted clarification answers. The cases contain 40 scenario families with five variants each.
@@ -60,6 +62,6 @@ backend/.venv/bin/python evaluation/run_dialogues.py --mode llm --output evaluat
 backend/.venv/bin/python evaluation/summarize_v2.py --prefix dec05_final
 ```
 
-Use a new output prefix for a fresh run; a completed Gemini extraction checkpoint is reused rather than overwritten. Live runs require credentials and quota. Results can vary between runs.
+Use a new output prefix for a fresh run; a completed Gemini extraction run is reused rather than overwritten. Live runs require credentials and quota. Results can vary between runs.
 
-Raw predictions, summaries and provenance are in the local, Git-ignored `results/` directory with the `dec05_` prefix. Extraction files are `dec05_final_baseline.json` and `dec05_final_llm.json`; combined metrics are in `dec05_final_summary.json`. `datasets/` contains inputs and labels, `public_data/` documents sources and licenses, and `annotation/` contains independent-review materials.
+Raw predictions, summaries and provenance are in the local, Git-ignored `results/` directory with the `dec05_` prefix. Extraction files are `dec05_final_baseline.json` and `dec05_final_llm.json`; combined metrics are in `dec05_final_summary.json`. `datasets/` contains inputs and labels, `public_data/` documents sources and licenses. `annotation_agreement.py` can score independently supplied annotation sheets; no human agreement result is claimed.

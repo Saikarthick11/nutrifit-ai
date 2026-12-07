@@ -1,0 +1,1672 @@
+{
+  "created_utc": "2026-12-06T16:51:49.774635+00:00",
+  "scope": "Exploratory paired paraphrase comparison; 12 simple and 12 varied complete messages. Assistant-authored labels frozen before either run; not independently human-reviewed or a representative accuracy estimate. No implementation tuning, clarification, database saves or USDA calls. All cases retained. Strict exact-match scorer reused unchanged.",
+  "dataset_sha256": "87a53393dd5045cce51151bbc7bb2655326064cb6475be4e3e02db32870f9f7d",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "nutrifit-v10-same-day-meals-activity-names",
+  "normalization_version": "names-units-toppings-v5",
+  "implementation_sha256": {
+    "extraction.py": "ec3fbc9b51e19edbb18763ba3ba8d1e471308813fd2355dcec256d4ddaee6105",
+    "models.py": "26bd04ca192300de0902dfeaf2933d5735c28b7f7e229329863dbe75749f67c6"
+  },
+  "cases": [
+    {
+      "id": "eggs_simple",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 0.0009,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "eggs",
+            "quantity": 2.0,
+            "unit": "count"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "eggs"
+    },
+    {
+      "id": "eggs_varied",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": false,
+      "slot_correct": 6,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": false,
+      "turns": 1,
+      "seconds": 0.0001,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "eggs",
+            "quantity": null,
+            "unit": "count"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "eggs"
+    },
+    {
+      "id": "toast_simple",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 0.0001,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "toast",
+            "quantity": 2.0,
+            "unit": "slices"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "toast"
+    },
+    {
+      "id": "toast_varied",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": false,
+      "slot_correct": 5,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": false,
+      "turns": 1,
+      "seconds": 0.0001,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "toast",
+            "quantity": null,
+            "unit": "count"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "toast"
+    },
+    {
+      "id": "rice_simple",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 0.0001,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "rice",
+            "quantity": 150.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "rice"
+    },
+    {
+      "id": "rice_varied",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": false,
+      "slot_correct": 5,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": false,
+      "turns": 1,
+      "seconds": 0.0001,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "rice",
+            "quantity": null,
+            "unit": null
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "rice"
+    },
+    {
+      "id": "milk_simple",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 0.0,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "milk",
+            "quantity": 250.0,
+            "unit": "milliliters"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "milk"
+    },
+    {
+      "id": "milk_varied",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": false,
+      "slot_correct": 5,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": false,
+      "turns": 1,
+      "seconds": 0.0,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "milk",
+            "quantity": null,
+            "unit": null
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "milk"
+    },
+    {
+      "id": "banana_simple",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 0.0,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "banana",
+            "quantity": 1.0,
+            "unit": "count"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "banana"
+    },
+    {
+      "id": "banana_varied",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": false,
+      "slot_correct": 6,
+      "slot_count": 7,
+      "extra_slots": 3,
+      "complete": true,
+      "turns": 1,
+      "seconds": 0.0001,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "banana",
+            "quantity": 2.0,
+            "unit": "count"
+          },
+          {
+            "name": "banana",
+            "quantity": 1.0,
+            "unit": "count"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "banana"
+    },
+    {
+      "id": "yogurt_simple",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 0.0,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "yogurt",
+            "quantity": 100.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-05",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "yogurt"
+    },
+    {
+      "id": "yogurt_varied",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": false,
+      "slot_correct": 5,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": false,
+      "turns": 1,
+      "seconds": 0.0001,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "yogurt",
+            "quantity": null,
+            "unit": null
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-05",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "yogurt"
+    },
+    {
+      "id": "running_simple",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 0.0002,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "running",
+            "duration_minutes": 30.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "running"
+    },
+    {
+      "id": "running_varied",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": false,
+      "slot_correct": 5,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": false,
+      "turns": 1,
+      "seconds": 0.0001,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "running",
+            "duration_minutes": null
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "running"
+    },
+    {
+      "id": "walking_simple",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 0.0,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "walking",
+            "duration_minutes": 45.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "walking"
+    },
+    {
+      "id": "walking_varied",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": false,
+      "slot_correct": 5,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": false,
+      "turns": 1,
+      "seconds": 0.0,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "walking",
+            "duration_minutes": null
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "walking"
+    },
+    {
+      "id": "cycling_simple",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 0.0,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "cycling",
+            "duration_minutes": 20.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "cycling"
+    },
+    {
+      "id": "cycling_varied",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": false,
+      "slot_correct": 5,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": false,
+      "turns": 1,
+      "seconds": 0.0001,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "cycling",
+            "duration_minutes": null
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "cycling"
+    },
+    {
+      "id": "yoga_simple",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 0.0,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "yoga",
+            "duration_minutes": 15.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "yoga"
+    },
+    {
+      "id": "yoga_varied",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": false,
+      "slot_correct": 5,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 0.0,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "yoga",
+            "duration_minutes": 45.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "yoga"
+    },
+    {
+      "id": "swimming_simple",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 0.0,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "swimming",
+            "duration_minutes": 25.0
+          }
+        ],
+        "date": "2026-12-05",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "swimming"
+    },
+    {
+      "id": "swimming_varied",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": false,
+      "slot_correct": 5,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 0.0,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "swimming",
+            "duration_minutes": 5.0
+          }
+        ],
+        "date": "2026-12-05",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "swimming"
+    },
+    {
+      "id": "rowing_simple",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 0.0,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "rowing",
+            "duration_minutes": 10.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "rowing"
+    },
+    {
+      "id": "rowing_varied",
+      "mode": "baseline",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": false,
+      "slot_correct": 5,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": false,
+      "turns": 1,
+      "seconds": 0.0,
+      "wait_seconds": 0.0,
+      "provider_attempts": 0,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "rowing",
+            "duration_minutes": null
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "rowing"
+    },
+    {
+      "id": "eggs_simple",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 1.8325,
+      "wait_seconds": 0.0,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "eggs",
+            "quantity": 2.0,
+            "unit": "count"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "eggs"
+    },
+    {
+      "id": "eggs_varied",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 5.5852,
+      "wait_seconds": 4.1665,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "eggs",
+            "quantity": 2.0,
+            "unit": "count"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "eggs"
+    },
+    {
+      "id": "toast_simple",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 7.1386,
+      "wait_seconds": 4.5835,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "toast",
+            "quantity": 2.0,
+            "unit": "slices"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "toast"
+    },
+    {
+      "id": "toast_varied",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 5.8185,
+      "wait_seconds": 3.4443,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "toast",
+            "quantity": 2.0,
+            "unit": "slices"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "toast"
+    },
+    {
+      "id": "rice_simple",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 5.6917,
+      "wait_seconds": 3.6296,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "rice",
+            "quantity": 150.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "rice"
+    },
+    {
+      "id": "rice_varied",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 7.1468,
+      "wait_seconds": 3.9416,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "rice",
+            "quantity": 150.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "rice"
+    },
+    {
+      "id": "milk_simple",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 4.5464,
+      "wait_seconds": 2.7986,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "milk",
+            "quantity": 250.0,
+            "unit": "milliliters"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "milk"
+    },
+    {
+      "id": "milk_varied",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": false,
+      "slot_correct": 5,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 6.3251,
+      "wait_seconds": 4.256,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "milk",
+            "quantity": 0.25,
+            "unit": "liter"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": "finished"
+      },
+      "variant": "varied",
+      "pair": "milk"
+    },
+    {
+      "id": "banana_simple",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 5.9813,
+      "wait_seconds": 3.9329,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "banana",
+            "quantity": 1.0,
+            "unit": "count"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "banana"
+    },
+    {
+      "id": "banana_varied",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 5.4938,
+      "wait_seconds": 3.9558,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "banana",
+            "quantity": 1.0,
+            "unit": "count"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "banana"
+    },
+    {
+      "id": "yogurt_simple",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 6.3633,
+      "wait_seconds": 4.4656,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "yogurt",
+            "quantity": 100.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-05",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "yogurt"
+    },
+    {
+      "id": "yogurt_varied",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 7,
+      "slot_count": 7,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 5.3739,
+      "wait_seconds": 4.106,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "yogurt",
+            "quantity": 100.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-05",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "yogurt"
+    },
+    {
+      "id": "running_simple",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 6.5914,
+      "wait_seconds": 4.7357,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "running",
+            "duration_minutes": 30.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "running"
+    },
+    {
+      "id": "running_varied",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 5.4405,
+      "wait_seconds": 4.148,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "running",
+            "duration_minutes": 30.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "running"
+    },
+    {
+      "id": "walking_simple",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 6.4518,
+      "wait_seconds": 4.7076,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "walking",
+            "duration_minutes": 45.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "walking"
+    },
+    {
+      "id": "walking_varied",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 6.5419,
+      "wait_seconds": 4.2579,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "walking",
+            "duration_minutes": 45.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "walking"
+    },
+    {
+      "id": "cycling_simple",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 5.9656,
+      "wait_seconds": 3.7187,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "cycling",
+            "duration_minutes": 20.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "cycling"
+    },
+    {
+      "id": "cycling_varied",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 6.637,
+      "wait_seconds": 3.7568,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "cycling",
+            "duration_minutes": 20.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "cycling"
+    },
+    {
+      "id": "yoga_simple",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 6.6534,
+      "wait_seconds": 3.1222,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "yoga",
+            "duration_minutes": 15.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "yoga"
+    },
+    {
+      "id": "yoga_varied",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 4.0842,
+      "wait_seconds": 2.4723,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "yoga",
+            "duration_minutes": 15.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": "I planned 30 minutes, but stopped after 15 minutes."
+      },
+      "variant": "varied",
+      "pair": "yoga"
+    },
+    {
+      "id": "swimming_simple",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 6.4635,
+      "wait_seconds": 4.391,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "swimming",
+            "duration_minutes": 25.0
+          }
+        ],
+        "date": "2026-12-05",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "swimming"
+    },
+    {
+      "id": "swimming_varied",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 6.0834,
+      "wait_seconds": 3.9312,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "swimming",
+            "duration_minutes": 25.0
+          }
+        ],
+        "date": "2026-12-05",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "swimming"
+    },
+    {
+      "id": "rowing_simple",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 5.2306,
+      "wait_seconds": 3.8515,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "rowing",
+            "duration_minutes": 10.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "simple",
+      "pair": "rowing"
+    },
+    {
+      "id": "rowing_varied",
+      "mode": "llm",
+      "clarification": false,
+      "valid_output": true,
+      "intent_correct": true,
+      "exact_match": true,
+      "slot_correct": 6,
+      "slot_count": 6,
+      "extra_slots": 0,
+      "complete": true,
+      "turns": 1,
+      "seconds": 6.9017,
+      "wait_seconds": 4.6245,
+      "provider_attempts": 1,
+      "error": null,
+      "prediction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "rowing",
+            "duration_minutes": 10.0
+          }
+        ],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": null,
+        "notes": ""
+      },
+      "variant": "varied",
+      "pair": "rowing"
+    }
+  ],
+  "summary": [
+    {
+      "mode": "baseline",
+      "variant": "simple",
+      "matched": 12,
+      "total": 12,
+      "errors": 0
+    },
+    {
+      "mode": "baseline",
+      "variant": "varied",
+      "matched": 0,
+      "total": 12,
+      "errors": 0
+    },
+    {
+      "mode": "baseline",
+      "variant": "all",
+      "matched": 12,
+      "total": 24,
+      "errors": 0
+    },
+    {
+      "mode": "llm",
+      "variant": "simple",
+      "matched": 12,
+      "total": 12,
+      "errors": 0
+    },
+    {
+      "mode": "llm",
+      "variant": "varied",
+      "matched": 11,
+      "total": 12,
+      "errors": 0
+    },
+    {
+      "mode": "llm",
+      "variant": "all",
+      "matched": 23,
+      "total": 24,
+      "errors": 0
+    }
+  ],
+  "status": "complete"
+}

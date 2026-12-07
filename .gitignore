@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 .venv/
+.venv-*/
 __pycache__/
 .pytest_cache/
 *.pyc
@@ -27,3 +28,7 @@ API-setup.md
 coverage/
 .coverage
 htmlcov/
+
+# Interim development reports and personal review worksheets
+evaluation/checkpoint_completion/
+evaluation/annotation/

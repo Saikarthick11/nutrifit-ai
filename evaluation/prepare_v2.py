@@ -99,7 +99,7 @@ for v in range(3):
   dialogues.append(dict(id=f'dialogue_{family}_{v}',family_id=family,reference_date=str(d),turns=[dict(text=t,expected=e) for t,e in turns],provenance='Synthetic model-authored dialogue; three variants per scenario; not human-observed.'))
 write('dialogues_60.json',dialogues)
 # Match candidates are copied from saved live USDA responses, not invented IDs.
-sources=json.loads((BASE/'checkpoint_completion/usda_search.json').read_text())
+sources=json.loads((BASE/'fixtures/usda_search.json').read_text())
 groups={r['query']:r['matches'] for r in sources if r.get('matches')}
 matchcases=[]
 for group,query,expected in [('bread whole wheat toasted','whole wheat toast',2707710),('bananas raw','raw banana',2709224),('chicken breast meat only cooked roasted','roasted skinless chicken breast',171477)]:
@@ -124,6 +124,6 @@ for v in range(4):
   selected=[r for r in rs if r['confirmed'] and start<=r['date']<=end];known=[r[field] for r in selected if r[field] is not None]
   summary.append(dict(id=f'summary_{topic}_{v}',records=rs,request=dict(start=start,end=end,field=field),expected=dict(record_ids=[r['id'] for r in selected],known_total=sum(known) if known else None,missing_values=sum(r[field] is None for r in selected),no_records=not selected),prohibited_claims=['Draft records included','Missing values described as zero intake','Outside-range records included'],provenance='Synthetic arithmetic fixture; not real nutrition data.'))
 write('summary_20.json',summary)
-manifest={'status':'prepared_not_executed','reference':'Per-case simulated reference_date; not the system clock','provenance':'Synthetic model-authored expected answers, checked by structural and independent consistency rules; no human agreement measured.','extraction_cases':len(cases),'extraction_families':len(set(c['family_id'] for c in cases)),'dialogues':len(dialogues),'dialogue_families':20,'food_matching_cases':20,'summary_cases':20,'split_policy':'All prepared validation material. No claim of independent held-out data; do not mix with original frozen70 results. Keep variants of each family together in any later split.','files':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in OUT.glob('*.json') if p.name not in ('manifest.json','validation.json')}}
+manifest={'status':'dataset_generated','reference':'Per-case simulated reference_date; not the system clock','provenance':'Synthetic model-authored expected answers, checked by structural and independent consistency rules; no human agreement measured.','extraction_cases':len(cases),'extraction_families':len(set(c['family_id'] for c in cases)),'dialogues':len(dialogues),'dialogue_families':20,'food_matching_cases':20,'summary_cases':20,'split_policy':'Synthetic development material, not independent held-out data. Keep variants of each family together in any later split.','files':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in OUT.glob('*.json') if p.name not in ('manifest.json','validation.json')}}
 write('manifest.json',manifest)
 print('Prepared',len(cases),'extraction cases,',len(dialogues),'dialogues, 20 matching and 20 summary fixtures. No model or application tests run.')

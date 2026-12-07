@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from extraction import llm,missing_slots
 import nutrition
 load_dotenv(ROOT/'backend/.env')
+(ROOT/'evaluation/results').mkdir(parents=True,exist_ok=True)
 rows=[]
 checks=[('mixed',['I ate 2 eggs and walked for 30 minutes today'],'mixed_log'),('mixed_followup',['I ate 2 eggs and walked today','25 minutes'],'mixed_log'),('muffin',['I drank orange juice and ate a muffin today','180 milliliters'],'meal_log'),('week',['Show my logged calories this week.'],'history'),('unknown_food',['I ate something today but cannot remember what it was.'],'meal_log'),('workout',['Yesterday I jogged for 1 hour and 15 minutes.'],'workout_log')]
 for name,texts,intent in checks:
@@ -24,10 +25,10 @@ for name,texts,intent in checks:
   row.update(passed=ok,extraction=e.model_dump(mode='json'))
  except Exception as exc:row.update(passed=False,error=type(exc).__name__,message=str(exc) if isinstance(exc,RuntimeError) else 'Request failed; no upstream details logged.')
  rows.append(row);print(name,row['passed'],flush=True)
- (ROOT/'evaluation/checkpoint_completion/live_release.json').write_text(json.dumps(rows,indent=2)+'\n')
+ (ROOT/'evaluation/results/live_release.json').write_text(json.dumps(rows,indent=2)+'\n')
 for query in ['rice white cooked no added fat','egg whole cooked hard boiled','bread whole wheat toasted']:
  row={'check':'USDA '+query}
  try:row.update(matches=nutrition.search(query),passed=True)
  except RuntimeError as exc:row.update(passed=False,message=str(exc))
  rows.append(row);print(row['check'],row['passed'],flush=True)
- (ROOT/'evaluation/checkpoint_completion/live_release.json').write_text(json.dumps(rows,indent=2)+'\n')
+ (ROOT/'evaluation/results/live_release.json').write_text(json.dumps(rows,indent=2)+'\n')
