@@ -13,7 +13,7 @@ const module={exports:{}};
 vm.runInNewContext(compiled,{module,exports:module.exports,require:name=>name==='./data'?data:require(name)});
 const {DraftDetails}=module.exports;
 const base={id:'test',version:0,mode:'baseline',status:'ready',extraction:{intent:'workout_log',date:'2026-12-03',foods:[],workouts:[{name:'walking',duration_minutes:30}]},nutrition:{}};
-const render=c=>renderToStaticMarkup(React.createElement(DraftDetails,{conversation:c,today:'2026-12-03',busy:false,onSubmit:()=>{}}));
+const render=(c,props={})=>renderToStaticMarkup(React.createElement(DraftDetails,{conversation:c,today:'2026-12-03',busy:false,onSubmit:()=>{},...props}));
 test('complete walking entry keeps editor closed and uses activity language',()=>{
  const html=render(base);
  assert.match(html,/<summary>Edit workout<\/summary>/);
@@ -46,4 +46,22 @@ test('missing measured weight stays empty instead of inventing one gram',()=>{
  const html=render({...base,status:'draft',extraction:{intent:'meal_log',date:'2026-12-03',foods:[{name:'rice',quantity:null,unit:'grams'}],workouts:[]}});
  assert.match(html,/value="grams" selected=""/);
  assert.match(html,/type="number"[^>]*value=""/);
+});
+
+const meal={...base,extraction:{intent:'meal_log',date:'2026-12-03',foods:[{name:'rice',quantity:150,unit:'grams'}],workouts:[],notes:'Lunch at work'}};
+test('pending draft edits refer to the visible Review meal action',()=>{
+ const html=render({...meal,status:'draft'},{hasUnsavedChanges:true});
+ assert.match(html,/Changes to review/);
+ assert.match(html,/Select Review meal to continue/);
+ assert.doesNotMatch(html,/Select Apply changes/);
+});
+test('ready entry edits refer to Apply changes and unchanged entries have no notice',()=>{
+ const html=render(meal,{hasUnsavedChanges:true});
+ assert.match(html,/Apply your changes before saving/);
+ assert.match(html,/>Apply changes<\/button>/);
+ assert.doesNotMatch(render(meal),/Changes to review|detail-edited-tag/);
+});
+test('notes field retains an accessible label and existing note',()=>{
+ const html=render(meal);
+ assert.match(html,/<textarea[^>]*aria-label="Notes \(optional\)"[^>]*>Lunch at work<\/textarea>/);
 });
