@@ -95,7 +95,7 @@ The experiment crosses extraction method (rules or LLM) with clarification (disa
 | Quantity linking | Correct food-name, quantity and unit associations. |
 | Dialogue correctness | Exact per-message frames and conversations in which every frame matches. |
 
-### Primary extraction benchmark — December 5, 2026
+### Primary extraction benchmark
 
 | Method | Without clarification | With clarification |
 | --- | ---: | ---: |
@@ -104,7 +104,7 @@ The experiment crosses extraction method (rules or LLM) with clarification (disa
 
 Both methods resolve 45 additional cases with clarification. The no-clarification condition is scored against the final target, which can include details absent from the initial message. Accordingly, the difference reflects the value of additional information as well as extraction behavior; it is not a controlled measure of model capability alone.
 
-### Paraphrase sensitivity — December 6, 2026
+### Paraphrase sensitivity
 
 | Input wording | Rule-based | LLM |
 | --- | ---: | ---: |
@@ -114,7 +114,7 @@ Both methods resolve 45 additional cases with clarification. The no-clarificatio
 
 The LLM handles more wording variations in this exploratory sample. Its remaining exact-match failure represents 250 milliliters as 0.25 liters, illustrating the sensitivity of strict comparison to equivalent unit representations. The [paraphrase protocol and predictions](evaluation/paraphrase_dec06/README.md) are included in the repository.
 
-### Dialogue consistency — December 5, 2026
+### Dialogue consistency
 
 | Method | Exact messages | Entire conversations correct |
 | --- | ---: | ---: |
