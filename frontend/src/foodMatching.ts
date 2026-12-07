@@ -48,3 +48,52 @@ export function suitableFood(query:string, description:string):boolean {
 export function suitableMatches<T extends {description:string}>(query:string,matches:T[]):T[]{
  return matches.filter(match=>suitableFood(query,match.description));
 }
+
+/** Broader preparations are explicit suggestions, never exact substitutions. */
+const alternativeName=(value:string)=>value.toLowerCase().replace(/[-,]/g,' ').replace(/\bpotatoes\b/g,'potato').replace(/\btomatoes\b/g,'tomato').replace(/\b(carrots|mushrooms|lentils|chickpeas|peas|beans)\b/g,w=>w.slice(0,-1)).replace(/\s+/g,' ').trim();
+function alternativeRule(query:string):{base:string;family:string}|null {
+ const name=alternativeName(query);
+ // Never relax raw, fried, breaded, added-fat or mixed-dish requests.
+ if(/\b(raw|fried|breaded|butter|oil|sauce|with|and)\b/.test(name))return null;
+ if(!/\b(steamed|grilled|roasted|baked|boiled|poached)\b/.test(name))return null;
+ const base=name.replace(/\b(steamed|grilled|roasted|baked|boiled|poached|cooked)\b/g,'').replace(/\s+/g,' ').trim();
+ const families:{[family:string]:RegExp}={
+  vegetable:/^(broccoli|cauliflower|carrot|green bean|pea|spinach|asparagus|zucchini|cabbage|brussels sprouts|mushroom|bell pepper|tomato)$/,
+  potato:/^(potato|sweet potato)$/,
+  grain:/^((?:white |brown |wild )?rice|quinoa|oatmeal|oats|(?:whole wheat )?pasta|spaghetti)$/,
+  legume:/^(lentil|chickpea|(?:black |kidney |pinto |navy )bean)$/,
+  poultry:/^(?:(?:skinless|boneless) )?(?:chicken|turkey)(?: breast| thigh)?$/,
+  fish:/^(salmon|atlantic salmon|sockeye salmon|tilapia|cod|tuna|trout|shrimp)$/,
+ };
+ const family=Object.keys(families).find(key=>families[key].test(base));
+ return family?{base,family}:null;
+}
+export function preparationAlternativeQuery(query:string):string|null {
+ const rule=alternativeRule(query);
+ return rule?rule.base+' cooked':null;
+}
+export function preparationAlternatives<T extends {description:string}>(query:string,matches:T[]):T[]{
+ const rule=alternativeRule(query);
+ if(!rule)return [];
+ const common='cooked fresh frozen boiled steamed roasted baked grilled poached drained without salt no added fat chopped spears florets cut sliced pieces whole leaves edible portion solids liquid water unsalted';
+ const extras:{[family:string]:string}={
+  vegetable:'',potato:'flesh skin peeled unpeeled in',
+  grain:'grain long medium short enriched unenriched regular instant parboiled dry heat',
+  legume:'mature seeds canned',
+  poultry:'broilers or fryers meat only skin boneless bone skinless light dark',
+  fish:'fish crustaceans mixed species farmed wild eastern western northern southern pacific atlantic sockeye coho rainbow dry moist heat',
+ };
+ const descriptors=new Set((common+' '+extras[rule.family]+' '+rule.base.replace(/skinless/g,'meat only')).split(' '));
+ // USDA uses plural food names and different word order; preserve every identity qualifier.
+ return matches.filter(match=>{
+  const description=alternativeName(match.description);
+  const base=rule.base.replace(/skinless/g,'meat only');
+  if(!suitableFood(base+' cooked',description))return false;
+  if(/\b(raw|fried|breaded|oil|butter|margarine|cheese|cream|sauce|soup|restaurant|ingredient)\b/.test(description)||/\bfat added\b/.test(description))return false;
+  if(!description.split(/[^a-z]+/).filter(Boolean).every(word=>descriptors.has(word)))return false;
+  if(rule.family==='potato'&&!base.includes('sweet')&&description.includes('sweet'))return false;
+  if(rule.family==='potato'&&/\bskin\b/.test(description)&&!/\bflesh\b|\bwithout skin\b/.test(description))return false;
+  if(rule.family==='poultry'&&/\bskin only\b/.test(description))return false;
+  return !suitableFood(query,match.description);
+ });
+}
