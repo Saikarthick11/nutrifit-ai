@@ -50,6 +50,10 @@ Enter a message such as “I ate 2 slices of toast and 2 eggs today” or “I w
 
 The Dashboard shows workouts for its selected day, and Insights shows sessions, minutes, activity days and dated workouts for the seven days ending on its selected date. Ask “Which days did I do weight training this week?” or “Which days did I run this week?” to see matching dates and durations. Follow up with “And running?” to keep the date range, “Last week?” to keep the activity, or “Show all workouts” to clear the activity filter. “This week” means Monday through today; “last week” means the previous Monday through Sunday. Strength training and weightlifting match weight training. Only confirmed entries count; missing durations remain unknown, and days without logs do not imply rest days.
 
+## Presentation data
+
+See [the reproducible Insights demo](demo/README.md) to add the synthetic two-week dataset to a local database. The installer preserves existing entries, backs them up locally, and skips duplicate demo IDs.
+
 ## Tests and evaluation
 
 ```sh

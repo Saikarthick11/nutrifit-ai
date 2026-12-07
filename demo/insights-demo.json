@@ -1,0 +1,4637 @@
+{
+  "description": "Synthetic student meal/activity demonstration, not actual user intake. Nutrient amounts calculated from public USDA records. Existing personal entries are excluded.",
+  "start": "2026-11-23",
+  "end": "2026-12-06",
+  "records": [
+    {
+      "slot": "breakfast",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "boiled eggs",
+            "quantity": 100.0,
+            "unit": "grams"
+          },
+          {
+            "name": "whole wheat toast",
+            "quantity": 66.0,
+            "unit": "grams"
+          },
+          {
+            "name": "avocado",
+            "quantity": 70.0,
+            "unit": "grams"
+          },
+          {
+            "name": "banana",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-23",
+        "end_date": null,
+        "meal_type": "breakfast",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Breakfast before class."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 173424,
+          "description": "Egg, whole, cooked, hard-boiled",
+          "data_type": "SR Legacy",
+          "grams": 100,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 155.0,
+            "protein_g": 12.58,
+            "carbs_g": 1.12,
+            "fat_g": 10.61
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/173424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2707710,
+          "description": "Bread, whole wheat, toasted",
+          "data_type": "Survey (FNDDS)",
+          "grams": 66,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 184.14,
+            "protein_g": 8.91,
+            "carbs_g": 31.284,
+            "fat_g": 2.574
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2707710/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709223,
+          "description": "Avocado, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 70,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 112.0,
+            "protein_g": 1.4,
+            "carbs_g": 5.971,
+            "fat_g": 10.29
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709223/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709224,
+          "description": "Banana, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 116.4,
+            "protein_g": 0.888,
+            "carbs_g": 27.24,
+            "fat_g": 0.336
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709224/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "dinner",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "cooked Atlantic salmon",
+            "quantity": 136.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 250.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 150.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-23",
+        "end_date": null,
+        "meal_type": "dinner",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Dinner after studying."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 175168,
+          "description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+          "data_type": "SR Legacy",
+          "grams": 136.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 280.16,
+            "protein_g": 30.056,
+            "carbs_g": 0.0,
+            "fat_g": 16.796
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/175168/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 250,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 310.0,
+            "protein_g": 6.125,
+            "carbs_g": 64.75,
+            "fat_g": 2.8
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 150,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 61.5,
+            "protein_g": 4.005,
+            "carbs_g": 9.765,
+            "fat_g": 0.525
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "lunch",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "grilled chicken breast",
+            "quantity": 128.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 220.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 140.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-23",
+        "end_date": null,
+        "meal_type": "lunch",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Packed campus lunch between classes."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 171534,
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "data_type": "SR Legacy",
+          "grams": 128.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 193.28,
+            "protein_g": 39.091,
+            "carbs_g": 0.0,
+            "fat_g": 4.058
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/171534/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 220,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 272.8,
+            "protein_g": 5.39,
+            "carbs_g": 56.98,
+            "fat_g": 2.464
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 140,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 57.4,
+            "protein_g": 3.738,
+            "carbs_g": 9.114,
+            "fat_g": 0.49
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "snack",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 160.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 30.0,
+            "unit": "grams"
+          },
+          {
+            "name": "apple",
+            "quantity": 180.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-23",
+        "end_date": null,
+        "meal_type": "snack",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Afternoon study break."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 160.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 94.4,
+            "protein_g": 16.48,
+            "carbs_g": 5.824,
+            "fat_g": 0.592
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 30,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 175.079,
+            "protein_g": 6.435,
+            "carbs_g": 6.01,
+            "fat_g": 15.327
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709215,
+          "description": "Apple, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 109.8,
+            "protein_g": 0.306,
+            "carbs_g": 26.64,
+            "fat_g": 0.27
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709215/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "workout",
+      "extraction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "weight training",
+            "duration_minutes": 20.0
+          }
+        ],
+        "date": "2026-11-23",
+        "end_date": null,
+        "meal_type": null,
+        "notes": "DEMO DATA \u2014 synthetic presentation workout."
+      },
+      "nutrition": {}
+    },
+    {
+      "slot": "breakfast",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 212.5,
+            "unit": "grams"
+          },
+          {
+            "name": "whole wheat toast",
+            "quantity": 66.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 25.0,
+            "unit": "grams"
+          },
+          {
+            "name": "banana",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-24",
+        "end_date": null,
+        "meal_type": "breakfast",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Breakfast before class."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 212.5,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 125.375,
+            "protein_g": 21.887,
+            "carbs_g": 7.735,
+            "fat_g": 0.786
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2707710,
+          "description": "Bread, whole wheat, toasted",
+          "data_type": "Survey (FNDDS)",
+          "grams": 66,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 184.14,
+            "protein_g": 8.91,
+            "carbs_g": 31.284,
+            "fat_g": 2.574
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2707710/nutrients"
+        },
+        "2": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 25,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 145.899,
+            "protein_g": 5.363,
+            "carbs_g": 5.009,
+            "fat_g": 12.773
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709224,
+          "description": "Banana, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 116.4,
+            "protein_g": 0.888,
+            "carbs_g": 27.24,
+            "fat_g": 0.336
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709224/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "dinner",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "grilled chicken breast",
+            "quantity": 161.5,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 250.0,
+            "unit": "grams"
+          },
+          {
+            "name": "avocado",
+            "quantity": 80.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 150.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-24",
+        "end_date": null,
+        "meal_type": "dinner",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Dinner after studying."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 171534,
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "data_type": "SR Legacy",
+          "grams": 161.5,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 243.865,
+            "protein_g": 49.322,
+            "carbs_g": 0.0,
+            "fat_g": 5.12
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/171534/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 250,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 310.0,
+            "protein_g": 6.125,
+            "carbs_g": 64.75,
+            "fat_g": 2.8
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709223,
+          "description": "Avocado, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 80,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 128.0,
+            "protein_g": 1.6,
+            "carbs_g": 6.824,
+            "fat_g": 11.76
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709223/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 150,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 61.5,
+            "protein_g": 4.005,
+            "carbs_g": 9.765,
+            "fat_g": 0.525
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "lunch",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "grilled chicken breast",
+            "quantity": 136.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 220.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 140.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-24",
+        "end_date": null,
+        "meal_type": "lunch",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Packed campus lunch between classes."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 171534,
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "data_type": "SR Legacy",
+          "grams": 136.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 205.36,
+            "protein_g": 41.534,
+            "carbs_g": 0.0,
+            "fat_g": 4.311
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/171534/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 220,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 272.8,
+            "protein_g": 5.39,
+            "carbs_g": 56.98,
+            "fat_g": 2.464
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 140,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 57.4,
+            "protein_g": 3.738,
+            "carbs_g": 9.114,
+            "fat_g": 0.49
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "snack",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 170.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 30.0,
+            "unit": "grams"
+          },
+          {
+            "name": "apple",
+            "quantity": 180.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-24",
+        "end_date": null,
+        "meal_type": "snack",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Afternoon study break."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 170.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 100.3,
+            "protein_g": 17.51,
+            "carbs_g": 6.188,
+            "fat_g": 0.629
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 30,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 175.079,
+            "protein_g": 6.435,
+            "carbs_g": 6.01,
+            "fat_g": 15.327
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709215,
+          "description": "Apple, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 109.8,
+            "protein_g": 0.306,
+            "carbs_g": 26.64,
+            "fat_g": 0.27
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709215/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "workout",
+      "extraction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "walking",
+            "duration_minutes": 30.0
+          }
+        ],
+        "date": "2026-11-24",
+        "end_date": null,
+        "meal_type": null,
+        "notes": "DEMO DATA \u2014 synthetic presentation workout."
+      },
+      "nutrition": {}
+    },
+    {
+      "slot": "breakfast",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "boiled eggs",
+            "quantity": 100.0,
+            "unit": "grams"
+          },
+          {
+            "name": "whole wheat toast",
+            "quantity": 66.0,
+            "unit": "grams"
+          },
+          {
+            "name": "avocado",
+            "quantity": 70.0,
+            "unit": "grams"
+          },
+          {
+            "name": "banana",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-25",
+        "end_date": null,
+        "meal_type": "breakfast",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Breakfast before class."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 173424,
+          "description": "Egg, whole, cooked, hard-boiled",
+          "data_type": "SR Legacy",
+          "grams": 100,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 155.0,
+            "protein_g": 12.58,
+            "carbs_g": 1.12,
+            "fat_g": 10.61
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/173424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2707710,
+          "description": "Bread, whole wheat, toasted",
+          "data_type": "Survey (FNDDS)",
+          "grams": 66,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 184.14,
+            "protein_g": 8.91,
+            "carbs_g": 31.284,
+            "fat_g": 2.574
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2707710/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709223,
+          "description": "Avocado, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 70,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 112.0,
+            "protein_g": 1.4,
+            "carbs_g": 5.971,
+            "fat_g": 10.29
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709223/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709224,
+          "description": "Banana, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 116.4,
+            "protein_g": 0.888,
+            "carbs_g": 27.24,
+            "fat_g": 0.336
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709224/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "dinner",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "kung pao chicken",
+            "quantity": 240.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 230.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 130.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-25",
+        "end_date": null,
+        "meal_type": "dinner",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Dinner after studying."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2706796,
+          "description": "Kung pao chicken",
+          "data_type": "Survey (FNDDS)",
+          "grams": 240,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 309.6,
+            "protein_g": 23.424,
+            "carbs_g": 16.488,
+            "fat_g": 16.752
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2706796/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 230,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 285.2,
+            "protein_g": 5.635,
+            "carbs_g": 59.57,
+            "fat_g": 2.576
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 130,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 53.3,
+            "protein_g": 3.471,
+            "carbs_g": 8.463,
+            "fat_g": 0.455
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "lunch",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "cooked lentils",
+            "quantity": 250.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 200.0,
+            "unit": "grams"
+          },
+          {
+            "name": "boiled eggs",
+            "quantity": 100.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-25",
+        "end_date": null,
+        "meal_type": "lunch",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Packed campus lunch between classes."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 172421,
+          "description": "Lentils, mature seeds, cooked, boiled, without salt",
+          "data_type": "SR Legacy",
+          "grams": 250,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 290.0,
+            "protein_g": 22.55,
+            "carbs_g": 50.325,
+            "fat_g": 0.95
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/172421/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 200,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 248.0,
+            "protein_g": 4.9,
+            "carbs_g": 51.8,
+            "fat_g": 2.24
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 173424,
+          "description": "Egg, whole, cooked, hard-boiled",
+          "data_type": "SR Legacy",
+          "grams": 100,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 155.0,
+            "protein_g": 12.58,
+            "carbs_g": 1.12,
+            "fat_g": 10.61
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/173424/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 49.2,
+            "protein_g": 3.204,
+            "carbs_g": 7.812,
+            "fat_g": 0.42
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "snack",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 160.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 30.0,
+            "unit": "grams"
+          },
+          {
+            "name": "apple",
+            "quantity": 180.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-25",
+        "end_date": null,
+        "meal_type": "snack",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Afternoon study break."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 160.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 94.4,
+            "protein_g": 16.48,
+            "carbs_g": 5.824,
+            "fat_g": 0.592
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 30,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 175.079,
+            "protein_g": 6.435,
+            "carbs_g": 6.01,
+            "fat_g": 15.327
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709215,
+          "description": "Apple, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 109.8,
+            "protein_g": 0.306,
+            "carbs_g": 26.64,
+            "fat_g": 0.27
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709215/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "breakfast",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 225.0,
+            "unit": "grams"
+          },
+          {
+            "name": "whole wheat toast",
+            "quantity": 66.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 25.0,
+            "unit": "grams"
+          },
+          {
+            "name": "banana",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-26",
+        "end_date": null,
+        "meal_type": "breakfast",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Breakfast before class."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 225.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 132.75,
+            "protein_g": 23.175,
+            "carbs_g": 8.19,
+            "fat_g": 0.833
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2707710,
+          "description": "Bread, whole wheat, toasted",
+          "data_type": "Survey (FNDDS)",
+          "grams": 66,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 184.14,
+            "protein_g": 8.91,
+            "carbs_g": 31.284,
+            "fat_g": 2.574
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2707710/nutrients"
+        },
+        "2": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 25,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 145.899,
+            "protein_g": 5.363,
+            "carbs_g": 5.009,
+            "fat_g": 12.773
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709224,
+          "description": "Banana, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 116.4,
+            "protein_g": 0.888,
+            "carbs_g": 27.24,
+            "fat_g": 0.336
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709224/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "dinner",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "cooked Atlantic salmon",
+            "quantity": 153.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 250.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 150.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-26",
+        "end_date": null,
+        "meal_type": "dinner",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Dinner after studying."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 175168,
+          "description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+          "data_type": "SR Legacy",
+          "grams": 153.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 315.18,
+            "protein_g": 33.813,
+            "carbs_g": 0.0,
+            "fat_g": 18.895
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/175168/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 250,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 310.0,
+            "protein_g": 6.125,
+            "carbs_g": 64.75,
+            "fat_g": 2.8
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 150,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 61.5,
+            "protein_g": 4.005,
+            "carbs_g": 9.765,
+            "fat_g": 0.525
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "lunch",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "grilled chicken breast",
+            "quantity": 144.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 220.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 140.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-26",
+        "end_date": null,
+        "meal_type": "lunch",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Packed campus lunch between classes."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 171534,
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "data_type": "SR Legacy",
+          "grams": 144.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 217.44,
+            "protein_g": 43.978,
+            "carbs_g": 0.0,
+            "fat_g": 4.565
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/171534/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 220,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 272.8,
+            "protein_g": 5.39,
+            "carbs_g": 56.98,
+            "fat_g": 2.464
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 140,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 57.4,
+            "protein_g": 3.738,
+            "carbs_g": 9.114,
+            "fat_g": 0.49
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "snack",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 180.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 30.0,
+            "unit": "grams"
+          },
+          {
+            "name": "apple",
+            "quantity": 180.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-26",
+        "end_date": null,
+        "meal_type": "snack",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Afternoon study break."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 106.2,
+            "protein_g": 18.54,
+            "carbs_g": 6.552,
+            "fat_g": 0.666
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 30,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 175.079,
+            "protein_g": 6.435,
+            "carbs_g": 6.01,
+            "fat_g": 15.327
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709215,
+          "description": "Apple, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 109.8,
+            "protein_g": 0.306,
+            "carbs_g": 26.64,
+            "fat_g": 0.27
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709215/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "workout",
+      "extraction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "running",
+            "duration_minutes": 20.0
+          }
+        ],
+        "date": "2026-11-26",
+        "end_date": null,
+        "meal_type": null,
+        "notes": "DEMO DATA \u2014 synthetic presentation workout."
+      },
+      "nutrition": {}
+    },
+    {
+      "slot": "breakfast",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "boiled eggs",
+            "quantity": 100.0,
+            "unit": "grams"
+          },
+          {
+            "name": "whole wheat toast",
+            "quantity": 66.0,
+            "unit": "grams"
+          },
+          {
+            "name": "avocado",
+            "quantity": 70.0,
+            "unit": "grams"
+          },
+          {
+            "name": "banana",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-27",
+        "end_date": null,
+        "meal_type": "breakfast",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Breakfast before class."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 173424,
+          "description": "Egg, whole, cooked, hard-boiled",
+          "data_type": "SR Legacy",
+          "grams": 100,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 155.0,
+            "protein_g": 12.58,
+            "carbs_g": 1.12,
+            "fat_g": 10.61
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/173424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2707710,
+          "description": "Bread, whole wheat, toasted",
+          "data_type": "Survey (FNDDS)",
+          "grams": 66,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 184.14,
+            "protein_g": 8.91,
+            "carbs_g": 31.284,
+            "fat_g": 2.574
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2707710/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709223,
+          "description": "Avocado, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 70,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 112.0,
+            "protein_g": 1.4,
+            "carbs_g": 5.971,
+            "fat_g": 10.29
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709223/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709224,
+          "description": "Banana, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 116.4,
+            "protein_g": 0.888,
+            "carbs_g": 27.24,
+            "fat_g": 0.336
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709224/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "dinner",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "grilled chicken breast",
+            "quantity": 161.5,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 250.0,
+            "unit": "grams"
+          },
+          {
+            "name": "avocado",
+            "quantity": 80.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 150.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-27",
+        "end_date": null,
+        "meal_type": "dinner",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Dinner after studying."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 171534,
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "data_type": "SR Legacy",
+          "grams": 161.5,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 243.865,
+            "protein_g": 49.322,
+            "carbs_g": 0.0,
+            "fat_g": 5.12
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/171534/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 250,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 310.0,
+            "protein_g": 6.125,
+            "carbs_g": 64.75,
+            "fat_g": 2.8
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709223,
+          "description": "Avocado, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 80,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 128.0,
+            "protein_g": 1.6,
+            "carbs_g": 6.824,
+            "fat_g": 11.76
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709223/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 150,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 61.5,
+            "protein_g": 4.005,
+            "carbs_g": 9.765,
+            "fat_g": 0.525
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "lunch",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "grilled chicken breast",
+            "quantity": 136.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 220.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 140.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-27",
+        "end_date": null,
+        "meal_type": "lunch",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Packed campus lunch between classes."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 171534,
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "data_type": "SR Legacy",
+          "grams": 136.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 205.36,
+            "protein_g": 41.534,
+            "carbs_g": 0.0,
+            "fat_g": 4.311
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/171534/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 220,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 272.8,
+            "protein_g": 5.39,
+            "carbs_g": 56.98,
+            "fat_g": 2.464
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 140,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 57.4,
+            "protein_g": 3.738,
+            "carbs_g": 9.114,
+            "fat_g": 0.49
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "snack",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 170.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 30.0,
+            "unit": "grams"
+          },
+          {
+            "name": "apple",
+            "quantity": 180.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-27",
+        "end_date": null,
+        "meal_type": "snack",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Afternoon study break."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 170.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 100.3,
+            "protein_g": 17.51,
+            "carbs_g": 6.188,
+            "fat_g": 0.629
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 30,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 175.079,
+            "protein_g": 6.435,
+            "carbs_g": 6.01,
+            "fat_g": 15.327
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709215,
+          "description": "Apple, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 109.8,
+            "protein_g": 0.306,
+            "carbs_g": 26.64,
+            "fat_g": 0.27
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709215/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "breakfast",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 200.0,
+            "unit": "grams"
+          },
+          {
+            "name": "whole wheat toast",
+            "quantity": 66.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 25.0,
+            "unit": "grams"
+          },
+          {
+            "name": "banana",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-28",
+        "end_date": null,
+        "meal_type": "breakfast",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Breakfast before class."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 200.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 118.0,
+            "protein_g": 20.6,
+            "carbs_g": 7.28,
+            "fat_g": 0.74
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2707710,
+          "description": "Bread, whole wheat, toasted",
+          "data_type": "Survey (FNDDS)",
+          "grams": 66,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 184.14,
+            "protein_g": 8.91,
+            "carbs_g": 31.284,
+            "fat_g": 2.574
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2707710/nutrients"
+        },
+        "2": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 25,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 145.899,
+            "protein_g": 5.363,
+            "carbs_g": 5.009,
+            "fat_g": 12.773
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709224,
+          "description": "Banana, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 116.4,
+            "protein_g": 0.888,
+            "carbs_g": 27.24,
+            "fat_g": 0.336
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709224/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "dinner",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "kung pao chicken",
+            "quantity": 240.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 230.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 130.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-28",
+        "end_date": null,
+        "meal_type": "dinner",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Dinner after studying."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2706796,
+          "description": "Kung pao chicken",
+          "data_type": "Survey (FNDDS)",
+          "grams": 240,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 309.6,
+            "protein_g": 23.424,
+            "carbs_g": 16.488,
+            "fat_g": 16.752
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2706796/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 230,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 285.2,
+            "protein_g": 5.635,
+            "carbs_g": 59.57,
+            "fat_g": 2.576
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 130,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 53.3,
+            "protein_g": 3.471,
+            "carbs_g": 8.463,
+            "fat_g": 0.455
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "lunch",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "cooked lentils",
+            "quantity": 250.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 200.0,
+            "unit": "grams"
+          },
+          {
+            "name": "boiled eggs",
+            "quantity": 100.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-28",
+        "end_date": null,
+        "meal_type": "lunch",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Packed campus lunch between classes."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 172421,
+          "description": "Lentils, mature seeds, cooked, boiled, without salt",
+          "data_type": "SR Legacy",
+          "grams": 250,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 290.0,
+            "protein_g": 22.55,
+            "carbs_g": 50.325,
+            "fat_g": 0.95
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/172421/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 200,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 248.0,
+            "protein_g": 4.9,
+            "carbs_g": 51.8,
+            "fat_g": 2.24
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 173424,
+          "description": "Egg, whole, cooked, hard-boiled",
+          "data_type": "SR Legacy",
+          "grams": 100,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 155.0,
+            "protein_g": 12.58,
+            "carbs_g": 1.12,
+            "fat_g": 10.61
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/173424/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 49.2,
+            "protein_g": 3.204,
+            "carbs_g": 7.812,
+            "fat_g": 0.42
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "snack",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 160.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 30.0,
+            "unit": "grams"
+          },
+          {
+            "name": "apple",
+            "quantity": 180.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-28",
+        "end_date": null,
+        "meal_type": "snack",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Afternoon study break."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 160.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 94.4,
+            "protein_g": 16.48,
+            "carbs_g": 5.824,
+            "fat_g": 0.592
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 30,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 175.079,
+            "protein_g": 6.435,
+            "carbs_g": 6.01,
+            "fat_g": 15.327
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709215,
+          "description": "Apple, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 109.8,
+            "protein_g": 0.306,
+            "carbs_g": 26.64,
+            "fat_g": 0.27
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709215/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "workout",
+      "extraction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "walking",
+            "duration_minutes": 25.0
+          }
+        ],
+        "date": "2026-11-28",
+        "end_date": null,
+        "meal_type": null,
+        "notes": "DEMO DATA \u2014 synthetic presentation workout."
+      },
+      "nutrition": {}
+    },
+    {
+      "slot": "breakfast",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "boiled eggs",
+            "quantity": 100.0,
+            "unit": "grams"
+          },
+          {
+            "name": "whole wheat toast",
+            "quantity": 66.0,
+            "unit": "grams"
+          },
+          {
+            "name": "avocado",
+            "quantity": 70.0,
+            "unit": "grams"
+          },
+          {
+            "name": "banana",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-29",
+        "end_date": null,
+        "meal_type": "breakfast",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Breakfast before class."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 173424,
+          "description": "Egg, whole, cooked, hard-boiled",
+          "data_type": "SR Legacy",
+          "grams": 100,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 155.0,
+            "protein_g": 12.58,
+            "carbs_g": 1.12,
+            "fat_g": 10.61
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/173424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2707710,
+          "description": "Bread, whole wheat, toasted",
+          "data_type": "Survey (FNDDS)",
+          "grams": 66,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 184.14,
+            "protein_g": 8.91,
+            "carbs_g": 31.284,
+            "fat_g": 2.574
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2707710/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709223,
+          "description": "Avocado, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 70,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 112.0,
+            "protein_g": 1.4,
+            "carbs_g": 5.971,
+            "fat_g": 10.29
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709223/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709224,
+          "description": "Banana, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 116.4,
+            "protein_g": 0.888,
+            "carbs_g": 27.24,
+            "fat_g": 0.336
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709224/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "dinner",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "cooked Atlantic salmon",
+            "quantity": 153.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 250.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 150.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-29",
+        "end_date": null,
+        "meal_type": "dinner",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Dinner after studying."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 175168,
+          "description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+          "data_type": "SR Legacy",
+          "grams": 153.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 315.18,
+            "protein_g": 33.813,
+            "carbs_g": 0.0,
+            "fat_g": 18.895
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/175168/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 250,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 310.0,
+            "protein_g": 6.125,
+            "carbs_g": 64.75,
+            "fat_g": 2.8
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 150,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 61.5,
+            "protein_g": 4.005,
+            "carbs_g": 9.765,
+            "fat_g": 0.525
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "lunch",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "grilled chicken breast",
+            "quantity": 144.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 220.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 140.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-29",
+        "end_date": null,
+        "meal_type": "lunch",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Packed campus lunch between classes."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 171534,
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "data_type": "SR Legacy",
+          "grams": 144.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 217.44,
+            "protein_g": 43.978,
+            "carbs_g": 0.0,
+            "fat_g": 4.565
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/171534/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 220,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 272.8,
+            "protein_g": 5.39,
+            "carbs_g": 56.98,
+            "fat_g": 2.464
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 140,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 57.4,
+            "protein_g": 3.738,
+            "carbs_g": 9.114,
+            "fat_g": 0.49
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "snack",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 180.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 30.0,
+            "unit": "grams"
+          },
+          {
+            "name": "apple",
+            "quantity": 180.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-29",
+        "end_date": null,
+        "meal_type": "snack",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Afternoon study break."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 106.2,
+            "protein_g": 18.54,
+            "carbs_g": 6.552,
+            "fat_g": 0.666
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 30,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 175.079,
+            "protein_g": 6.435,
+            "carbs_g": 6.01,
+            "fat_g": 15.327
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709215,
+          "description": "Apple, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 109.8,
+            "protein_g": 0.306,
+            "carbs_g": 26.64,
+            "fat_g": 0.27
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709215/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "breakfast",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "boiled eggs",
+            "quantity": 100.0,
+            "unit": "grams"
+          },
+          {
+            "name": "whole wheat toast",
+            "quantity": 66.0,
+            "unit": "grams"
+          },
+          {
+            "name": "avocado",
+            "quantity": 70.0,
+            "unit": "grams"
+          },
+          {
+            "name": "banana",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-30",
+        "end_date": null,
+        "meal_type": "breakfast",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Breakfast before class."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 173424,
+          "description": "Egg, whole, cooked, hard-boiled",
+          "data_type": "SR Legacy",
+          "grams": 100,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 155.0,
+            "protein_g": 12.58,
+            "carbs_g": 1.12,
+            "fat_g": 10.61
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/173424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2707710,
+          "description": "Bread, whole wheat, toasted",
+          "data_type": "Survey (FNDDS)",
+          "grams": 66,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 184.14,
+            "protein_g": 8.91,
+            "carbs_g": 31.284,
+            "fat_g": 2.574
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2707710/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709223,
+          "description": "Avocado, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 70,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 112.0,
+            "protein_g": 1.4,
+            "carbs_g": 5.971,
+            "fat_g": 10.29
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709223/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709224,
+          "description": "Banana, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 116.4,
+            "protein_g": 0.888,
+            "carbs_g": 27.24,
+            "fat_g": 0.336
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709224/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "dinner",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "cooked Atlantic salmon",
+            "quantity": 170.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 250.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 150.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-30",
+        "end_date": null,
+        "meal_type": "dinner",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Dinner after studying."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 175168,
+          "description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+          "data_type": "SR Legacy",
+          "grams": 170.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 350.2,
+            "protein_g": 37.57,
+            "carbs_g": 0.0,
+            "fat_g": 20.995
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/175168/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 250,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 310.0,
+            "protein_g": 6.125,
+            "carbs_g": 64.75,
+            "fat_g": 2.8
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 150,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 61.5,
+            "protein_g": 4.005,
+            "carbs_g": 9.765,
+            "fat_g": 0.525
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "lunch",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "grilled chicken breast",
+            "quantity": 160.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 220.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 140.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-30",
+        "end_date": null,
+        "meal_type": "lunch",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Packed campus lunch between classes."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 171534,
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "data_type": "SR Legacy",
+          "grams": 160.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 241.6,
+            "protein_g": 48.864,
+            "carbs_g": 0.0,
+            "fat_g": 5.072
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/171534/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 220,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 272.8,
+            "protein_g": 5.39,
+            "carbs_g": 56.98,
+            "fat_g": 2.464
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 140,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 57.4,
+            "protein_g": 3.738,
+            "carbs_g": 9.114,
+            "fat_g": 0.49
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "snack",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 200.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 30.0,
+            "unit": "grams"
+          },
+          {
+            "name": "apple",
+            "quantity": 180.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-11-30",
+        "end_date": null,
+        "meal_type": "snack",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Afternoon study break."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 200.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 118.0,
+            "protein_g": 20.6,
+            "carbs_g": 7.28,
+            "fat_g": 0.74
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 30,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 175.079,
+            "protein_g": 6.435,
+            "carbs_g": 6.01,
+            "fat_g": 15.327
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709215,
+          "description": "Apple, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 109.8,
+            "protein_g": 0.306,
+            "carbs_g": 26.64,
+            "fat_g": 0.27
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709215/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "workout",
+      "extraction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "weight training",
+            "duration_minutes": 35.0
+          }
+        ],
+        "date": "2026-11-30",
+        "end_date": null,
+        "meal_type": null,
+        "notes": "DEMO DATA \u2014 synthetic presentation workout."
+      },
+      "nutrition": {}
+    },
+    {
+      "slot": "breakfast",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 270.0,
+            "unit": "grams"
+          },
+          {
+            "name": "whole wheat toast",
+            "quantity": 66.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 25.0,
+            "unit": "grams"
+          },
+          {
+            "name": "banana",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-01",
+        "end_date": null,
+        "meal_type": "breakfast",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Breakfast before class."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 270.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 159.3,
+            "protein_g": 27.81,
+            "carbs_g": 9.828,
+            "fat_g": 0.999
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2707710,
+          "description": "Bread, whole wheat, toasted",
+          "data_type": "Survey (FNDDS)",
+          "grams": 66,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 184.14,
+            "protein_g": 8.91,
+            "carbs_g": 31.284,
+            "fat_g": 2.574
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2707710/nutrients"
+        },
+        "2": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 25,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 145.899,
+            "protein_g": 5.363,
+            "carbs_g": 5.009,
+            "fat_g": 12.773
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709224,
+          "description": "Banana, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 116.4,
+            "protein_g": 0.888,
+            "carbs_g": 27.24,
+            "fat_g": 0.336
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709224/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "dinner",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "grilled chicken breast",
+            "quantity": 205.2,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 250.0,
+            "unit": "grams"
+          },
+          {
+            "name": "avocado",
+            "quantity": 80.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 150.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-01",
+        "end_date": null,
+        "meal_type": "dinner",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Dinner after studying."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 171534,
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "data_type": "SR Legacy",
+          "grams": 205.2,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 309.852,
+            "protein_g": 62.668,
+            "carbs_g": 0.0,
+            "fat_g": 6.505
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/171534/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 250,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 310.0,
+            "protein_g": 6.125,
+            "carbs_g": 64.75,
+            "fat_g": 2.8
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709223,
+          "description": "Avocado, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 80,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 128.0,
+            "protein_g": 1.6,
+            "carbs_g": 6.824,
+            "fat_g": 11.76
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709223/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 150,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 61.5,
+            "protein_g": 4.005,
+            "carbs_g": 9.765,
+            "fat_g": 0.525
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "lunch",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "grilled chicken breast",
+            "quantity": 172.8,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 220.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 140.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-01",
+        "end_date": null,
+        "meal_type": "lunch",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Packed campus lunch between classes."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 171534,
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "data_type": "SR Legacy",
+          "grams": 172.8,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 260.928,
+            "protein_g": 52.773,
+            "carbs_g": 0.0,
+            "fat_g": 5.478
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/171534/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 220,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 272.8,
+            "protein_g": 5.39,
+            "carbs_g": 56.98,
+            "fat_g": 2.464
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 140,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 57.4,
+            "protein_g": 3.738,
+            "carbs_g": 9.114,
+            "fat_g": 0.49
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "snack",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 216.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 30.0,
+            "unit": "grams"
+          },
+          {
+            "name": "apple",
+            "quantity": 180.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-01",
+        "end_date": null,
+        "meal_type": "snack",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Afternoon study break."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 216.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 127.44,
+            "protein_g": 22.248,
+            "carbs_g": 7.862,
+            "fat_g": 0.799
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 30,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 175.079,
+            "protein_g": 6.435,
+            "carbs_g": 6.01,
+            "fat_g": 15.327
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709215,
+          "description": "Apple, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 109.8,
+            "protein_g": 0.306,
+            "carbs_g": 26.64,
+            "fat_g": 0.27
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709215/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "workout",
+      "extraction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "running",
+            "duration_minutes": 25.0
+          }
+        ],
+        "date": "2026-12-01",
+        "end_date": null,
+        "meal_type": null,
+        "notes": "DEMO DATA \u2014 synthetic presentation workout."
+      },
+      "nutrition": {}
+    },
+    {
+      "slot": "breakfast",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "boiled eggs",
+            "quantity": 100.0,
+            "unit": "grams"
+          },
+          {
+            "name": "whole wheat toast",
+            "quantity": 66.0,
+            "unit": "grams"
+          },
+          {
+            "name": "avocado",
+            "quantity": 70.0,
+            "unit": "grams"
+          },
+          {
+            "name": "banana",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-02",
+        "end_date": null,
+        "meal_type": "breakfast",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Breakfast before class."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 173424,
+          "description": "Egg, whole, cooked, hard-boiled",
+          "data_type": "SR Legacy",
+          "grams": 100,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 155.0,
+            "protein_g": 12.58,
+            "carbs_g": 1.12,
+            "fat_g": 10.61
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/173424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2707710,
+          "description": "Bread, whole wheat, toasted",
+          "data_type": "Survey (FNDDS)",
+          "grams": 66,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 184.14,
+            "protein_g": 8.91,
+            "carbs_g": 31.284,
+            "fat_g": 2.574
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2707710/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709223,
+          "description": "Avocado, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 70,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 112.0,
+            "protein_g": 1.4,
+            "carbs_g": 5.971,
+            "fat_g": 10.29
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709223/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709224,
+          "description": "Banana, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 116.4,
+            "protein_g": 0.888,
+            "carbs_g": 27.24,
+            "fat_g": 0.336
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709224/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "dinner",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "kung pao chicken",
+            "quantity": 240.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 230.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 130.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-02",
+        "end_date": null,
+        "meal_type": "dinner",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Dinner after studying."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2706796,
+          "description": "Kung pao chicken",
+          "data_type": "Survey (FNDDS)",
+          "grams": 240,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 309.6,
+            "protein_g": 23.424,
+            "carbs_g": 16.488,
+            "fat_g": 16.752
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2706796/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 230,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 285.2,
+            "protein_g": 5.635,
+            "carbs_g": 59.57,
+            "fat_g": 2.576
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 130,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 53.3,
+            "protein_g": 3.471,
+            "carbs_g": 8.463,
+            "fat_g": 0.455
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "lunch",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "cooked lentils",
+            "quantity": 250.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 200.0,
+            "unit": "grams"
+          },
+          {
+            "name": "boiled eggs",
+            "quantity": 100.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-02",
+        "end_date": null,
+        "meal_type": "lunch",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Packed campus lunch between classes."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 172421,
+          "description": "Lentils, mature seeds, cooked, boiled, without salt",
+          "data_type": "SR Legacy",
+          "grams": 250,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 290.0,
+            "protein_g": 22.55,
+            "carbs_g": 50.325,
+            "fat_g": 0.95
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/172421/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 200,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 248.0,
+            "protein_g": 4.9,
+            "carbs_g": 51.8,
+            "fat_g": 2.24
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 173424,
+          "description": "Egg, whole, cooked, hard-boiled",
+          "data_type": "SR Legacy",
+          "grams": 100,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 155.0,
+            "protein_g": 12.58,
+            "carbs_g": 1.12,
+            "fat_g": 10.61
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/173424/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 49.2,
+            "protein_g": 3.204,
+            "carbs_g": 7.812,
+            "fat_g": 0.42
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "snack",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 190.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 30.0,
+            "unit": "grams"
+          },
+          {
+            "name": "apple",
+            "quantity": 180.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-02",
+        "end_date": null,
+        "meal_type": "snack",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Afternoon study break."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 190.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 112.1,
+            "protein_g": 19.57,
+            "carbs_g": 6.916,
+            "fat_g": 0.703
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 30,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 175.079,
+            "protein_g": 6.435,
+            "carbs_g": 6.01,
+            "fat_g": 15.327
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709215,
+          "description": "Apple, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 109.8,
+            "protein_g": 0.306,
+            "carbs_g": 26.64,
+            "fat_g": 0.27
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709215/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "workout",
+      "extraction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "walking",
+            "duration_minutes": 30.0
+          }
+        ],
+        "date": "2026-12-02",
+        "end_date": null,
+        "meal_type": null,
+        "notes": "DEMO DATA \u2014 synthetic presentation workout."
+      },
+      "nutrition": {}
+    },
+    {
+      "slot": "breakfast",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 275.0,
+            "unit": "grams"
+          },
+          {
+            "name": "whole wheat toast",
+            "quantity": 66.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 25.0,
+            "unit": "grams"
+          },
+          {
+            "name": "banana",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-03",
+        "end_date": null,
+        "meal_type": "breakfast",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Breakfast before class."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 275.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 162.25,
+            "protein_g": 28.325,
+            "carbs_g": 10.01,
+            "fat_g": 1.018
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2707710,
+          "description": "Bread, whole wheat, toasted",
+          "data_type": "Survey (FNDDS)",
+          "grams": 66,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 184.14,
+            "protein_g": 8.91,
+            "carbs_g": 31.284,
+            "fat_g": 2.574
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2707710/nutrients"
+        },
+        "2": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 25,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 145.899,
+            "protein_g": 5.363,
+            "carbs_g": 5.009,
+            "fat_g": 12.773
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709224,
+          "description": "Banana, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 116.4,
+            "protein_g": 0.888,
+            "carbs_g": 27.24,
+            "fat_g": 0.336
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709224/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "dinner",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "cooked Atlantic salmon",
+            "quantity": 187.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 250.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 150.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-03",
+        "end_date": null,
+        "meal_type": "dinner",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Dinner after studying."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 175168,
+          "description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+          "data_type": "SR Legacy",
+          "grams": 187.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 385.22,
+            "protein_g": 41.327,
+            "carbs_g": 0.0,
+            "fat_g": 23.094
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/175168/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 250,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 310.0,
+            "protein_g": 6.125,
+            "carbs_g": 64.75,
+            "fat_g": 2.8
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 150,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 61.5,
+            "protein_g": 4.005,
+            "carbs_g": 9.765,
+            "fat_g": 0.525
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "lunch",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "grilled chicken breast",
+            "quantity": 176.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 220.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 140.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-03",
+        "end_date": null,
+        "meal_type": "lunch",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Packed campus lunch between classes."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 171534,
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "data_type": "SR Legacy",
+          "grams": 176.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 265.76,
+            "protein_g": 53.75,
+            "carbs_g": 0.0,
+            "fat_g": 5.579
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/171534/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 220,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 272.8,
+            "protein_g": 5.39,
+            "carbs_g": 56.98,
+            "fat_g": 2.464
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 140,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 57.4,
+            "protein_g": 3.738,
+            "carbs_g": 9.114,
+            "fat_g": 0.49
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "snack",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 220.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 30.0,
+            "unit": "grams"
+          },
+          {
+            "name": "apple",
+            "quantity": 180.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-03",
+        "end_date": null,
+        "meal_type": "snack",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Afternoon study break."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 220.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 129.8,
+            "protein_g": 22.66,
+            "carbs_g": 8.008,
+            "fat_g": 0.814
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 30,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 175.079,
+            "protein_g": 6.435,
+            "carbs_g": 6.01,
+            "fat_g": 15.327
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709215,
+          "description": "Apple, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 109.8,
+            "protein_g": 0.306,
+            "carbs_g": 26.64,
+            "fat_g": 0.27
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709215/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "workout",
+      "extraction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "weight training",
+            "duration_minutes": 40.0
+          }
+        ],
+        "date": "2026-12-03",
+        "end_date": null,
+        "meal_type": null,
+        "notes": "DEMO DATA \u2014 synthetic presentation workout."
+      },
+      "nutrition": {}
+    },
+    {
+      "slot": "breakfast",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "boiled eggs",
+            "quantity": 100.0,
+            "unit": "grams"
+          },
+          {
+            "name": "whole wheat toast",
+            "quantity": 66.0,
+            "unit": "grams"
+          },
+          {
+            "name": "avocado",
+            "quantity": 70.0,
+            "unit": "grams"
+          },
+          {
+            "name": "banana",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-04",
+        "end_date": null,
+        "meal_type": "breakfast",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Breakfast before class."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 173424,
+          "description": "Egg, whole, cooked, hard-boiled",
+          "data_type": "SR Legacy",
+          "grams": 100,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 155.0,
+            "protein_g": 12.58,
+            "carbs_g": 1.12,
+            "fat_g": 10.61
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/173424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2707710,
+          "description": "Bread, whole wheat, toasted",
+          "data_type": "Survey (FNDDS)",
+          "grams": 66,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 184.14,
+            "protein_g": 8.91,
+            "carbs_g": 31.284,
+            "fat_g": 2.574
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2707710/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709223,
+          "description": "Avocado, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 70,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 112.0,
+            "protein_g": 1.4,
+            "carbs_g": 5.971,
+            "fat_g": 10.29
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709223/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709224,
+          "description": "Banana, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 116.4,
+            "protein_g": 0.888,
+            "carbs_g": 27.24,
+            "fat_g": 0.336
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709224/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "dinner",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "grilled chicken breast",
+            "quantity": 247.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 250.0,
+            "unit": "grams"
+          },
+          {
+            "name": "avocado",
+            "quantity": 80.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 150.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-04",
+        "end_date": null,
+        "meal_type": "dinner",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Dinner after studying."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 171534,
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "data_type": "SR Legacy",
+          "grams": 247.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 372.97,
+            "protein_g": 75.434,
+            "carbs_g": 0.0,
+            "fat_g": 7.83
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/171534/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 250,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 310.0,
+            "protein_g": 6.125,
+            "carbs_g": 64.75,
+            "fat_g": 2.8
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709223,
+          "description": "Avocado, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 80,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 128.0,
+            "protein_g": 1.6,
+            "carbs_g": 6.824,
+            "fat_g": 11.76
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709223/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 150,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 61.5,
+            "protein_g": 4.005,
+            "carbs_g": 9.765,
+            "fat_g": 0.525
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "lunch",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "grilled chicken breast",
+            "quantity": 208.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 220.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 140.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-04",
+        "end_date": null,
+        "meal_type": "lunch",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Packed campus lunch between classes."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 171534,
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "data_type": "SR Legacy",
+          "grams": 208.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 314.08,
+            "protein_g": 63.523,
+            "carbs_g": 0.0,
+            "fat_g": 6.594
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/171534/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 220,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 272.8,
+            "protein_g": 5.39,
+            "carbs_g": 56.98,
+            "fat_g": 2.464
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 140,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 57.4,
+            "protein_g": 3.738,
+            "carbs_g": 9.114,
+            "fat_g": 0.49
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "snack",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 260.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 30.0,
+            "unit": "grams"
+          },
+          {
+            "name": "apple",
+            "quantity": 180.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-04",
+        "end_date": null,
+        "meal_type": "snack",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Afternoon study break."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 260.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 153.4,
+            "protein_g": 26.78,
+            "carbs_g": 9.464,
+            "fat_g": 0.962
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 30,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 175.079,
+            "protein_g": 6.435,
+            "carbs_g": 6.01,
+            "fat_g": 15.327
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709215,
+          "description": "Apple, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 109.8,
+            "protein_g": 0.306,
+            "carbs_g": 26.64,
+            "fat_g": 0.27
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709215/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "workout",
+      "extraction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "running",
+            "duration_minutes": 30.0
+          }
+        ],
+        "date": "2026-12-04",
+        "end_date": null,
+        "meal_type": null,
+        "notes": "DEMO DATA \u2014 synthetic presentation workout."
+      },
+      "nutrition": {}
+    },
+    {
+      "slot": "breakfast",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 225.0,
+            "unit": "grams"
+          },
+          {
+            "name": "whole wheat toast",
+            "quantity": 66.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 25.0,
+            "unit": "grams"
+          },
+          {
+            "name": "banana",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-05",
+        "end_date": null,
+        "meal_type": "breakfast",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Breakfast before class."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 225.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 132.75,
+            "protein_g": 23.175,
+            "carbs_g": 8.19,
+            "fat_g": 0.833
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2707710,
+          "description": "Bread, whole wheat, toasted",
+          "data_type": "Survey (FNDDS)",
+          "grams": 66,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 184.14,
+            "protein_g": 8.91,
+            "carbs_g": 31.284,
+            "fat_g": 2.574
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2707710/nutrients"
+        },
+        "2": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 25,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 145.899,
+            "protein_g": 5.363,
+            "carbs_g": 5.009,
+            "fat_g": 12.773
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709224,
+          "description": "Banana, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 116.4,
+            "protein_g": 0.888,
+            "carbs_g": 27.24,
+            "fat_g": 0.336
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709224/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "dinner",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "kung pao chicken",
+            "quantity": 240.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 230.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 130.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-05",
+        "end_date": null,
+        "meal_type": "dinner",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Dinner after studying."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2706796,
+          "description": "Kung pao chicken",
+          "data_type": "Survey (FNDDS)",
+          "grams": 240,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 309.6,
+            "protein_g": 23.424,
+            "carbs_g": 16.488,
+            "fat_g": 16.752
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2706796/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 230,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 285.2,
+            "protein_g": 5.635,
+            "carbs_g": 59.57,
+            "fat_g": 2.576
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 130,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 53.3,
+            "protein_g": 3.471,
+            "carbs_g": 8.463,
+            "fat_g": 0.455
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "lunch",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "cooked lentils",
+            "quantity": 250.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 200.0,
+            "unit": "grams"
+          },
+          {
+            "name": "boiled eggs",
+            "quantity": 100.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-05",
+        "end_date": null,
+        "meal_type": "lunch",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Packed campus lunch between classes."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 172421,
+          "description": "Lentils, mature seeds, cooked, boiled, without salt",
+          "data_type": "SR Legacy",
+          "grams": 250,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 290.0,
+            "protein_g": 22.55,
+            "carbs_g": 50.325,
+            "fat_g": 0.95
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/172421/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 200,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 248.0,
+            "protein_g": 4.9,
+            "carbs_g": 51.8,
+            "fat_g": 2.24
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 173424,
+          "description": "Egg, whole, cooked, hard-boiled",
+          "data_type": "SR Legacy",
+          "grams": 100,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 155.0,
+            "protein_g": 12.58,
+            "carbs_g": 1.12,
+            "fat_g": 10.61
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/173424/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 49.2,
+            "protein_g": 3.204,
+            "carbs_g": 7.812,
+            "fat_g": 0.42
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "snack",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 180.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 30.0,
+            "unit": "grams"
+          },
+          {
+            "name": "apple",
+            "quantity": 180.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-05",
+        "end_date": null,
+        "meal_type": "snack",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Afternoon study break."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 106.2,
+            "protein_g": 18.54,
+            "carbs_g": 6.552,
+            "fat_g": 0.666
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 30,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 175.079,
+            "protein_g": 6.435,
+            "carbs_g": 6.01,
+            "fat_g": 15.327
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709215,
+          "description": "Apple, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 109.8,
+            "protein_g": 0.306,
+            "carbs_g": 26.64,
+            "fat_g": 0.27
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709215/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "workout",
+      "extraction": {
+        "intent": "workout_log",
+        "foods": [],
+        "workouts": [
+          {
+            "name": "walking",
+            "duration_minutes": 45.0
+          }
+        ],
+        "date": "2026-12-05",
+        "end_date": null,
+        "meal_type": null,
+        "notes": "DEMO DATA \u2014 synthetic presentation workout."
+      },
+      "nutrition": {}
+    },
+    {
+      "slot": "breakfast",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "boiled eggs",
+            "quantity": 100.0,
+            "unit": "grams"
+          },
+          {
+            "name": "whole wheat toast",
+            "quantity": 66.0,
+            "unit": "grams"
+          },
+          {
+            "name": "avocado",
+            "quantity": 70.0,
+            "unit": "grams"
+          },
+          {
+            "name": "banana",
+            "quantity": 120.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": "breakfast",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Breakfast before class."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 173424,
+          "description": "Egg, whole, cooked, hard-boiled",
+          "data_type": "SR Legacy",
+          "grams": 100,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 155.0,
+            "protein_g": 12.58,
+            "carbs_g": 1.12,
+            "fat_g": 10.61
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/173424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2707710,
+          "description": "Bread, whole wheat, toasted",
+          "data_type": "Survey (FNDDS)",
+          "grams": 66,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 184.14,
+            "protein_g": 8.91,
+            "carbs_g": 31.284,
+            "fat_g": 2.574
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2707710/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709223,
+          "description": "Avocado, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 70,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 112.0,
+            "protein_g": 1.4,
+            "carbs_g": 5.971,
+            "fat_g": 10.29
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709223/nutrients"
+        },
+        "3": {
+          "fdc_id": 2709224,
+          "description": "Banana, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 120,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 116.4,
+            "protein_g": 0.888,
+            "carbs_g": 27.24,
+            "fat_g": 0.336
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709224/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "dinner",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "cooked Atlantic salmon",
+            "quantity": 178.5,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 250.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 150.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": "dinner",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Dinner after studying."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 175168,
+          "description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+          "data_type": "SR Legacy",
+          "grams": 178.5,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 367.71,
+            "protein_g": 39.449,
+            "carbs_g": 0.0,
+            "fat_g": 22.045
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/175168/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 250,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 310.0,
+            "protein_g": 6.125,
+            "carbs_g": 64.75,
+            "fat_g": 2.8
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 150,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 61.5,
+            "protein_g": 4.005,
+            "carbs_g": 9.765,
+            "fat_g": 0.525
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "lunch",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "grilled chicken breast",
+            "quantity": 168.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked brown rice",
+            "quantity": 220.0,
+            "unit": "grams"
+          },
+          {
+            "name": "cooked broccoli, no added fat",
+            "quantity": 140.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": "lunch",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Packed campus lunch between classes."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 171534,
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "data_type": "SR Legacy",
+          "grams": 168.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 253.68,
+            "protein_g": 51.307,
+            "carbs_g": 0.0,
+            "fat_g": 5.326
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/171534/nutrients"
+        },
+        "1": {
+          "fdc_id": 2710789,
+          "description": "Rice, brown, cooked, as ingredient",
+          "data_type": "Survey (FNDDS)",
+          "grams": 220,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 272.8,
+            "protein_g": 5.39,
+            "carbs_g": 56.98,
+            "fat_g": 2.464
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2710789/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709645,
+          "description": "Broccoli, fresh, cooked, no added fat",
+          "data_type": "Survey (FNDDS)",
+          "grams": 140,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 57.4,
+            "protein_g": 3.738,
+            "carbs_g": 9.114,
+            "fat_g": 0.49
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709645/nutrients"
+        }
+      }
+    },
+    {
+      "slot": "snack",
+      "extraction": {
+        "intent": "meal_log",
+        "foods": [
+          {
+            "name": "plain nonfat Greek yogurt",
+            "quantity": 210.0,
+            "unit": "grams"
+          },
+          {
+            "name": "raw almonds",
+            "quantity": 30.0,
+            "unit": "grams"
+          },
+          {
+            "name": "apple",
+            "quantity": 180.0,
+            "unit": "grams"
+          }
+        ],
+        "workouts": [],
+        "date": "2026-12-06",
+        "end_date": null,
+        "meal_type": "snack",
+        "notes": "DEMO DATA \u2014 synthetic presentation example. Afternoon study break."
+      },
+      "nutrition": {
+        "0": {
+          "fdc_id": 2705424,
+          "description": "Yogurt, Greek, nonfat milk, plain",
+          "data_type": "Survey (FNDDS)",
+          "grams": 210.0,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 123.9,
+            "protein_g": 21.63,
+            "carbs_g": 7.644,
+            "fat_g": 0.777
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2705424/nutrients"
+        },
+        "1": {
+          "fdc_id": 2346393,
+          "description": "Nuts, almonds, whole, raw",
+          "data_type": "Foundation",
+          "grams": 30,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 175.079,
+            "protein_g": 6.435,
+            "carbs_g": 6.01,
+            "fat_g": 15.327
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2346393/nutrients"
+        },
+        "2": {
+          "fdc_id": 2709215,
+          "description": "Apple, raw",
+          "data_type": "Survey (FNDDS)",
+          "grams": 180,
+          "portion_source": "user-provided gram weight",
+          "nutrients": {
+            "kcal": 109.8,
+            "protein_g": 0.306,
+            "carbs_g": 26.64,
+            "fat_g": 0.27
+          },
+          "source_url": "https://fdc.nal.usda.gov/food-details/2709215/nutrients"
+        }
+      }
+    }
+  ]
+}
