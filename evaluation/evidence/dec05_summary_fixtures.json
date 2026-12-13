@@ -1,0 +1,109 @@
+{
+  "suite": "summary",
+  "passed": 20,
+  "total": 20,
+  "dataset_sha256": "91f1ed70544bdc8f97beb67cabe7c0316c57683e5736be005fb2e16352f0a1c0",
+  "rows": [
+    {
+      "id": "summary_calories_0",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_protein_0",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_workouts_0",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_empty_0",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_pending_0",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_calories_1",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_protein_1",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_workouts_1",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_empty_1",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_pending_1",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_calories_2",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_protein_2",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_workouts_2",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_empty_2",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_pending_2",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_calories_3",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_protein_3",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_workouts_3",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_empty_3",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "id": "summary_pending_3",
+      "passed": true,
+      "missing": false
+    }
+  ],
+  "limits": "Structured fixture scoring only. No free-text unsupported-claim rate, user study, or production food-matcher accuracy inferred."
+}

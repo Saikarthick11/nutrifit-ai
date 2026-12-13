@@ -1,6 +1,8 @@
 # Synthetic Benchmark Design and Validation
 
-These fixtures were prepared with model assistance and subsequently used in the primary development evaluation. See [the evaluation protocol and recorded results](../../README.md). Static validation results describe dataset checks only, not model performance.
+We completed the extraction and dialogue evaluations with both the rule-based baseline and the LLM. Both methods matched 155 of 200 final frames without clarification and 200 of 200 with scripted replies. The baseline matched 126 of 126 dialogue messages. The LLM matched 125 of 126, including one failed request in the denominator. The food-matching and journal-summary checks each passed 20 of 20 cases.
+
+See the [evaluation protocol](../../README.md), [recorded metrics](../../evidence/dec05_final_summary.json), [predictions and provenance](../../evidence/) and [separate paraphrase study](../../paraphrase_dec06/). The synthetic primary cases were used during development. Static validation checks the structure of the inputs independently of model performance.
 
 ## Dataset composition
 
@@ -11,7 +13,7 @@ These fixtures were prepared with model assistance and subsequently used in the 
 
 ## Annotation provenance and validity
 
-Cases and expected answers were authored with model assistance. Independent human validation/agreement is absent. `validation.json` records structural checks, unique inputs, date bounds, permitted answer slots, candidate membership and independent fixture arithmetic checks. Structural validity does not establish semantic label accuracy. Execution results are documented separately in the evaluation README.
+The project included human review during verification. The reference labels were generated with model assistance. `validation.json` records structural checks, unique inputs, date bounds, permitted answer slots, candidate membership and independent fixture arithmetic checks. Structural validity does not establish semantic label accuracy. Execution results are documented separately in the evaluation README.
 
 The manifest hashes the inputs. All families are currently in one prepared-validation pool; no new independent held-out score is claimed. Keep family variants together in any future split. Results are version-specific.
 

@@ -1,0 +1,131 @@
+{
+  "suite": "matching",
+  "passed": 20,
+  "total": 20,
+  "dataset_sha256": "053268c3ce0cedd49190e2caec40ee554a7ff5cdf593856253fbcc074c2c91b0",
+  "rows": [
+    {
+      "id": "match_2707710_0",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": false
+    },
+    {
+      "id": "match_2707710_1",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": false
+    },
+    {
+      "id": "match_2707710_2",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": false
+    },
+    {
+      "id": "match_2707710_3",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": false
+    },
+    {
+      "id": "match_2707710_4",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": false
+    },
+    {
+      "id": "match_2709224_0",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": false
+    },
+    {
+      "id": "match_2709224_1",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": false
+    },
+    {
+      "id": "match_2709224_2",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": false
+    },
+    {
+      "id": "match_2709224_3",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": false
+    },
+    {
+      "id": "match_2709224_4",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": false
+    },
+    {
+      "id": "match_171477_0",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": false
+    },
+    {
+      "id": "match_171477_1",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": false
+    },
+    {
+      "id": "match_171477_2",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": false
+    },
+    {
+      "id": "match_171477_3",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": false
+    },
+    {
+      "id": "match_171477_4",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": false
+    },
+    {
+      "id": "abstain_0",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": true
+    },
+    {
+      "id": "abstain_1",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": true
+    },
+    {
+      "id": "abstain_2",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": true
+    },
+    {
+      "id": "abstain_3",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": true
+    },
+    {
+      "id": "abstain_4",
+      "passed": true,
+      "missing": false,
+      "requires_abstention": true
+    }
+  ],
+  "limits": "Structured fixture scoring only. No free-text unsupported-claim rate, user study, or production food-matcher accuracy inferred.",
+  "abstention_correct": 5,
+  "abstention_total": 5
+}

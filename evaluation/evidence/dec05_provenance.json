@@ -1,0 +1,15 @@
+{
+  "source_commit": "8711a5b614c59387066ea975ab0d7244c6aa2617",
+  "includes_uncommitted_fixes": true,
+  "files_sha256": {
+    "backend/extraction.py": "368cb27f38588a2a6000763d5e6a008390b9ef3e607f208176d665b7c790c022",
+    "backend/models.py": "26bd04ca192300de0902dfeaf2933d5735c28b7f7e229329863dbe75749f67c6",
+    "backend/main.py": "6760906d7465687191eac67da2ba2525b0cad7bd45d5978869612a7934bc897d",
+    "evaluation/run.py": "24e122ab7ad512e8278a0ef8b4c12acad6151da240aad4d958f7c9a9c38b883f",
+    "evaluation/run_v2_live.py": "ac59ef5e83f76cb34b9f0c53de588641bc726a0cb4acba9ead0e95f42a78fe05",
+    "evaluation/run_dialogues.py": "46622fdf0a9b737e48e9fad1a6f53f9cb743027aaa20ae6f26c09ec5d09c2afa",
+    "evaluation/summarize_v2.py": "2ab32af92d4c830adbeda7a825e5fc460833485d79f302bb2e571b86129ea38a"
+  },
+  "application_retry_policy": "One retry for timeout, transport or HTTP 500/502/503/504 only; no retry for auth or quota inside the application.",
+  "comparison": "Same frozen synthetic development cases and gold labels; full denominator includes errors."
+}

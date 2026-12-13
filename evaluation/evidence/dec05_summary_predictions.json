@@ -1,0 +1,270 @@
+[
+  {
+    "id": "summary_calories_0",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 300.0,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "reply": "2026-11-24 to 2026-11-25\nCalories: 300 kcal recorded.\nMeals logged on 2 of 2 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_protein_0",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 30.0,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "reply": "2026-11-24 to 2026-11-25\nProtein: 30 g recorded.\nMeals logged on 2 of 2 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_workouts_0",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 30,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "reply": "2026-11-24 to 2026-11-25\n1 recorded workout(s), 30 minutes total.\n2026-11-25: walking, 30 minutes.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_empty_0",
+    "result": {
+      "record_ids": [],
+      "known_total": null,
+      "missing_values": 0,
+      "no_records": true
+    },
+    "reply": "2026-11-20 to 2026-11-20\nCalories: no meals logged.\nMeals logged on 0 of 1 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_pending_0",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 100.0,
+      "missing_values": 1,
+      "no_records": false
+    },
+    "reply": "2026-11-24 to 2026-11-25\nCalories: 100 kcal recorded (partial: 1 food(s) missing this value).\nMeals logged on 2 of 2 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_calories_1",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 302.0,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "reply": "2026-11-25 to 2026-11-26\nCalories: 302 kcal recorded.\nMeals logged on 2 of 2 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_protein_1",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 32.0,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "reply": "2026-11-25 to 2026-11-26\nProtein: 32 g recorded.\nMeals logged on 2 of 2 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_workouts_1",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 31,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "reply": "2026-11-25 to 2026-11-26\n1 recorded workout(s), 31 minutes total.\n2026-11-26: walking, 31 minutes.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_empty_1",
+    "result": {
+      "record_ids": [],
+      "known_total": null,
+      "missing_values": 0,
+      "no_records": true
+    },
+    "reply": "2026-11-21 to 2026-11-21\nCalories: no meals logged.\nMeals logged on 0 of 1 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_pending_1",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 101.0,
+      "missing_values": 1,
+      "no_records": false
+    },
+    "reply": "2026-11-25 to 2026-11-26\nCalories: 101 kcal recorded (partial: 1 food(s) missing this value).\nMeals logged on 2 of 2 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_calories_2",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 304.0,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "reply": "2026-11-26 to 2026-11-27\nCalories: 304 kcal recorded.\nMeals logged on 2 of 2 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_protein_2",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 34.0,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "reply": "2026-11-26 to 2026-11-27\nProtein: 34 g recorded.\nMeals logged on 2 of 2 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_workouts_2",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 32,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "reply": "2026-11-26 to 2026-11-27\n1 recorded workout(s), 32 minutes total.\n2026-11-27: walking, 32 minutes.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_empty_2",
+    "result": {
+      "record_ids": [],
+      "known_total": null,
+      "missing_values": 0,
+      "no_records": true
+    },
+    "reply": "2026-11-22 to 2026-11-22\nCalories: no meals logged.\nMeals logged on 0 of 1 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_pending_2",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 102.0,
+      "missing_values": 1,
+      "no_records": false
+    },
+    "reply": "2026-11-26 to 2026-11-27\nCalories: 102 kcal recorded (partial: 1 food(s) missing this value).\nMeals logged on 2 of 2 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_calories_3",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 306.0,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "reply": "2026-11-27 to 2026-11-28\nCalories: 306 kcal recorded.\nMeals logged on 2 of 2 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_protein_3",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 36.0,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "reply": "2026-11-27 to 2026-11-28\nProtein: 36 g recorded.\nMeals logged on 2 of 2 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_workouts_3",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 33,
+      "missing_values": 0,
+      "no_records": false
+    },
+    "reply": "2026-11-27 to 2026-11-28\n1 recorded workout(s), 33 minutes total.\n2026-11-28: walking, 33 minutes.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_empty_3",
+    "result": {
+      "record_ids": [],
+      "known_total": null,
+      "missing_values": 0,
+      "no_records": true
+    },
+    "reply": "2026-11-23 to 2026-11-23\nCalories: no meals logged.\nMeals logged on 0 of 1 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  },
+  {
+    "id": "summary_pending_3",
+    "result": {
+      "record_ids": [
+        "a",
+        "b"
+      ],
+      "known_total": 103.0,
+      "missing_values": 1,
+      "no_records": false
+    },
+    "reply": "2026-11-27 to 2026-11-28\nCalories: 103 kcal recorded (partial: 1 food(s) missing this value).\nMeals logged on 2 of 2 days. Unlogged days do not mean zero intake.",
+    "scope": "Real history endpoint and answer formatter; synthetic database; query planner controlled, not evaluated."
+  }
+]

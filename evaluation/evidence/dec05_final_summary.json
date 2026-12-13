@@ -1,0 +1,517 @@
+{
+  "scope": "Prepared synthetic validation. Case families repeat. No independent human validation or new unseen-family accuracy claim. Partial groups report attempted denominators and planned counts explicitly. Initial evidence metrics score only information in the first message.",
+  "extraction": [
+    {
+      "mode": "baseline",
+      "clarification": false,
+      "attempted": 200,
+      "planned": 200,
+      "exact_match_correct": 155,
+      "errors": 0,
+      "final_target_metrics": {
+        "n": 200,
+        "entity_name_micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 185,
+          "fp": 0,
+          "fn": 0
+        },
+        "intent_macro_f1": 1.0,
+        "intent_per_class": {
+          "meal_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 95,
+            "fp": 0,
+            "fn": 0
+          },
+          "workout_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "history": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 30,
+            "fp": 0,
+            "fn": 0
+          },
+          "unknown": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "mixed_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "quantity_name_unit_link_accuracy": 0.7916666666666666,
+        "quantity_links_correct": 95,
+        "quantity_links_expected": 120,
+        "valid_output_rate": 1.0
+      },
+      "initial_evidence_metrics": {
+        "n": 200,
+        "entity_name_micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 185,
+          "fp": 0,
+          "fn": 0
+        },
+        "intent_macro_f1": 1.0,
+        "intent_per_class": {
+          "meal_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 95,
+            "fp": 0,
+            "fn": 0
+          },
+          "workout_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "history": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 30,
+            "fp": 0,
+            "fn": 0
+          },
+          "unknown": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "mixed_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "quantity_name_unit_link_accuracy": 1.0,
+        "quantity_links_correct": 100,
+        "quantity_links_expected": 100,
+        "valid_output_rate": 1.0
+      },
+      "mean_turns": 1.0,
+      "categories": {
+        "challenge": {
+          "correct": 30,
+          "attempted": 30
+        },
+        "complete_meal": {
+          "correct": 50,
+          "attempted": 50
+        },
+        "history": {
+          "correct": 25,
+          "attempted": 30
+        },
+        "missing_meal": {
+          "correct": 10,
+          "attempted": 40
+        },
+        "mixed": {
+          "correct": 10,
+          "attempted": 10
+        },
+        "workout": {
+          "correct": 30,
+          "attempted": 40
+        }
+      }
+    },
+    {
+      "mode": "baseline",
+      "clarification": true,
+      "attempted": 200,
+      "planned": 200,
+      "exact_match_correct": 200,
+      "errors": 0,
+      "final_target_metrics": {
+        "n": 200,
+        "entity_name_micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 185,
+          "fp": 0,
+          "fn": 0
+        },
+        "intent_macro_f1": 1.0,
+        "intent_per_class": {
+          "meal_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 95,
+            "fp": 0,
+            "fn": 0
+          },
+          "workout_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "history": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 30,
+            "fp": 0,
+            "fn": 0
+          },
+          "unknown": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "mixed_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "quantity_name_unit_link_accuracy": 1.0,
+        "quantity_links_correct": 120,
+        "quantity_links_expected": 120,
+        "valid_output_rate": 1.0
+      },
+      "initial_evidence_metrics": null,
+      "mean_turns": 1.3,
+      "categories": {
+        "challenge": {
+          "correct": 30,
+          "attempted": 30
+        },
+        "complete_meal": {
+          "correct": 50,
+          "attempted": 50
+        },
+        "history": {
+          "correct": 30,
+          "attempted": 30
+        },
+        "missing_meal": {
+          "correct": 40,
+          "attempted": 40
+        },
+        "mixed": {
+          "correct": 10,
+          "attempted": 10
+        },
+        "workout": {
+          "correct": 40,
+          "attempted": 40
+        }
+      }
+    },
+    {
+      "mode": "llm",
+      "clarification": false,
+      "attempted": 200,
+      "planned": 200,
+      "exact_match_correct": 155,
+      "errors": 0,
+      "final_target_metrics": {
+        "n": 200,
+        "entity_name_micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 185,
+          "fp": 0,
+          "fn": 0
+        },
+        "intent_macro_f1": 1.0,
+        "intent_per_class": {
+          "meal_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 95,
+            "fp": 0,
+            "fn": 0
+          },
+          "workout_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "history": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 30,
+            "fp": 0,
+            "fn": 0
+          },
+          "unknown": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "mixed_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "quantity_name_unit_link_accuracy": 0.7916666666666666,
+        "quantity_links_correct": 95,
+        "quantity_links_expected": 120,
+        "valid_output_rate": 1.0
+      },
+      "initial_evidence_metrics": {
+        "n": 200,
+        "entity_name_micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 185,
+          "fp": 0,
+          "fn": 0
+        },
+        "intent_macro_f1": 1.0,
+        "intent_per_class": {
+          "meal_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 95,
+            "fp": 0,
+            "fn": 0
+          },
+          "workout_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "history": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 30,
+            "fp": 0,
+            "fn": 0
+          },
+          "unknown": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "mixed_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "quantity_name_unit_link_accuracy": 1.0,
+        "quantity_links_correct": 100,
+        "quantity_links_expected": 100,
+        "valid_output_rate": 1.0
+      },
+      "mean_turns": 1.0,
+      "categories": {
+        "challenge": {
+          "correct": 30,
+          "attempted": 30
+        },
+        "complete_meal": {
+          "correct": 50,
+          "attempted": 50
+        },
+        "history": {
+          "correct": 25,
+          "attempted": 30
+        },
+        "missing_meal": {
+          "correct": 10,
+          "attempted": 40
+        },
+        "mixed": {
+          "correct": 10,
+          "attempted": 10
+        },
+        "workout": {
+          "correct": 30,
+          "attempted": 40
+        }
+      }
+    },
+    {
+      "mode": "llm",
+      "clarification": true,
+      "attempted": 200,
+      "planned": 200,
+      "exact_match_correct": 200,
+      "errors": 0,
+      "final_target_metrics": {
+        "n": 200,
+        "entity_name_micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 185,
+          "fp": 0,
+          "fn": 0
+        },
+        "intent_macro_f1": 1.0,
+        "intent_per_class": {
+          "meal_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 95,
+            "fp": 0,
+            "fn": 0
+          },
+          "workout_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "history": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 30,
+            "fp": 0,
+            "fn": 0
+          },
+          "unknown": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "mixed_log": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "quantity_name_unit_link_accuracy": 1.0,
+        "quantity_links_correct": 120,
+        "quantity_links_expected": 120,
+        "valid_output_rate": 1.0
+      },
+      "initial_evidence_metrics": null,
+      "mean_turns": 1.3,
+      "categories": {
+        "challenge": {
+          "correct": 30,
+          "attempted": 30
+        },
+        "complete_meal": {
+          "correct": 50,
+          "attempted": 50
+        },
+        "history": {
+          "correct": 30,
+          "attempted": 30
+        },
+        "missing_meal": {
+          "correct": 40,
+          "attempted": 40
+        },
+        "mixed": {
+          "correct": 10,
+          "attempted": 10
+        },
+        "workout": {
+          "correct": 40,
+          "attempted": 40
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "mode": "baseline",
+      "dialogues_attempted": 60,
+      "turns": 126,
+      "exact_turns": 126,
+      "all_turns_correct": 60,
+      "errors": 0,
+      "unexpected_missing_slot_turns": 0,
+      "omitted_missing_slot_turns": 0
+    },
+    {
+      "mode": "llm",
+      "dialogues_attempted": 60,
+      "turns": 126,
+      "exact_turns": 125,
+      "all_turns_correct": 59,
+      "errors": 1,
+      "unexpected_missing_slot_turns": 0,
+      "omitted_missing_slot_turns": 0
+    }
+  ]
+}

@@ -8,7 +8,7 @@ Python scripts compare rule-based and Gemini extraction using the same 200 synth
 
 The four conditions are rule-based and Gemini, each with clarification disabled and enabled. Gemini's clarification condition reuses its exact first-turn prediction, then makes live requests only for follow-ups. Both methods are scored against unchanged expected answers. Extraction tests do not save journal records or request nutrition.
 
-The recorded primary run uses `gemini-3.5-flash-lite`, prompt `nutrifit-v10-same-day-meals-activity-names`, and normalization `names-units-toppings-v5`. It includes local fixes after commit `8711a5b`; exact source hashes are saved in `results/dec05_provenance.json`. Initial requests are paced six seconds apart. The application retries a transient server/connection failure once. The dialogue runner separately allows one rate-limit retry. Errors remain in the denominator.
+The recorded primary run uses `gemini-3.5-flash-lite`, prompt `nutrifit-v10-same-day-meals-activity-names`, and normalization `names-units-toppings-v5`. It includes local fixes after commit `8711a5b`; exact source hashes are saved in `evidence/dec05_provenance.json`. Initial requests are paced six seconds apart. The application retries a transient server/connection failure once. The dialogue runner separately allows one rate-limit retry. Errors remain in the denominator.
 
 ## Metrics
 
@@ -66,4 +66,10 @@ backend/.venv/bin/python evaluation/summarize_v2.py --prefix replication
 
 Use a new output prefix for a fresh run; a completed Gemini extraction run is reused rather than overwritten. Live runs require credentials and quota. Results can vary between runs.
 
-Raw predictions, summaries and provenance are in the local, Git-ignored `results/` directory with the `dec05_` prefix. Extraction files are `dec05_final_baseline.json` and `dec05_final_llm.json`; combined metrics are in `dec05_final_summary.json`. `datasets/` contains inputs and labels, `public_data/` documents sources and licenses. `annotation_agreement.py` can score independently supplied annotation sheets; no human agreement result is claimed.
+## Recorded evaluation evidence
+
+The [primary run](evidence/) includes sanitized extraction and dialogue predictions for both methods, matching and summary checks, and [source hashes and retry settings](evidence/dec05_provenance.json). The recorded run included local changes beyond its base commit. The [combined metrics](evidence/dec05_final_summary.json) include the failed dialogue request. Match case IDs to the [synthetic inputs and reference labels](datasets/v2_prepared/).
+
+The [24-message paraphrase study](paraphrase_dec06/) includes the protocol, labels, completed predictions and interrupted attempt. Later application changes were checked through regression tests. The full live LLM benchmark was not rerun after those changes.
+
+Use the ignored `results/` directory for new runs. See [public corpus documentation](public_data/) for source and licensing details.
